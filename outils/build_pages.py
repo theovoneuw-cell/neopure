@@ -94,6 +94,7 @@ new="""      var bt=fm.querySelector('.btn');bt.disabled=true;var lab=bt.textCon
       .catch(fail);});}""".replace('%KEY%',KEY)
 s=s.replace(old,new)
 # compteur « 01 — 09 » retiré
+rep('<style id="echelle-typo">','<style id="tm-lisible">.tm{isolation:isolate}.tm::before{content:"";position:absolute;z-index:-1;inset:-90px -70px -60px;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,rgba(10,6,16,.82) 0%,rgba(10,6,16,.6) 45%,rgba(10,6,16,0) 75%)}.tm h3,.tm .role,.tm p{text-shadow:0 1px 14px rgba(8,4,14,.7)}.tm .role{color:#c9a8f5}.tm p{color:#f1eaf6!important}</style><style id="echelle-typo">')
 rep("pn.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> — '+String(ps.length).padStart(2,'0')+' &nbsp; '+ps[i].dataset.name;","pn.textContent=ps[i].dataset.name;")
 rep('<span id="pnum"><b>01</b> — 09 &nbsp; Ouverture</span>','<span id="pnum">Ouverture</span>')
 # présentation d'Axel
