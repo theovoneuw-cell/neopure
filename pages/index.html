@@ -898,7 +898,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
       <div class="tshade" aria-hidden="true"></div>
       <div class="mid"><p class="lab">Qui on est</p><p class="disp">Pas qu’une simple agence,<br>2 <em class="gr">couteaux suisses</em> experts dans leur domaine<i class="dt"></i></p></div>
       <div class="tm tm-c"><h3>Charlène</h3><span class="role">Stratégie, CM &amp; coordination event</span><p>À l'écoute, elle cerne ta marque, construit le plan et met tout en œuvre pour atteindre tes objectifs ! En event, elle gère tout de A à Z.</p></div>
-      <div class="tm tm-a"><h3>Axel</h3><span class="role">DJ et créateur de contenus</span><p>Derrière la caméra, au montage vidéo et au code pour votre site internet. Il rend la stratégie visible !</p></div>
+      <div class="tm tm-a"><h3>Axel</h3><span class="role">DJ et créateur de contenus</span><p>DJ depuis plus de 10 ans, l’événementiel n’a aucun secret pour lui. Derrière la caméra, au montage vidéo et au code de ton site internet, il rend la stratégie visible !</p></div>
     </section>
 
     
@@ -937,7 +937,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
     </footer>
   </main>
 
-  <div class="prog" aria-hidden="true"><span id="pnum"><b>01</b> — 09 &nbsp; Ouverture</span><div class="line"><i id="pbar"></i></div><div class="tline" id="tline"><span class="head" id="head"></span></div><span class="tcx" id="tcx">00:00</span><span class="keys" id="phint">Défiler →</span></div>
+  <div class="prog" aria-hidden="true"><span id="pnum">Ouverture</span><div class="line"><i id="pbar"></i></div><div class="tline" id="tline"><span class="head" id="head"></span></div><span class="tcx" id="tcx">00:00</span><span class="keys" id="phint">Défiler →</span></div>
   <div class="pt" id="pt" aria-hidden="true"><div class="t"><span class="d"></span><small></small><b></b></div></div>
   <div class="cur" id="cur" aria-hidden="true"><span>Voir +</span></div>
     <div class="mbar"><a href="tel:+33611670705">Appeler</a><a href="https://wa.me/33611670705" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">On en discute ?</a></div>
@@ -1070,7 +1070,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
     if(!reduce){var h=Math.min(1,cur/W);vid.style.transform='translateX('+(cur*0.35/K)+'px) scale('+(1.08-h*0.06)+')';
       imgs.forEach(function(im){var r=im.parentNode.getBoundingClientRect(),v=vp.getBoundingClientRect(),c=(r.left+r.width/2-v.left-W/2)/W;im.style.transform='translateX('+(-c*6)+'%)'});
       if(qw.length){var x=offs[5]-cur,pr=Math.max(0,Math.min(1,(W*0.9-x)/(W*0.75)));qw.forEach(function(w,i){w.style.opacity=(i/qw.length<pr)?1:.16})}}
-    var i=idx();pn.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> — '+String(ps.length).padStart(2,'0')+' &nbsp; '+ps[i].dataset.name;
+    var i=idx();pn.textContent=ps[i].dataset.name;
     pb.style.width=(max?cur/max*100:0)+'%';
     var pr=max?cur/max:0;var hk=0,hv=0;
     segs.forEach(function(sg,k){var a=offs[k],b=k+1<offs.length?offs[k+1]:max+W,v=Math.max(0,Math.min(1,(cur+W*.45-a)/(b-a)));sg.firstChild.style.width=(v*100)+'%';sg.classList.toggle('now',k===i);if(v>0){hk=k;hv=v}});
