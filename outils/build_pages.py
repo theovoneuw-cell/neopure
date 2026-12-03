@@ -93,6 +93,17 @@ new="""      var bt=fm.querySelector('.btn');bt.disabled=true;var lab=bt.textCon
         return fetch('https://formsubmit.co/ajax/neopurecom@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:fb}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok||String(d.success)==='false')throw 0;okShow()})})})
       .catch(fail);});}""".replace('%KEY%',KEY)
 s=s.replace(old,new)
+# parcours : les avis juste après les résultats
+a=s.find('<section class="p p6" id="avis"'); b=s.find('</section>',a)+len('</section>')
+assert a>0
+blk=s[a:b]; s=s[:a]+s[b:]
+k=s.find('<section class="p p3" id="expertises"'); assert k>0
+s=s[:k]+blk+'\n\n    '+s[k:]
+# pas de pop-up
+import re as _re
+s,_n=_re.subn(r'<div class="pop" id="pop".*?</div>\n','',s,count=1,flags=_re.S)
+assert _n==1
+s=s.replace("if(!seen)setTimeout(popShow,5*60*1000);","")
 head,body=skeleton(s)
 doc=f'<!doctype html>\n<html lang="fr"><head>\n{SEO}{LDJSON}\n{head}</head><body>\n{body}\n</body></html>\n'
 open(OUT+'/index.html','w',encoding='utf-8').write(doc)
@@ -100,6 +111,9 @@ open(OUT+'/index.html','w',encoding='utf-8').write(doc)
 # ---------- étude de cas ----------
 t=open(V3+'/etude-de-cas.html',encoding='utf-8').read()
 t=common(t)
+old="nums:[['2','éditions','mai et octobre 2026'],['+…','visiteurs','chiffre à fournir'],['+…','de vues','chiffre à fournir']],"
+assert old in t
+t=t.replace(old,"nums:[['2','éditions','mai et octobre 2026']],")
 t=t.replace('<div class="mbar"><a href="#">Appeler</a><a href="#">WhatsApp</a>',f'<div class="mbar"><a href="{TEL}">Appeler</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>')
 head,body=skeleton(t)
 seo2=SEO.replace('<link rel="canonical" href="https://neopure-studio.fr/">','<link rel="canonical" href="https://neopure-studio.fr/etude-de-cas.html">').replace('<title>Neopure — Agence com\' &amp; événementiel à Montpellier</title>','<title>Nos réalisations — Neopure</title>')
