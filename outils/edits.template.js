@@ -35,7 +35,7 @@
   }
   function textual(el){ // un bloc de texte : du texte, et seulement des enfants « en ligne »
     if(!el||el.nodeType!==1||SKIP.test(el.tagName)||el.isContentEditable&&el!==ed)return false;
-    if(el.closest('.bo-bar,.demo,.bo-btn'))return false;
+    if(el.closest('.np-pub,.bo-bar,.demo,.bo-btn'))return false;
      // services : modifiés par la fenêtre « Expertises » (un lien ne se laisse pas éditer proprement)
      // conteneur flex/grid : le texte saisi sauterait de place
     if(el.querySelector('img,video,picture,svg,[style*="url("]'))return false; // une carte avec visuel n'est pas un texte
@@ -226,7 +226,7 @@
   // ----- visuels
   function mediaOf(el){
     for(var i=0;el&&el!==document.body&&i<6;i++,el=el.parentElement){
-      if(el.closest('.bo-bar,.demo,.bo-btn'))return null;
+      if(el.closest('.np-pub,.bo-bar,.demo,.bo-btn'))return null;
       if(el.classList.contains('bo-swap')){ // visuel déjà remplacé par l'autre nature : on remonte à l'emplacement d'origine
         var o=el.previousElementSibling&&el.previousElementSibling.__boSwap===el?el.previousElementSibling:el.parentNode;
         if(o.tagName==='IMG')return {el:o,a:'src',kind:'image'};
@@ -244,7 +244,7 @@
   function mediaAt(t,x,y){ // visuel sous un calque transparent (ex. le fond du héros sous le bloc de texte)
     var m=mediaOf(t);if(m)return m;
     var l=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
-    for(var i=0;i<l.length;i++){var e=l[i];if(e.closest('.bo-bar,.demo,.bo-btn,.bo-pn'))continue;
+    for(var i=0;i<l.length;i++){var e=l[i];if(e.closest('.np-pub,.bo-bar,.demo,.bo-btn,.bo-pn'))continue;
       if(e.tagName==='IMG'||e.tagName==='VIDEO'||/url\(/.test(e.getAttribute('style')||'')){m=mediaOf(e);if(m)return m}}
     return null;
   }
@@ -393,7 +393,7 @@
   // ----- événements (sur window, en capture : avant les écouteurs de la page)
   ['pointerdown','mousedown','touchstart','click','dblclick'].forEach(function(t){
     window.addEventListener(t,function(e){
-      if(!on||!e.target.closest||e.target.closest('.bo-bar,.bo-btn,.demo,.bo-pn'))return;
+      if(!on||!e.target.closest||e.target.closest('.np-pub,.bo-bar,.bo-btn,.demo,.bo-pn'))return;
       if(ed&&ed.contains(e.target)){e.stopPropagation();return} // laisser placer le curseur
       e.stopPropagation();e.preventDefault();
       if(t!=='click')return;
@@ -420,7 +420,7 @@
   var hov=null;
   window.addEventListener('mouseover',function(e){
     if(!on)return;if(hov)hov.classList.remove('bo-hov','bo-m');hov=null;
-    if(!e.target.closest||e.target.closest('.bo-bar,.bo-btn,.demo,.bo-pn')||ed&&ed.contains(e.target))return;
+    if(!e.target.closest||e.target.closest('.np-pub,.bo-bar,.bo-btn,.demo,.bo-pn')||ed&&ed.contains(e.target))return;
     var ci=e.target.closest('.wk[href] .im'),tx=ci?null:block(e.target),m=tx||ci?null:mediaAt(e.target,e.clientX,e.clientY);
     hov=tx||ci||(m&&(m.el.tagName==='SOURCE'?m.el.parentNode:m.el));if(hov){hov.classList.add('bo-hov');if(!tx)hov.classList.add('bo-m')}
   },true);
@@ -546,15 +546,32 @@
       if(r.status===401||r.status===403){try{localStorage.removeItem('npGh')}catch(e){}throw {code:'jeton refusé'}}
       return r})}
   function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-  function readJson(){return gh(FILE+'?ref=main&t='+Date.now()).then(function(r){if(!r.ok)throw {code:'lecture GitHub '+r.status};return r.json()}).then(function(j){return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}})}
-  function store(key){return {set:function(d){return readJson().then(function(cur){var o=cur.data;o[key]=d.m;
-      return gh(FILE,{method:'PUT',body:JSON.stringify({message:'Édition depuis le site ('+key+')',content:b64(JSON.stringify(o,null,1)),sha:cur.sha,branch:'main'})})})
-    .then(function(r){if(!r.ok)throw {code:'écriture GitHub '+r.status}})}}}
+  var DRAFT='brouillon/edits-draft.json',pubObj=null,draftObj=null,pubBtn=null,disBtn=null,pubMsg=null;
+  function readJson(file){return gh(file+'?ref=main&t='+Date.now()).then(function(r){if(r.status===404)return null;if(!r.ok)throw {code:'lecture GitHub '+r.status};return r.json()}).then(function(j){return j&&{sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}})}
+  function putJson(file,obj,sha,msg){var body={message:msg,content:b64(JSON.stringify(obj,null,1)),branch:'main'};if(sha)body.sha=sha;
+    return gh(file,{method:'PUT',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw {code:'écriture GitHub '+r.status}})}
+  function pending(){return JSON.stringify(draftObj)!==JSON.stringify(pubObj)}
+  function refreshPub(msg){if(!pubBtn)return;var n=pending();pubBtn.disabled=!n;disBtn.disabled=!n;pubBtn.textContent=n?'Mettre en ligne':'Rien à publier';pubMsg.textContent=msg||(n?'Modifications en attente (visibles seulement par toi)':'')}
+  /* Les modifications vont d'abord dans un brouillon ; « Mettre en ligne » les publie. */
+  function store(key){return {set:function(d){return readJson(DRAFT).then(function(cur){var o=cur?cur.data:JSON.parse(JSON.stringify(pubObj));o[key]=d.m;
+      return putJson(DRAFT,o,cur&&cur.sha,'Brouillon depuis le site ('+key+')').then(function(){draftObj=o;refreshPub()})})}}}
+  function publish(){if(!pending()||!confirm('Mettre en ligne les modifications ? Elles seront visibles sur le site dans environ 1 minute.'))return;
+    pubBtn.disabled=true;pubMsg.textContent='Mise en ligne…';
+    readJson(FILE).then(function(cur){return putJson(FILE,draftObj,cur&&cur.sha,'Mise en ligne depuis l’éditeur')}).then(function(){pubObj=JSON.parse(JSON.stringify(draftObj));refreshPub('Mis en ligne ✓ Visible dans environ 1 minute (jusqu’à 10 min selon le cache).')},function(e){pubMsg.textContent='Échec de la mise en ligne ('+(e&&e.code||'erreur')+')';pubBtn.disabled=false})}
+  function discard(){if(!pending()||!confirm('Abandonner les modifications en attente et revenir à la version en ligne ?'))return;
+    readJson(DRAFT).then(function(cur){return cur?putJson(DRAFT,pubObj,cur.sha,'Brouillon abandonné'):null}).then(function(){draftObj=JSON.parse(JSON.stringify(pubObj));loadData(draftObj);refreshPub('Brouillon abandonné.')},function(e){pubMsg.textContent='Échec ('+(e&&e.code||'erreur')+')'})}
+  function addPubUi(){
+    var w=document.createElement('div');w.style.cssText='position:fixed;left:24px;bottom:24px;z-index:2147483200;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 12px G,-apple-system,sans-serif;color:#f3eef6';
+    function mk(t,bg,fg){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='font:600 13px G,-apple-system,sans-serif;border:1px solid rgba(243,238,246,.3);border-radius:999px;padding:10px 16px;cursor:pointer;background:'+bg+';color:'+fg;b.addEventListener('mouseenter',function(){if(!b.disabled)b.style.opacity='.85'});b.addEventListener('mouseleave',function(){b.style.opacity='1'});return b}
+    pubBtn=mk('Rien à publier','#35F2F2','#0e0a12');disBtn=mk('Abandonner','rgba(21,16,25,.9)','#f3eef6');pubMsg=document.createElement('span');pubMsg.style.cssText='background:rgba(21,16,25,.9);border-radius:999px;padding:8px 12px';
+    pubBtn.onclick=publish;disBtn.onclick=discard;
+    var st0=document.createElement('style');st0.textContent='.np-pub button:disabled{opacity:.4;cursor:default}';document.head.appendChild(st0);w.className='np-pub';
+    w.appendChild(pubBtn);w.appendChild(disBtn);w.appendChild(pubMsg);document.body.appendChild(w);refreshPub()}
   DT=store('texts');DM=store('media');DC=store('cards');
   ASSETS={upload:function(f){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej({code:'lecture du fichier'})};
     fr.onload=function(){var name='assets/edits/'+Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]/g,'_');
       gh(name,{method:'PUT',body:JSON.stringify({message:'Ajout média '+f.name,content:String(fr.result).split(',')[1],branch:'main'})})
       .then(function(r){if(!r.ok)throw {code:'envoi GitHub '+r.status};LOCAL[name]=URL.createObjectURL(f);res({url:name})}).catch(rej)};
     fr.readAsDataURL(f)})}};
-  readJson().then(function(cur){loadData(cur.data);document.body.appendChild(bar);addButton()},function(e){alert('Éditeur indisponible : '+(e&&e.code||'erreur'))});
+  readJson(FILE).then(function(pub){pubObj=pub.data;return readJson(DRAFT)}).then(function(dr){draftObj=dr?dr.data:JSON.parse(JSON.stringify(pubObj));loadData(draftObj);document.body.appendChild(bar);addButton();addPubUi()},function(e){alert('Éditeur indisponible : '+(e&&e.code||'erreur'))});
 })();
