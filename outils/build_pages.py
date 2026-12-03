@@ -97,7 +97,7 @@ s=s.replace(old,new)
 rep("pn.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> — '+String(ps.length).padStart(2,'0')+' &nbsp; '+ps[i].dataset.name;","pn.textContent=ps[i].dataset.name;")
 rep('<span id="pnum"><b>01</b> — 09 &nbsp; Ouverture</span>','<span id="pnum">Ouverture</span>')
 # présentation d'Axel
-rep("Derrière la caméra, au montage vidéo et au code pour votre site internet. Il rend la stratégie visible !","DJ depuis plus de 10 ans, l’événementiel n’a aucun secret pour lui. Derrière la caméra, au montage vidéo et au code de ton site internet, il rend la stratégie visible !")
+rep("Derrière la caméra, au montage vidéo et au code pour votre site internet. Il rend la stratégie visible !","DJ depuis plus de 10 ans, l’événementiel, il le côtoie et le connaît. Derrière la caméra, au montage vidéo et au code de ton site internet, il rend la stratégie visible !")
 # « Voir nos réalisations » -> page de toutes les fiches ; la flèche du panneau aussi
 rep('<a class="btn" href="#realisations">Voir nos réalisations</a>','<a class="btn" href="realisations.html">Voir nos réalisations</a>')
 rep('<a class="arrow" href="etude-de-cas.html?p=1">Nos projets</a>','<a class="arrow" href="realisations.html">Toutes nos réalisations</a>')
