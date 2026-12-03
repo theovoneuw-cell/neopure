@@ -154,17 +154,21 @@ $('others').innerHTML=P.map(function(x){return '<a class="oc rv" data-name="'+x.
 """
 r=r[:i0]+LISTJS+r[i1:]
 # styles propres à la liste
-r=r.replace('</style><style id="vague3"></style></head>','''.lst{padding-top:150px;padding-bottom:80px}
-.lst .back{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu);margin-bottom:40px}
-.lst .back a{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--ln);border-radius:999px;color:var(--tx);font-weight:500;transition:border-color .3s}
+r=r.replace('</style><style id="vague3"></style></head>','''.lst{padding-top:32px;padding-bottom:64px}
+.lst .back{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);margin-bottom:28px}
+.lst .back a{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--ln);border-radius:999px;color:var(--tx);font-weight:500;transition:border-color .3s}
 .lst .back a:hover{border-color:rgba(243,238,246,.5)}
 .lst .back b{color:var(--tx);font-weight:500}
-.lst .disp{font-size:72px;line-height:1.02;margin:14px 0 0}
-.lst .lead{max-width:560px;margin-top:22px}
-.lst .others{border:0;padding:56px 0 0}
-.lst .others .row{grid-template-columns:repeat(2,1fr);gap:40px 28px;margin-top:0}
+.lst .disp{font-size:44px;line-height:1.05;margin:10px 0 0}
+.lst .lead{max-width:520px;margin-top:14px;font-size:16px}
+.lst .others{border:0;padding:36px 0 0}
+.lst .others .row{grid-template-columns:repeat(3,1fr);gap:36px 24px;margin-top:0}
+.lst .oc .tx{display:block;padding-top:14px}
+.lst .oc .disp{font-size:26px;margin-top:6px}
+.lst .oc .arrow{display:inline-block;margin-top:12px;white-space:nowrap}
 .pick a.all{color:var(--tx);border-color:rgba(243,238,246,.3);padding:6px 16px;margin-right:10px}
-@media (max-width:760px){.lst{padding-top:96px;padding-bottom:48px}.lst .disp{font-size:40px}.lst .others .row{grid-template-columns:1fr;gap:28px}}
+@media (max-width:1100px){.lst .others .row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.lst{padding-top:20px;padding-bottom:48px}.lst .disp{font-size:34px}.lst .oc .disp{font-size:24px}.lst .others .row{grid-template-columns:1fr;gap:28px}}
 </style><style id="vague3"></style></head>''',1)
 # la barre : « Réalisations » est la page courante ; le logo et « Accueil » ramènent au site
 open(OUT+'/realisations.html','w',encoding='utf-8').write(r)
