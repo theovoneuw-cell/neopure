@@ -1,4 +1,4 @@
-/* Contenus validés dans la maquette (textes, photos, vidéos, cartes Réalisations) : appliqués sur les pages. */
+/* Contenus de la maquette + éditeur (?edit). Les données viennent de pages/edits-data.json au build. */
 /* Back-office de la maquette : réservé aux éditeurs du lien (Axel, Charlène).
    - Textes et titres : clic sur un texte → édition sur place (Entrée valide, Échap annule).
    - Photos et vidéos : clic sur un visuel → choix d'un fichier, envoyé dans l'artifact (assets).
@@ -13,7 +13,7 @@
   function norm(h){return (h||'').replace(/\s+/g,' ').trim()}
   function key(v){if(!v)return null;try{var p=new URL(v,location.href).pathname,i=p.lastIndexOf('/assets/');return i<0?null:p.slice(i+8)}catch(e){return null}}
   function bgUrl(el){var m=/url\((["']?)([^"')]+)\1\)/.exec(el.getAttribute('style')||'');return m?m[2]:null}
-  function okUrl(u){return typeof u==='string'&&/^(https:\/\/|\/_blob\/)/.test(u)}
+  function okUrl(u){return typeof u==='string'&&/^(https:\/\/|\/_blob\/|assets\/edits\/)/.test(u)}
   function clean(html){ // seules les balises de mise en forme simples passent
     var t=document.createElement('template');t.innerHTML=html;
     (function walk(n){
@@ -36,7 +36,7 @@
   function textual(el){ // un bloc de texte : du texte, et seulement des enfants « en ligne »
     if(!el||el.nodeType!==1||SKIP.test(el.tagName)||el.isContentEditable&&el!==ed)return false;
     if(el.closest('.bo-bar,.demo,.bo-btn'))return false;
-
+     // services : modifiés par la fenêtre « Expertises » (un lien ne se laisse pas éditer proprement)
      // conteneur flex/grid : le texte saisi sauterait de place
     if(el.querySelector('img,video,picture,svg,[style*="url("]'))return false; // une carte avec visuel n'est pas un texte
     var has=false;
@@ -60,7 +60,7 @@
     var img=a!=='bg',cur=img?el.getAttribute(a):bgUrl(el);if(!cur)return;
     var o=el.getAttribute('data-bo-o-'+a);
     if(o!==null&&cur!==el.getAttribute('data-bo-r-'+a))o=null; // la page a changé le visuel elle-même
-    var base=o!==null?o:cur,e=ent(key(base)),want=e&&e.t===kind?e.u:base;
+    var base=o!==null?o:cur,e=ent(key(base)),want=e&&e.t===kind?LOC(e.u):base;
     if(want!==cur){if(img)el.setAttribute(a,want);else el.style.backgroundImage='url("'+want+'")'}
     if(want!==base){el.setAttribute('data-bo-o-'+a,base);el.setAttribute('data-bo-r-'+a,img?want:bgUrl(el))}
     else{el.removeAttribute('data-bo-o-'+a);el.removeAttribute('data-bo-r-'+a)}
@@ -68,7 +68,7 @@
   }
   var CP=['position','top','right','bottom','left','width','height','max-width','max-height','object-fit','object-position','border-radius','z-index','aspect-ratio','margin','grid-area','flex'];
   function swapIn(el,type,url,mode){ // remplacement de nature différente : on pose l'autre élément à la place
-    var tag=type==='video'?'VIDEO':'IMG',s=el.__boSwap;
+    url=LOC(url);var tag=type==='video'?'VIDEO':'IMG',s=el.__boSwap;
     if(s&&s.tagName!==tag){s.remove();s=null}
     if(!s){
       s=document.createElement(tag.toLowerCase());s.className='bo-swap';s.setAttribute('aria-hidden','true');s.alt='';
@@ -274,7 +274,7 @@
   }
   function preview(u,t,cls){
     var p;if(t==='video'){p=document.createElement('video');p.muted=true;p.loop=true;p.autoplay=true;p.playsInline=true;p.setAttribute('muted','')}else{p=document.createElement('img');p.alt=''}
-    p.className='bo-pv'+(cls?' bo-'+cls:'');if(u)p.src=u;return p;
+    p.className='bo-pv'+(cls?' bo-'+cls:'');if(u)p.src=LOC(u);return p;
   }
   function shrink(f){ // photo redimensionnée (2400 px max, JPEG) avant l'envoi : les originaux font souvent plus de 20 Mo
     if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(f.type)||f.size<1.5*1024*1024&&f.type!=='image/heic')return Promise.resolve(f);
@@ -314,6 +314,7 @@
     var o=cardOrig(w),c=CM[cardKey(w)],th,v='',imgs='';
     if(c){th=c.thumb||o.thumb;if(c.mode==='video')v=c.video||'';if(c.mode==='photos')imgs=[th].concat(c.photos||[]).join(',')}
     else{th=o.thumb;v=o.v;imgs=o.imgs}
+    th=LOC(th);v=LOC(v);imgs=imgs.split(',').map(LOC).join(',');
     w.setAttribute('data-thumb',th);
     if(v)w.setAttribute('data-v',v);else w.removeAttribute('data-v');
     if(imgs)w.setAttribute('data-imgs',imgs);else w.removeAttribute('data-imgs');
@@ -517,10 +518,43 @@
   // ---------- capacités : lecture pour tous les visiteurs connectés, écriture réservée aux éditeurs
   obs.observe(document.body,OBS);
   document.head.appendChild(css);
-  var DATA={"cards": [{"k": "etude-de-cas.html?p=4", "mode": "video", "photos": [], "thumb": "assets/edits/fea36523eb.jpg", "video": "assets/gallery/vid-02.mp4"}, {"k": "etude-de-cas.html?p=3", "mode": "video", "photos": ["assets/gallery/g10.jpg", "assets/gallery/g08.jpg"], "thumb": "assets/edits/83934a05ae.jpg", "video": "assets/edits/9aae126a29.mp4"}, {"k": "etude-de-cas.html?p=2", "mode": "video", "photos": ["assets/drive/evazion-1.jpg", "assets/drive/evazion-2.jpg", "assets/drive/evazion-3.jpg"], "thumb": "assets/gallery/../drive/evazion-1.jpg", "video": "assets/edits/09c5b8815a.mp4"}], "texts": [["<b>Canoë Rapido</b> · Loisirs nature", "<b>Canoë Rapido</b> · CM, photo &amp; vidéo"], ["<b>Jessica P.</b> · Les Halles Éphémères", "<b>Jessica P.</b> · Co-organisation &amp; Communication"], ["<b>Théo H.</b> · Photos, vidéos &amp; réseaux", "<b>Théo H.</b> · CM, photo &amp; vidéo"], ["On te propose un plan d'action", "Plan d'action"], ["On suit les résultats", "Suivi des résultats"], ["Une idée, une question, un projet encore flou ? Charlène et Axel te répondent. Appel de 30 min, sans engagement.", "Une idée, une question, un projet encore flou ? Appel de 30 min, sans engagement."], ["Un appel pour cerner et comprendre ton projet.", "Un rendez-vous pour comprendre et cerner tes objectifs."], ["Sans engagement. Réponse sous 24 h.", "Sans engagement. On revient vers toi très vite !"], ["<span class=\"stars\" aria-hidden=\"true\">★★★★★</span><span><b>5,0</b> sur Google · <b>6</b> avis</span>", "<span class=\"stars\">★★★★★</span><span><b>5,0</b> sur Google</span>"], ["<span>Client<b id=\"m-client\">Le Petit Jardin</b></span><span>Durée<b id=\"m-duree\">6 mois</b></span><span>Année<b id=\"m-annee\">2025</b></span>", "<span>Client<b>Le Petit Jardin</b></span><span>Durée 3 ans</span><span>Année<b>2025</b></span>"], ["Durée<b id=\"m-duree\">6 mois</b>", "Depuis<b>2024</b>"], ["Année<b id=\"m-annee\">2025</b>", "Collaboration<b>En cours</b>"], ["<b>+12K</b><span>abonnés Instagram <em>en 6 mois</em></span>", "<b>+14K</b><span>abonnés Instagram</span>"], ["<b>×3</b><span>réservations en ligne <em>vs. avant</em></span>", "<b>+62K</b><span>j'aimes pour 43 posts</span>"], ["<b>1,8M</b><span>vues sur les Reels <em>cumulées</em></span>", "<b>2,4M</b><span>vues sur les Reels <em>cumulées</em></span>"], ["Une cuisine au feu de bois que personne ne voyait passer sur Instagram.", "Une formule à volonté au barbecue à faire connaitre."], ["Un tournage par semaine, des Reels cuisine et la gestion complète du compte.", "Un tournage par mois, des Reels cuisine et la gestion complète du compte."], ["Complet chaque week-end, avec une clientèle qui vient « pour la vidéo ».", "Restaurant complet toute la saison, avec une clientèle qui vient pour beaucoup des réseaux sociaux."], ["<b>Une activité spectaculaire, mal racontée.</b> On a filmé l’aventure telle qu’on la vit au volant.", "<b>Une activité originale a mettre en avant sur les réseaux.</b>"], ["<b>Une journée nature, à faire vivre toute l’année.</b> On produit les contenus et on gère les réseaux depuis deux ans.", "<b>Une activité nature, à faire vivre le temps d'une saison.</b> Création de contenu et gestion des réseaux depuis 2025."], ["<b>+…</b><span>de vues <em>chiffre à fournir</em></span>", "<b>+900K</b><span>de vues</span>"], ["<b>+…</b><span>abonnés <em>chiffre à fournir</em></span>", "<b>+800</b><span>abonnés</span>"], ["Année<b id=\"m-annee\">2024 – 2026</b>", "Année<b>2025</b>"], ["Durée<b id=\"m-duree\">2 ans</b>", "Durée<b>Depuis 2025</b>"], ["<b>Deux éditions, une communication à 360°.</b> Stratégie, tournages et shootings pour le Domaine Ambrussum, en mai et en octobre 2026.", "<b>Deux éditions, une communication à 360°.</b> Stratégie, tournages et shootings pour le Domaine Ambrussum."], ["<b>Un lieu magnifique, une image à construire.</b> On a posé une identité visuelle cohérente, du feed à l’événement.", "<b>Un lieu magnifique, une image à construire.</b> On a posé une identité visuelle cohérente, et simplement mit en valeur ce qui été déjà là."], ["<b>+9K</b><span>j’aime <em>depuis septembre 2025</em></span>", "<b>+9K</b><span>j’aime</span>"], ["Un lieu de charme sans image forte sur les réseaux.", "Faire connaitre les nouveauté du restaurant La Maison de Rêve."], ["Shooting du lieu, ligne éditoriale et organisation de deux soirées.", "Ligne éditoriale, tournage et publication de contenu axés sur ces nouveautés."], ["Un compte qui ressemble au lieu, et des soirées complètes.", "Les différents rendez-vous affichés complets sur toute la durée de notre collaboration."], ["<b class=\"fx\">42</b><span class=\"l\">marques accompagnées</span><small>depuis 2022</small>", "<b class=\"fx\">+ 10</b><span class=\"l\">entreprises accompagnées</span><small>depuis 2022</small>"], ["Tu n'as rien à préparer : on prévoit le planning éditorial et on s'occupe du tournage. Tu reçois tous tes contenus sur Neopilot, notre outil de suivi 100 % transparent.", "Tu n'as rien à préparer : on prévoit le planning éditorial et on s'occupe du tournage. Tu reçois tous tes contenus sur Neopilot, notre outil de suivi entre toi et l'agence."], ["<b>Alexis K.</b> · Le Petit Jardin", "<b>Alexis K.</b> · CM, photo &amp; vidéo"], ["<b>Julie B.</b> · Cliente fidèle", "<b>Julie B.</b> · Photo &amp; Co-organisation"], ["<b>Chrystelle B.</b> · Cliente", "<b>Chrystelle B.</b> · Vidéo"], ["Shootings et reels tournés chez toi, prêts à poster.", "Prise de vue sur site, montage vidéo et retouche photo : des contenus qui valorisent la marque."], ["On gère tes comptes et on lance des campagnes ciblées.", "On anime vos comptes et on pilote des campagnes qui touchent les bonnes personnes."], ["Un site à ton image et une fiche Google qui te fait trouver.", "Un site qui donne envie et une fiche Google optimisée pour être trouvé sur Maps."], ["Aftermovie et reels pour faire vivre l’événement.", "Aftermovie et reels pour faire vivre l’événement avant, pendant, et après."], ["Son, lumière et ambiance calée sur ton public.", "+ de 10 ans d'expérience, ne laisse plus de place au hasard pour tes évènements."], ["<span class=\"ln-w\"><span class=\"ln-i\" style=\"transition-delay: 80ms;\">Pas qu’une simple agence,</span></span><span class=\"ln-w\"><span class=\"ln-i\" style=\"transition-delay: 190ms;\">2 <em class=\"gr\">couteaux suisses</em> experts dans leur domaine<i class=\"dt\"></i></span></span>", "<span class=\"ln-w\"><span class=\"ln-i\">Pas qu’une simple agence,</span></span><span class=\"ln-w\"><span class=\"ln-i\">2 <em class=\"gr\">couteaux suisses</em> experts dans leur domaine<i class=\"dt\"></i></span></span>"], ["Nos résultats · Événementiel", "Nos résultats · DOMAINE ÉVÈNEMENTIEL"], ["Nos résultats · Hôtellerie", "Nos résultats · RESTAURANT &amp; DOMAINE"]], "media": [["drive/food-2.jpg", "assets/edits/819e9e0156.jpg", "image"], ["drive/food-1.jpg", "assets/edits/71bf9dcb05.jpg", "image"], ["gallery/g06.jpg", "assets/edits/550a0e5f45.jpg", "image"], ["drive/jardin-3.jpg", "assets/edits/bab831889d.jpg", "image"], ["gallery/g07.jpg", "assets/edits/f73b00af55.jpg", "image"], ["gallery/g12.jpg", "assets/edits/b38fc8817e.mp4", "video"], ["gallery/g09.jpg", "assets/edits/bfa5d93cbc.jpg", "image"], ["gallery/vid-02.mp4", "assets/edits/f3ac4a03f4.mp4", "video"], ["gallery/g04.jpg", "assets/edits/8c258ee4a1.jpg", "image"], ["gallery/g02.jpg", "assets/edits/83934a05ae.jpg", "image"], ["gallery/g10.jpg", "assets/edits/9aae126a29.mp4", "video"], ["gallery/vid-01.mp4", "assets/edits/a3d423ed88.jpg", "image"], ["gallery/g08.jpg", "assets/edits/e9ad4da440.jpg", "image"]]};
-  var u=function(x){return typeof x==='string'?x:''};
-  DATA.cards.forEach(function(c){CM[c.k]={thumb:u(c.thumb),mode:c.mode,video:u(c.video),photos:c.photos.map(u).filter(Boolean)}});
-  DATA.texts.forEach(function(p){TM[norm(p[0])]=clean(p[1])});
-  DATA.media.forEach(function(p){MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
-  applyCards();all();window.npEdits=all;
+  var DATA=__DATA__;
+  var LOCAL={};function LOC(u){return LOCAL[u]||u}
+  var REPO='theovoneuw-cell/neopure',FILE='pages/edits-data.json';
+  function loadData(d){
+    var u=function(x){return typeof x==='string'&&(okUrl(x)||/^assets\/[\w\/.\-]+$/.test(x))?x:''};
+    CM={};TM={};MM={};
+    (d.cards||[]).forEach(function(c){CM[c.k]={thumb:u(c.thumb),mode:c.mode,video:u(c.video),photos:(c.photos||[]).map(u).filter(Boolean)}});
+    (d.texts||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&typeof p[1]==='string')TM[norm(p[0])]=clean(p[1])});
+    (d.media||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&okUrl(p[1]))MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
+    applyCards();all();
+  }
+  loadData(DATA);window.npEdits=all;
+  /* Éditeur : réservé à l'adresse ?edit (puis mémorisé sur cet ordinateur ; ?edit=0 pour le quitter). */
+  var EDIT=false;try{
+    if(/[?&]edit=0(&|$)/.test(location.search))localStorage.removeItem('npEdit');
+    else if(/[?&]edit(=1)?(&|$)/.test(location.search))localStorage.setItem('npEdit','1');
+    EDIT=localStorage.getItem('npEdit')==='1';
+  }catch(e){}
+  if(!EDIT)return;
+  function tok(){var t=null;try{t=localStorage.getItem('npGh')}catch(e){}
+    if(!t){t=(prompt('Éditeur Neopure : colle ton jeton d’accès GitHub (une seule fois sur cet ordinateur).')||'').trim();if(t)try{localStorage.setItem('npGh',t)}catch(e){}}
+    return t}
+  function gh(path,opt){opt=opt||{};var t=tok();if(!t)return Promise.reject({code:'pas de jeton'});
+    opt.headers={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+    return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,opt).then(function(r){
+      if(r.status===401||r.status===403){try{localStorage.removeItem('npGh')}catch(e){}throw {code:'jeton refusé'}}
+      return r})}
+  function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+  function readJson(){return gh(FILE+'?ref=main&t='+Date.now()).then(function(r){if(!r.ok)throw {code:'lecture GitHub '+r.status};return r.json()}).then(function(j){return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}})}
+  function store(key){return {set:function(d){return readJson().then(function(cur){var o=cur.data;o[key]=d.m;
+      return gh(FILE,{method:'PUT',body:JSON.stringify({message:'Édition depuis le site ('+key+')',content:b64(JSON.stringify(o,null,1)),sha:cur.sha,branch:'main'})})})
+    .then(function(r){if(!r.ok)throw {code:'écriture GitHub '+r.status}})}}}
+  DT=store('texts');DM=store('media');DC=store('cards');
+  ASSETS={upload:function(f){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej({code:'lecture du fichier'})};
+    fr.onload=function(){var name='assets/edits/'+Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]/g,'_');
+      gh(name,{method:'PUT',body:JSON.stringify({message:'Ajout média '+f.name,content:String(fr.result).split(',')[1],branch:'main'})})
+      .then(function(r){if(!r.ok)throw {code:'envoi GitHub '+r.status};LOCAL[name]=URL.createObjectURL(f);res({url:name})}).catch(rej)};
+    fr.readAsDataURL(f)})}};
+  readJson().then(function(cur){loadData(cur.data);document.body.appendChild(bar);addButton()},function(e){alert('Éditeur indisponible : '+(e&&e.code||'erreur'))});
 })();

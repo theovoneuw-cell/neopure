@@ -18,6 +18,15 @@ module.exports = function (eleventyConfig) {
     return typeof p === "string" ? p.replace(/^\/+/, "") : p;
   });
 
+  // edits.js = modèle (contenus de la maquette + éditeur ?edit) + données de pages/edits-data.json.
+  // Généré à chaque build : l'éditeur n'a qu'à modifier le JSON, le site se met à jour tout seul.
+  eleventyConfig.on("eleventy.after", function () {
+    var fs = require("fs");
+    var tpl = fs.readFileSync("outils/edits.template.js", "utf8");
+    var data = fs.readFileSync("pages/edits-data.json", "utf8");
+    fs.writeFileSync("_site/edits.js", tpl.replace("__DATA__", function () { return data; }));
+  });
+
   return {
     dir: { input: "src", output: "_site", data: "_data" },
     htmlTemplateEngine: "njk",

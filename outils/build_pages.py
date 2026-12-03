@@ -126,25 +126,67 @@ for m in D['media']: m[1]=local(m[1])
 bo=open(V3+'/bo.js',encoding='utf-8').read()
 i=bo.find("  obs.observe(document.body,OBS);\n  if(!window.claude")
 assert i>0
-head_js=bo[:i]
-for frag in ["    if(el.closest('.sv'))return false;","var dp=getComputedStyle(el).display;if(el!==ed&&/flex|grid/.test(dp))return false;"]:
-    j=head_js.find(frag); assert j>=0,frag
-    k=head_js.find('\n',j) if frag.startswith('    if') else j+len(frag)
-    head_js=head_js[:j]+head_js[k:]
-bo=head_js+bo[i:]
-i=len(head_js)
+src=bo[:i]
+def sub(old,new):
+    global src
+    assert src.count(old)==1,old
+    src=src.replace(old,new)
+# textes dans .sv (expertises) et conteneurs flex/grid : appliqués aussi au chargement
+sub("    if(el.closest('.sv'))return false;","    ")
+sub("var dp=getComputedStyle(el).display;if(el!==ed&&/flex|grid/.test(dp))return false;","")
+# accepte les fichiers du site, et affiche les nouveaux fichiers tout de suite (avant le redéploiement)
+sub("/^(https:\\/\\/|\\/_blob\\/)/.test(u)","/^(https:\\/\\/|\\/_blob\\/|assets\\/edits\\/)/.test(u)")
+sub("want=e&&e.t===kind?e.u:base;","want=e&&e.t===kind?LOC(e.u):base;")
+sub("var tag=type==='video'?'VIDEO':'IMG',s=el.__boSwap;","url=LOC(url);var tag=type==='video'?'VIDEO':'IMG',s=el.__boSwap;")
+sub("    w.setAttribute('data-thumb',th);","    th=LOC(th);v=LOC(v);imgs=imgs.split(',').map(LOC).join(',');\n    w.setAttribute('data-thumb',th);")
+sub("if(u)p.src=u;","if(u)p.src=LOC(u);")
 tail="""  obs.observe(document.body,OBS);
   document.head.appendChild(css);
-  var DATA=%s;
-  var u=function(x){return typeof x==='string'?x:''};
-  DATA.cards.forEach(function(c){CM[c.k]={thumb:u(c.thumb),mode:c.mode,video:u(c.video),photos:c.photos.map(u).filter(Boolean)}});
-  DATA.texts.forEach(function(p){TM[norm(p[0])]=clean(p[1])});
-  DATA.media.forEach(function(p){MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
-  applyCards();all();window.npEdits=all;
+  var DATA=__DATA__;
+  var LOCAL={};function LOC(u){return LOCAL[u]||u}
+  var REPO='theovoneuw-cell/neopure',FILE='pages/edits-data.json';
+  function loadData(d){
+    var u=function(x){return typeof x==='string'&&(okUrl(x)||/^assets\\/[\\w\\/.\\-]+$/.test(x))?x:''};
+    CM={};TM={};MM={};
+    (d.cards||[]).forEach(function(c){CM[c.k]={thumb:u(c.thumb),mode:c.mode,video:u(c.video),photos:(c.photos||[]).map(u).filter(Boolean)}});
+    (d.texts||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&typeof p[1]==='string')TM[norm(p[0])]=clean(p[1])});
+    (d.media||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&okUrl(p[1]))MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
+    applyCards();all();
+  }
+  loadData(DATA);window.npEdits=all;
+  /* Éditeur : réservé à l'adresse ?edit (puis mémorisé sur cet ordinateur ; ?edit=0 pour le quitter). */
+  var EDIT=false;try{
+    if(/[?&]edit=0(&|$)/.test(location.search))localStorage.removeItem('npEdit');
+    else if(/[?&]edit(=1)?(&|$)/.test(location.search))localStorage.setItem('npEdit','1');
+    EDIT=localStorage.getItem('npEdit')==='1';
+  }catch(e){}
+  if(!EDIT)return;
+  function tok(){var t=null;try{t=localStorage.getItem('npGh')}catch(e){}
+    if(!t){t=(prompt('Éditeur Neopure : colle ton jeton d’accès GitHub (une seule fois sur cet ordinateur).')||'').trim();if(t)try{localStorage.setItem('npGh',t)}catch(e){}}
+    return t}
+  function gh(path,opt){opt=opt||{};var t=tok();if(!t)return Promise.reject({code:'pas de jeton'});
+    opt.headers={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+    return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,opt).then(function(r){
+      if(r.status===401||r.status===403){try{localStorage.removeItem('npGh')}catch(e){}throw {code:'jeton refusé'}}
+      return r})}
+  function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+  function readJson(){return gh(FILE+'?ref=main&t='+Date.now()).then(function(r){if(!r.ok)throw {code:'lecture GitHub '+r.status};return r.json()}).then(function(j){return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))))}})}
+  function store(key){return {set:function(d){return readJson().then(function(cur){var o=cur.data;o[key]=d.m;
+      return gh(FILE,{method:'PUT',body:JSON.stringify({message:'Édition depuis le site ('+key+')',content:b64(JSON.stringify(o,null,1)),sha:cur.sha,branch:'main'})})})
+    .then(function(r){if(!r.ok)throw {code:'écriture GitHub '+r.status}})}}}
+  DT=store('texts');DM=store('media');DC=store('cards');
+  ASSETS={upload:function(f){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej({code:'lecture du fichier'})};
+    fr.onload=function(){var name='assets/edits/'+Date.now().toString(36)+'-'+f.name.replace(/[^\\w.\\-]/g,'_');
+      gh(name,{method:'PUT',body:JSON.stringify({message:'Ajout média '+f.name,content:String(fr.result).split(',')[1],branch:'main'})})
+      .then(function(r){if(!r.ok)throw {code:'envoi GitHub '+r.status};LOCAL[name]=URL.createObjectURL(f);res({url:name})}).catch(rej)};
+    fr.readAsDataURL(f)})}};
+  readJson().then(function(cur){loadData(cur.data);document.body.appendChild(bar);addButton()},function(e){alert('Éditeur indisponible : '+(e&&e.code||'erreur'))});
 })();
-""" % json.dumps({'cards':D['cards'],'texts':D['texts'],'media':D['media']},ensure_ascii=False)
-js='/* Contenus validés dans la maquette (textes, photos, vidéos, cartes Réalisations) : appliqués sur les pages. */\n'+bo[:i]+tail
-open(OUT+'/edits.js','w',encoding='utf-8').write(js)
+"""
+open(ROOT+'/outils/edits.template.js','w',encoding='utf-8').write('/* Contenus de la maquette + éditeur (?edit). Les données viennent de pages/edits-data.json au build. */\n'+src+tail)
+dj=OUT+'/edits-data.json'
+if not os.path.exists(dj):
+    json.dump({'cards':D['cards'],'texts':D['texts'],'media':D['media']},open(dj,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for f in ['index.html','etude-de-cas.html']:
     t=open(OUT+'/'+f,encoding='utf-8').read()
     old='if(k<1)requestAnimationFrame(f)})(t0)}'
