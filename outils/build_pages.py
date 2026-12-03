@@ -118,6 +118,18 @@ old="nums:[['2','éditions','mai et octobre 2026'],['+…','visiteurs','chiffre 
 assert old in t
 t=t.replace(old,"nums:[['2','éditions','mai et octobre 2026']],")
 t=t.replace('<div class="mbar"><a href="#">Appeler</a><a href="#">WhatsApp</a>',f'<div class="mbar"><a href="{TEL}">Appeler</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>')
+# fiches : en-tête plus compact (le contenu suit tout de suite) et bloc d'action en violet (comme la Méthode)
+FICHE_CSS='''@media (min-width:761px){
+.hx{height:auto;min-height:0;max-height:none}
+.hx .hin{height:auto;justify-content:flex-start;gap:clamp(32px,8vh,88px);padding-top:28px;padding-bottom:72px}
+.hx .disp{font-size:68px}
+}
+@media (max-width:760px){.hx .hin{min-height:600px}}
+.cta{margin:16px 12px;border-radius:28px;background:radial-gradient(110% 95% at 88% 8%,#5a2a8a 0%,#33175a 42%,#1b0e30 100%);--ln:rgba(243,238,246,.22);--mu:#cdbcdd}
+.cta .lab{color:#e3d5ee}
+'''
+assert '</style><style id="vague3"></style></head>' in t
+t=t.replace('</style><style id="vague3"></style></head>',FICHE_CSS+'</style><style id="vague3"></style></head>',1)
 # la barre « Réalisations » des pages projet mène à la liste ; lien « tous les projets » dans le sélecteur
 t=t.replace('<a class="on" href="./#realisations" aria-current="page">Réalisations</a>','<a class="on" href="realisations.html" aria-current="page">Réalisations</a>')
 assert '<span class="lab">Projets</span>' in t
