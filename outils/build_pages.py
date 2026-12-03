@@ -93,6 +93,9 @@ new="""      var bt=fm.querySelector('.btn');bt.disabled=true;var lab=bt.textCon
         return fetch('https://formsubmit.co/ajax/neopurecom@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:fb}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok||String(d.success)==='false')throw 0;okShow()})})})
       .catch(fail);});}""".replace('%KEY%',KEY)
 s=s.replace(old,new)
+# « Voir nos réalisations » -> page de toutes les fiches ; la flèche du panneau aussi
+rep('<a class="btn" href="#realisations">Voir nos réalisations</a>','<a class="btn" href="realisations.html">Voir nos réalisations</a>')
+rep('<a class="arrow" href="etude-de-cas.html?p=1">Nos projets</a>','<a class="arrow" href="realisations.html">Toutes nos réalisations</a>')
 # parcours : les avis juste après les résultats
 a=s.find('<section class="p p6" id="avis"'); b=s.find('</section>',a)+len('</section>')
 assert a>0
@@ -115,10 +118,56 @@ old="nums:[['2','éditions','mai et octobre 2026'],['+…','visiteurs','chiffre 
 assert old in t
 t=t.replace(old,"nums:[['2','éditions','mai et octobre 2026']],")
 t=t.replace('<div class="mbar"><a href="#">Appeler</a><a href="#">WhatsApp</a>',f'<div class="mbar"><a href="{TEL}">Appeler</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>')
+# la barre « Réalisations » des pages projet mène à la liste ; lien « tous les projets » dans le sélecteur
+t=t.replace('<a class="on" href="./#realisations" aria-current="page">Réalisations</a>','<a class="on" href="realisations.html" aria-current="page">Réalisations</a>')
+assert '<span class="lab">Projets</span>' in t
+t=t.replace('<span class="lab">Projets</span>','<a class="all" href="realisations.html">← Tous les projets</a>')
 head,body=skeleton(t)
 seo2=SEO.replace('<link rel="canonical" href="https://neopure-studio.fr/">','<link rel="canonical" href="https://neopure-studio.fr/etude-de-cas.html">').replace('<title>Neopure — Agence com\' &amp; événementiel à Montpellier</title>','<title>Nos réalisations — Neopure</title>')
 doc=f'<!doctype html>\n<html lang="fr"><head>\n{seo2}{head}</head><body>\n{body}\n</body></html>\n'
 open(OUT+'/etude-de-cas.html','w',encoding='utf-8').write(doc)
+
+# ---------- page « Toutes nos réalisations » (même gabarit que les fiches) ----------
+r=doc
+r=r.replace('<title>Nos réalisations — Neopure</title>','<title>Nos réalisations — Neopure, agence com\' &amp; événementiel à Montpellier</title>')
+r=r.replace('https://neopure-studio.fr/etude-de-cas.html','https://neopure-studio.fr/realisations.html')
+r=r.replace('<meta name="description" content="Agence de communication et d\'événementiel à Montpellier : réseaux sociaux, photo &amp; vidéo, sites web, DJ, team building. Réserve un appel gratuit.">','<meta name="description" content="Toutes les réalisations de Neopure : restaurants, loisirs, hôtellerie, événementiel. Découvre les projets et les résultats obtenus pour nos clients à Montpellier et dans le sud.">')
+a=r.find('<main>'); b=r.find('</main>')+len('</main>')
+MAIN='''<main>
+  <section class="w lst" aria-label="Toutes nos réalisations">
+    <nav class="back" aria-label="Retour"><a href="./">← Retour au site</a><span>/</span><b>Réalisations</b></nav>
+    <p class="lab rv">Nos réalisations</p>
+    <h1 class="disp rv">Des projets,<br><em class="gr">des résultats</em><i class="dt"></i></h1>
+    <p class="lead rv">Choisis un projet pour voir ce qu'on a fait, et ce que ça a changé pour nos clients.</p>
+    <div class="others"><div class="row" id="others"></div></div>
+  </section>
+</main>'''
+r=r[:a]+MAIN+r[b:]
+# script : remplace le rendu d'une fiche par le rendu de la liste
+i0=r.find("var i=Math.max(0,Math.min(P.length-1")
+i1=r.find("var io=new IntersectionObserver")
+assert i0>0 and i1>i0
+LISTJS="""var $=function(id){return document.getElementById(id)};
+document.title='Nos réalisations — Neopure';
+var th=function(x){return x.media.poster||x.media.img};
+$('others').innerHTML=P.map(function(x){return '<a class="oc rv" data-name="'+x.client+'" data-slug="'+x.slug+'" href="etude-de-cas.html?p='+x.slug+'"><span class="thw"><span class="th" style="background-image:url('+th(x)+')"></span></span><span class="tx"><span><span class="lab">'+x.cat.replace('Nos résultats · ','')+'</span><span class="disp" style="display:block">'+x.title.replace('<br>',' ')+'</span></span><span class="arrow">Voir le projet</span></span></a>'}).join('');
+"""
+r=r[:i0]+LISTJS+r[i1:]
+# styles propres à la liste
+r=r.replace('</style><style id="vague3"></style></head>','''.lst{padding-top:150px;padding-bottom:80px}
+.lst .back{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu);margin-bottom:40px}
+.lst .back a{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--ln);border-radius:999px;color:var(--tx);font-weight:500;transition:border-color .3s}
+.lst .back a:hover{border-color:rgba(243,238,246,.5)}
+.lst .back b{color:var(--tx);font-weight:500}
+.lst .disp{font-size:72px;line-height:1.02;margin:14px 0 0}
+.lst .lead{max-width:560px;margin-top:22px}
+.lst .others{border:0;padding:56px 0 0}
+.lst .others .row{grid-template-columns:repeat(2,1fr);gap:40px 28px;margin-top:0}
+.pick a.all{color:var(--tx);border-color:rgba(243,238,246,.3);padding:6px 16px;margin-right:10px}
+@media (max-width:760px){.lst{padding-top:96px;padding-bottom:48px}.lst .disp{font-size:40px}.lst .others .row{grid-template-columns:1fr;gap:28px}}
+</style><style id="vague3"></style></head>''',1)
+# la barre : « Réalisations » est la page courante ; le logo et « Accueil » ramènent au site
+open(OUT+'/realisations.html','w',encoding='utf-8').write(r)
 print('ok')
 
 
@@ -169,7 +218,7 @@ tail="""  obs.observe(document.body,OBS);
     (d.media||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&okUrl(p[1]))MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
     applyCards();all();
   }
-  loadData(DATA);window.npEdits=all;
+  loadData(DATA);window.npEdits=all;window.npData=DATA;
   /* Éditeur : réservé à l'adresse ?edit (puis mémorisé sur cet ordinateur ; ?edit=0 pour le quitter). */
   var EDIT=false;try{
     if(/[?&]edit=0(&|$)/.test(location.search))localStorage.removeItem('npEdit');
@@ -220,10 +269,12 @@ open(ROOT+'/outils/edits.template.js','w',encoding='utf-8').write('/* Contenus d
 dj=OUT+'/edits-data.json'
 if not os.path.exists(dj):
     json.dump({'cards':D['cards'],'texts':D['texts'],'media':D['media']},open(dj,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-for f in ['index.html','etude-de-cas.html']:
+for f in ['index.html','etude-de-cas.html','realisations.html']:
     t=open(OUT+'/'+f,encoding='utf-8').read()
     old='if(k<1)requestAnimationFrame(f)})(t0)}'
     if old in t: t=t.replace(old,'if(k<1)requestAnimationFrame(f);else if(window.npEdits)window.npEdits()})(t0)}')
-    t=t.replace('</body></html>','<script src="edits.js?v=20261203"></script>\n</body></html>')
+    extra=''
+    if f=='realisations.html': extra='<script>(function(){var c=(window.npData&&window.npData.cards)||[];c.forEach(function(x){var m=/p=(\\d+)/.exec(x.k);if(!m||!x.thumb)return;var el=document.querySelector(\'.oc[data-slug="\'+m[1]+\'"] .th\');if(el)el.style.backgroundImage=\'url("\'+x.thumb+\'")\'})})()</script>'
+    t=t.replace('</body></html>','<script src="edits.js?v=20261203"></script>\n'+extra+'\n</body></html>')
     open(OUT+'/'+f,'w',encoding='utf-8').write(t)
 print('edits ok')

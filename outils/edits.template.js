@@ -529,7 +529,7 @@
     (d.media||[]).forEach(function(p){if(p&&typeof p[0]==='string'&&okUrl(p[1]))MM[p[0]]={u:p[1],t:p[2]==='video'?'video':'image'}});
     applyCards();all();
   }
-  loadData(DATA);window.npEdits=all;
+  loadData(DATA);window.npEdits=all;window.npData=DATA;
   /* Éditeur : réservé à l'adresse ?edit (puis mémorisé sur cet ordinateur ; ?edit=0 pour le quitter). */
   var EDIT=false;try{
     if(/[?&]edit=0(&|$)/.test(location.search))localStorage.removeItem('npEdit');
