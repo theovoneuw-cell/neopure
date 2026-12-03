@@ -922,7 +922,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
         <div class="two"><label for="f-ent">Entreprise <i>facultatif</i><input id="f-ent" name="entreprise" autocomplete="organization" placeholder="Nom de ton activité"></label><label for="f-tel">Téléphone <i>facultatif</i><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></label></div>
         <div class="fld"><span class="fl" id="need-l">Ton besoin <i>plusieurs choix possibles</i></span><div class="chips" role="group" aria-labelledby="need-l"><button type="button" aria-pressed="false">Stratégie</button><button type="button" aria-pressed="false">Réseaux sociaux</button><button type="button" aria-pressed="false">Contenus photo/vidéo</button><button type="button" aria-pressed="false">Publicité</button><button type="button" aria-pressed="false">Site web</button><button type="button" aria-pressed="false">Événement</button><button type="button" aria-pressed="false" data-unsure>Je ne sais pas encore</button></div></div>
         <label for="f-msg">Un mot sur ton projet<textarea id="f-msg" name="message" placeholder="En deux lignes, c'est parfait."></textarea></label>
-        <div class="send"><small>Sans engagement. Réponse sous 24 h. <a href="legales.html#confidentialite" style="text-decoration:underline">Données personnelles</a></small><button class="btn" type="submit">Envoyer</button></div>
+        <div class="send"><small>Sans engagement. Réponse sous 24 h.</small><button class="btn" type="submit">Envoyer</button></div>
       </form>
       <div class="done" id="fdone" hidden tabindex="-1"><span class="dt" aria-hidden="true"></span><b>Message reçu.</b><p>On te répond sous 24 h, en général bien avant. Pour aller plus vite, réserve directement un créneau.</p><a class="arrow" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver 30 min en visio</a></div>
       </div>
@@ -958,7 +958,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
   var q=document.querySelector('.p6 q span'),qw=[];if(q){q.innerHTML=q.textContent.split(' ').map(function(w){return '<span class="qw">'+w+'</span>'}).join(' ');qw=[].slice.call(q.querySelectorAll('.qw'));}
   var counters=[].map.call(document.querySelectorAll('.n b:not(.ph)'),function(b){var m=b.textContent.match(/^([+]?)(\d+)(.*)$/);return m?{el:b,pre:m[1],n:+m[2],suf:m[3],done:false}:null}).filter(Boolean);
   counters.forEach(function(c){c.el.textContent=c.pre+'0'+c.suf});
-  function count(c){if(c.done)return;c.done=true;var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);c.el.textContent=c.pre+Math.round(c.n*e)+c.suf;if(k<1)requestAnimationFrame(f)})(t0)}
+  function count(c){if(c.done)return;c.done=true;var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);c.el.textContent=c.pre+Math.round(c.n*e)+c.suf;if(k<1)requestAnimationFrame(f);else if(window.npEdits)window.npEdits()})(t0)}
   /* besoins : « Je ne sais pas encore » exclut les autres choix */
   var chips=[].slice.call(document.querySelectorAll('.chips button'));
   function press(b,on){b.setAttribute('aria-pressed',on?'true':'false')}
@@ -1253,4 +1253,5 @@ requestAnimationFrame(tick)})();
 </script>
 
 
+<script src="edits.js?v=20261203"></script>
 </body></html>
