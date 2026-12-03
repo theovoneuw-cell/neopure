@@ -119,15 +119,19 @@ assert old in t
 t=t.replace(old,"nums:[['2','éditions','mai et octobre 2026']],")
 t=t.replace('<div class="mbar"><a href="#">Appeler</a><a href="#">WhatsApp</a>',f'<div class="mbar"><a href="{TEL}">Appeler</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a>')
 # fiches : en-tête plus compact (le contenu suit tout de suite) et bloc d'action en violet (comme la Méthode)
-FICHE_CSS='''@media (min-width:761px){
-.hx{height:auto;min-height:0;max-height:none}
-.hx .hin{height:auto;justify-content:flex-start;gap:clamp(32px,8vh,88px);padding-top:28px;padding-bottom:72px}
-.hx .disp{font-size:68px}
-}
-@media (max-width:760px){.hx .hin{min-height:600px}}
-.cta{margin:16px 12px;border-radius:28px;background:radial-gradient(110% 95% at 88% 8%,#5a2a8a 0%,#33175a 42%,#1b0e30 100%);--ln:rgba(243,238,246,.22);--mu:#cdbcdd}
+FICHE_CSS='''.cta{margin:16px 12px;border-radius:28px;background:radial-gradient(110% 95% at 88% 8%,#5a2a8a 0%,#33175a 42%,#1b0e30 100%);--ln:rgba(243,238,246,.22);--mu:#cdbcdd}
 .cta .lab{color:#e3d5ee}
+footer{border-top:0}
+/* sans chiffres clés : le récit (besoin / action / résultat) prend leur place dans l'en-tête */
+.hx .story.in-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px;padding:0;border:0}
+.hx .story.in-hero>div{padding:18px 20px;border-radius:12px;background:rgba(20,14,26,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(243,238,246,.12)}
+.hx .story.in-hero .lab{margin:0 0 8px}
+.hx .story.in-hero h2{font-size:15px;line-height:1.4;font-weight:500;margin:0}
+@media (max-width:760px){.hx .story.in-hero{grid-template-columns:1fr;gap:8px;margin-top:24px}.hx .story.in-hero>div{padding:14px 16px}.hx .story.in-hero h2{font-size:14px}}
 '''
+old_story="$('story').innerHTML=d.story.map(function(x){return '<div class=\"rv\"><p class=\"lab\">'+x[0]+'</p><h2>'+x[1]+'</h2></div>'}).join('');"
+assert old_story in t
+t=t.replace(old_story,old_story+"if(!d.nums.length){var sy=$('story');sy.className='story in-hero';$('nums').parentNode.appendChild(sy)}",1)
 assert '</style><style id="vague3"></style></head>' in t
 t=t.replace('</style><style id="vague3"></style></head>',FICHE_CSS+'</style><style id="vague3"></style></head>',1)
 # la barre « Réalisations » des pages projet mène à la liste ; lien « tous les projets » dans le sélecteur

@@ -260,14 +260,15 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .nav .logo img{height:28px}
 .hx{height:calc(100vh - 96px)}
 @media (max-width:760px){.nav{padding:14px 18px;border-bottom:1px solid var(--ln)}.nav .logo img{height:24px}.cta-s{padding:9px 14px;font-size:12px}}
-@media (min-width:761px){
-.hx{height:auto;min-height:0;max-height:none}
-.hx .hin{height:auto;justify-content:flex-start;gap:clamp(32px,8vh,88px);padding-top:28px;padding-bottom:72px}
-.hx .disp{font-size:68px}
-}
-@media (max-width:760px){.hx .hin{min-height:600px}}
 .cta{margin:16px 12px;border-radius:28px;background:radial-gradient(110% 95% at 88% 8%,#5a2a8a 0%,#33175a 42%,#1b0e30 100%);--ln:rgba(243,238,246,.22);--mu:#cdbcdd}
 .cta .lab{color:#e3d5ee}
+footer{border-top:0}
+/* sans chiffres clés : le récit (besoin / action / résultat) prend leur place dans l'en-tête */
+.hx .story.in-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px;padding:0;border:0}
+.hx .story.in-hero>div{padding:18px 20px;border-radius:12px;background:rgba(20,14,26,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(243,238,246,.12)}
+.hx .story.in-hero .lab{margin:0 0 8px}
+.hx .story.in-hero h2{font-size:15px;line-height:1.4;font-weight:500;margin:0}
+@media (max-width:760px){.hx .story.in-hero{grid-template-columns:1fr;gap:8px;margin-top:24px}.hx .story.in-hero>div{padding:14px 16px}.hx .story.in-hero h2{font-size:14px}}
 .lst{padding-top:32px;padding-bottom:64px}
 .lst .back{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);margin-bottom:28px}
 .lst .back a{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--ln);border-radius:999px;color:var(--tx);font-weight:500;transition:border-color .3s}
