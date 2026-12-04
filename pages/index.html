@@ -77,7 +77,9 @@ html.npx .xo-boot{position:fixed;inset:0;z-index:400;pointer-events:none;backgro
 @media (prefers-reduced-motion:reduce){.xo,.xs{display:none}}</style>
 <script id="npt-boot">try{if(sessionStorage.getItem("npT"))document.documentElement.classList.add("npt")}catch(e){}</script>
 <style>html.npt .pt{transform:none!important;transition:none!important}html.npt .pt .t{opacity:1!important;transform:none!important;transition:none!important}</style>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head></head><body>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script id="npw-boot">try{if(!window.matchMedia("(prefers-reduced-motion:reduce)").matches&&!sessionStorage.getItem("npW")&&(!location.hash||location.hash==="#ouverture")){document.documentElement.classList.add("npw");setTimeout(function(){document.documentElement.classList.remove("npw")},6000)}}catch(e){}</script>
+<style id="npw-css">.npw .p1 .disp em.gr{visibility:hidden}.disp em.rw{display:inline-block;white-space:nowrap;transition:opacity .16s ease,transform .16s ease,filter .16s ease}.disp em.rw.out{opacity:0;transform:translateY(-.28em);filter:blur(5px)}.disp em.rw.pre{opacity:0;transform:translateY(.28em);filter:blur(5px);transition:none}.disp em.rw.word{background:none;-webkit-text-fill-color:currentColor;color:var(--tx)!important}body.mob .disp em.rw.word{font-size:.74em}</style>
+</head></head><body>
 
 
 <style>
@@ -1255,4 +1257,13 @@ requestAnimationFrame(tick)})();
 <script src="edits.js?v=20261203"></script>
 
 <style id="typo-calme">.disp,.p5 p,.p6 q,.sv,.sv .sn-t,.wk .cap,.st b,.tm h3,.av-score b,.p5 .n,.p5 .score b{font-weight:500!important}.lab{letter-spacing:.12em!important;font-size:12px!important}.p3 h3{letter-spacing:.12em}body:not(.mob) .p1 .disp,body:not(.mob) .p7 .disp{font-size:76px!important;letter-spacing:-.04em}body:not(.mob) .p2 .disp,body:not(.mob) .p3 .disp,body:not(.mob) .p4 .intro .disp,body:not(.mob) .p5 .disp,body:not(.mob) .p9 .disp{font-size:40px!important;letter-spacing:-.035em}body:not(.mob) .p5 p{letter-spacing:-.035em}body:not(.mob) .sv{font-size:20px!important}body:not(.mob) .sv .sn-t{font-size:19px!important}body:not(.mob) .wk .cap{font-size:16px!important}body:not(.mob) .st b{font-size:19px!important}body:not(.mob) .tm h3{font-size:24px!important}body:not(.mob) .p6 q{font-size:34px!important}body:not(.mob) .av-score b{font-size:60px!important}body:not(.mob) .p1 .offer{font-size:17px!important}</style>
+<script id="npw-js">(function(){var d=document.documentElement;if(!d.classList.contains("npw"))return;var em=document.querySelector(".p1 .disp em.gr");if(!em){d.classList.remove("npw");return}
+try{sessionStorage.setItem("npW","1")}catch(e){}
+var W=["ton resto","ton event","ton entreprise","ton produit","ta marque"],T=[520,470,430,420,430],final="toi";
+em.parentNode.setAttribute("aria-label","On fait parler de toi");em.classList.add("rw");
+function set(t,isWord){em.textContent=t;em.classList.toggle("word",isWord);em.classList.toggle("gr",!isWord)}
+function swap(t,isWord,cb){em.classList.add("out");setTimeout(function(){set(t,isWord);em.classList.remove("out");em.classList.add("pre");void em.offsetWidth;em.classList.remove("pre");cb&&cb()},170)}
+function first(){set(W[0],true);em.classList.add("pre");d.classList.remove("npw");void em.offsetWidth;em.classList.remove("pre")}
+var k=0;function next(){k++;if(k<W.length)swap(W[k],true,function(){setTimeout(next,T[k])});else swap(final,false,function(){setTimeout(function(){em.classList.remove("rw")},400)})}
+setTimeout(function(){first();setTimeout(next,T[0])},350);})();</script>
 </body></html>
