@@ -895,7 +895,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
 <div class="frame">
 <div class="vp" id="vp" tabindex="0" aria-label="Accueil Neopure — défilement horizontal">
   <header class="nav"><a class="logo" href="#ouverture" aria-label="Neopure — accueil"><img src="assets/brand/LOGO_SF_BLANC.webp" alt="Neopure"></a>
-    <nav class="links" aria-label="Menu principal"><a href="#ouverture" data-g="9">Accueil</a><a href="#realisations" data-g="1">Réalisations</a><a href="#resultats" data-g="2">Résultats</a><a href="#expertises" data-g="0">Expertises</a><a href="#methode" data-g="3">Méthode</a><a href="#contact" data-g="4">Contact</a></nav>
+    <nav class="links" aria-label="Menu principal"><a href="#ouverture" data-g="9">Accueil</a><a href="#realisations" data-g="1">Réalisations</a><a href="#resultats" data-g="2">Résultats</a><a href="#expertises" data-g="0">Expertises</a><a href="#contact" data-g="4">Contact</a></nav>
     <div class="ddw"><a class="cta-s" href="#contact" aria-haspopup="true">Démarrer un projet</a><div class="dd" role="menu" aria-label="Nos services"><p class="dd-h">La Com'</p><a role="menuitem" href="#contact" data-need="Réseaux sociaux"><small>(01)</small>Réseaux sociaux</a><a role="menuitem" href="#contact" data-need="Contenus photo/vidéo"><small>(02)</small>Production vidéo</a><a role="menuitem" href="#contact" data-need="Contenus photo/vidéo"><small>(03)</small>Shooting Photo</a><a role="menuitem" href="#contact" data-need="Site web"><small>(04)</small>Site Web</a><a role="menuitem" href="#contact" data-need="Réseaux sociaux"><small>(05)</small>Influence</a><p class="dd-h">L'Event</p><a role="menuitem" href="#contact" data-need="Événement"><small>(01)</small>Coordination évènement pro/perso</a><a role="menuitem" href="#contact" data-need="Événement"><small>(02)</small>Organisation de A à Z</a><a role="menuitem" href="#contact" data-need="Contenus photo/vidéo|Événement"><small>(03)</small>Photo &amp; vidéo d’évènement</a><a role="menuitem" href="#contact" data-need="Événement"><small>(04)</small>DJ &amp; Animation</a></div></div></header>
 
   <main class="track" id="track">
@@ -957,16 +957,6 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
 
     
 
-    <section class="p p9" id="methode" data-name="Méthode" aria-label="Comment ça se passe"><h2 class="lab">Comment ça se passe</h2>
-      <p class="disp">Quatre étapes,<br><em class="gr">zéro flou</em><i class="dt"></i></p>
-      <ol class="steps">
-        <li class="st"><span class="sx">01</span><b>On fait connaissance</b><p>Un appel pour cerner et comprendre ton projet.</p><span class="tag">30 min · offert</span></li>
-        <li class="st"><span class="sx">02</span><b>On te propose un plan d'action</b><p>Actions, calendrier, budget et durée.</p><span class="tag">sous <span class="fx">5 jours</span></span></li>
-        <li class="st"><span class="sx">03</span><b>On se lance</b><p>Tu n'as rien à préparer : on prévoit le planning éditorial et on s'occupe du tournage. Tu reçois tous tes contenus sur Neopilot, notre outil de suivi 100 % transparent.</p><span class="tag"><span class="fx">1 à 2 semaines</span></span></li>
-        <li class="st"><span class="sx">04</span><b>On suit les résultats</b><p>Un point chiffré chaque mois.</p><span class="tag">en continu</span></li>
-      </ol>
-      <div class="m-cta"><a class="btn" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver mon appel offert</a><small>30 min · sans engagement.</small></div>
-    </section>
 
     <section class="p p7" id="contact" data-name="Contact" aria-label="Contact"><div class="glow"></div>
       <div style="position:relative"><h2 class="lab">Ton projet</h2><p class="disp">On en<br><em class="gr">discute ?</em></p><p class="sub">Une idée, une question, un projet encore flou ? Charlène et Axel te répondent. Appel de 30 min, sans engagement.</p>
@@ -1106,7 +1096,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
   if(location.hash){var t0=document.getElementById(location.hash.slice(1));if(t0){target=cur=t0.offsetLeft*K;}}
 
   var pn=document.getElementById('pnum'),pb=document.getElementById('pbar'),ph=document.getElementById('phint'),ls=[].slice.call(document.querySelectorAll('.links a'));
-  var grp={0:9,1:1,2:2,3:0,5:2,6:3,7:4,8:4},imgs=[].slice.call(document.querySelectorAll('.wk img')),vid=document.querySelector('.p1 video');
+  var grp={0:9,1:1,2:2,3:2,4:0,5:0,6:4,7:4},imgs=[].slice.call(document.querySelectorAll('.wk img')),vid=document.querySelector('.p1 video');
   /* timeline : un segment par panneau, largeur proportionnelle */
   var tl=document.getElementById('tline'),head=document.getElementById('head'),tcx=document.getElementById('tcx'),segs=[];
   ps.forEach(function(p,k){var sg=document.createElement('span');sg.className='seg';sg.style.flex=p.offsetWidth;sg.innerHTML='<i></i>';sg.title=p.dataset.name;tl.insertBefore(sg,head);segs.push(sg)});
@@ -1292,19 +1282,6 @@ html.pin main,html.pin .vp{animation:pinr 1s cubic-bezier(.16,1,.3,1) both}
 body.mob .p9 .st:before{transform-origin:50% 0;transform:scaleY(var(--r,1))}
 @media (prefers-reduced-motion:reduce){.p9 .lab,.p9 .disp,.p9 .st,.p9 .st .tag,.p9 .m-cta{opacity:1!important;transform:none!important}.p9 .st:before{transform:none!important}.p9 .st:after{transform:none!important;opacity:1!important}}
 </style>
-<script id="meth-js">
-(function(){var P=document.getElementById('methode');if(!P||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var els=[].slice.call(P.querySelectorAll('.lab,.disp,.st,.m-cta'));
-function cl(x){return x<0?0:x>1?1:x}
-function tick(){var mob=document.body.classList.contains('mob'),W=innerWidth,H=innerHeight,pr=P.getBoundingClientRect();
-if(mob?(pr.top>H||pr.bottom<0):(pr.left>W||pr.right<0)){requestAnimationFrame(tick);return}
-els.forEach(function(e){var r=e.getBoundingClientRect(),v;
-if(mob)v=cl((H*.92-r.top)/(H*.2));else v=cl((W*.9-r.left)/(W*.2));
-e.style.setProperty('--r',v.toFixed(3));
-if(e.classList.contains('st')){e.style.setProperty('--t',cl((v-.55)/.45).toFixed(3));e.classList.toggle('on',v>=.98)}});
-requestAnimationFrame(tick)}
-requestAnimationFrame(tick)})();
-</script>
 
 
 <script src="edits.js?v=20261203"></script>
@@ -1348,4 +1325,14 @@ function run(){var k=0;show(W[0]);(function nx(){k++;if(k<W.length)T(function(){
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("go")})});
 T(function(){B.classList.add("show");run()},600);
 })();</script>
+<style id="fonds-alternes">
+/* Alternance régulière : base sombre / violet sombre (un panneau sur deux) */
+.p.p5,.p.p3,.p.p7{--ln:rgba(243,238,246,.2);--mu:#cdbcdd;background:radial-gradient(120% 100% at 82% 0%,#331a50 0%,#221030 46%,#150a22 100%)!important}
+.p.p4,.p.p6,.p.p2,.p.p8{background:var(--bg)!important}
+.p5:before,.p5:after,.p2:before,.p2:after{display:none!important}
+.p2{clip-path:none!important}
+.p.p5 .gr,.p.p3 .gr,.p.p7 .gr,.p.p5 .disp em.gr,.p.p3 .disp em.gr,.p.p7 .disp em.gr{background-image:linear-gradient(135deg,#35F2F2,#f1c4f2)}
+.p.p5 .lab,.p.p3 .lab,.p.p7 .lab{color:#e3d5ee}
+.p.p7 .glow{opacity:.55}
+</style>
 </body></html>
