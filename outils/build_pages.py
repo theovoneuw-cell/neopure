@@ -247,50 +247,8 @@ tail="""  obs.observe(document.body,OBS);
     applyCards();all();
   }
   loadData(DATA);window.npEdits=all;window.npData=DATA;
-  /* Éditeur : réservé à l'adresse ?edit (puis mémorisé sur cet ordinateur ; ?edit=0 pour le quitter). */
-  var EDIT=false;try{
-    if(/[?&]edit=0(&|$)/.test(location.search))localStorage.removeItem('npEdit');
-    else if(/[?&]edit(=1)?(&|$)/.test(location.search))localStorage.setItem('npEdit','1');
-    EDIT=localStorage.getItem('npEdit')==='1';
-  }catch(e){}
-  if(!EDIT)return;
-  function tok(){var t=null;try{t=localStorage.getItem('npGh')}catch(e){}
-    if(!t){t=(prompt('Éditeur Neopure : colle ton jeton d’accès GitHub (une seule fois sur cet ordinateur).')||'').trim();if(t)try{localStorage.setItem('npGh',t)}catch(e){}}
-    return t}
-  function gh(path,opt){opt=opt||{};var t=tok();if(!t)return Promise.reject({code:'pas de jeton'});
-    opt.headers={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
-    return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,opt).then(function(r){
-      if(r.status===401||r.status===403){try{localStorage.removeItem('npGh')}catch(e){}throw {code:'jeton refusé'}}
-      return r})}
-  function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-  var DRAFT='brouillon/edits-draft.json',pubObj=null,draftObj=null,pubBtn=null,disBtn=null,pubMsg=null;
-  function readJson(file){return gh(file+'?ref=main&t='+Date.now()).then(function(r){if(r.status===404)return null;if(!r.ok)throw {code:'lecture GitHub '+r.status};return r.json()}).then(function(j){return j&&{sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\\n/g,'')))))}})}
-  function putJson(file,obj,sha,msg){var body={message:msg,content:b64(JSON.stringify(obj,null,1)),branch:'main'};if(sha)body.sha=sha;
-    return gh(file,{method:'PUT',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw {code:'écriture GitHub '+r.status}})}
-  function pending(){return JSON.stringify(draftObj)!==JSON.stringify(pubObj)}
-  function refreshPub(msg){if(!pubBtn)return;var n=pending();pubBtn.disabled=!n;disBtn.disabled=!n;pubBtn.textContent=n?'Mettre en ligne':'Rien à publier';pubMsg.textContent=msg||(n?'Modifications en attente (visibles seulement par toi)':'')}
-  /* Les modifications vont d'abord dans un brouillon ; « Mettre en ligne » les publie. */
-  function store(key){return {set:function(d){return readJson(DRAFT).then(function(cur){var o=cur?cur.data:JSON.parse(JSON.stringify(pubObj));o[key]=d.m;
-      return putJson(DRAFT,o,cur&&cur.sha,'Brouillon depuis le site ('+key+')').then(function(){draftObj=o;refreshPub()})})}}}
-  function publish(){if(!pending()||!confirm('Mettre en ligne les modifications ? Elles seront visibles sur le site dans environ 1 minute.'))return;
-    pubBtn.disabled=true;pubMsg.textContent='Mise en ligne…';
-    readJson(FILE).then(function(cur){return putJson(FILE,draftObj,cur&&cur.sha,'Mise en ligne depuis l’éditeur')}).then(function(){pubObj=JSON.parse(JSON.stringify(draftObj));refreshPub('Mis en ligne ✓ Visible dans environ 1 minute (jusqu’à 10 min selon le cache).')},function(e){pubMsg.textContent='Échec de la mise en ligne ('+(e&&e.code||'erreur')+')';pubBtn.disabled=false})}
-  function discard(){if(!pending()||!confirm('Abandonner les modifications en attente et revenir à la version en ligne ?'))return;
-    readJson(DRAFT).then(function(cur){return cur?putJson(DRAFT,pubObj,cur.sha,'Brouillon abandonné'):null}).then(function(){draftObj=JSON.parse(JSON.stringify(pubObj));loadData(draftObj);refreshPub('Brouillon abandonné.')},function(e){pubMsg.textContent='Échec ('+(e&&e.code||'erreur')+')'})}
-  function addPubUi(){
-    var w=document.createElement('div');w.style.cssText='position:fixed;left:24px;bottom:24px;z-index:2147483200;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 12px G,-apple-system,sans-serif;color:#f3eef6';
-    function mk(t,bg,fg){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='font:600 13px G,-apple-system,sans-serif;border:1px solid rgba(243,238,246,.3);border-radius:999px;padding:10px 16px;cursor:pointer;background:'+bg+';color:'+fg;b.addEventListener('mouseenter',function(){if(!b.disabled)b.style.opacity='.85'});b.addEventListener('mouseleave',function(){b.style.opacity='1'});return b}
-    pubBtn=mk('Rien à publier','#35F2F2','#0e0a12');disBtn=mk('Abandonner','rgba(21,16,25,.9)','#f3eef6');pubMsg=document.createElement('span');pubMsg.style.cssText='background:rgba(21,16,25,.9);border-radius:999px;padding:8px 12px';
-    pubBtn.onclick=publish;disBtn.onclick=discard;
-    var st0=document.createElement('style');st0.textContent='.np-pub button:disabled{opacity:.4;cursor:default}';document.head.appendChild(st0);w.className='np-pub';
-    w.appendChild(pubBtn);w.appendChild(disBtn);w.appendChild(pubMsg);document.body.appendChild(w);refreshPub()}
-  DT=store('texts');DM=store('media');DC=store('cards');
-  ASSETS={upload:function(f){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej({code:'lecture du fichier'})};
-    fr.onload=function(){var name='assets/edits/'+Date.now().toString(36)+'-'+f.name.replace(/[^\\w.\\-]/g,'_');
-      gh(name,{method:'PUT',body:JSON.stringify({message:'Ajout média '+f.name,content:String(fr.result).split(',')[1],branch:'main'})})
-      .then(function(r){if(!r.ok)throw {code:'envoi GitHub '+r.status};LOCAL[name]=URL.createObjectURL(f);res({url:name})}).catch(rej)};
-    fr.readAsDataURL(f)})}};
-  readJson(FILE).then(function(pub){pubObj=pub.data;return readJson(DRAFT)}).then(function(dr){draftObj=dr?dr.data:JSON.parse(JSON.stringify(pubObj));loadData(draftObj);document.body.appendChild(bar);addButton();addPubUi()},function(e){alert('Éditeur indisponible : '+(e&&e.code||'erreur'))});
+  /* Éditeur retiré : le site est public, les modifications passent par Claude. */
+  try{localStorage.removeItem('npEdit');localStorage.removeItem('npGh')}catch(e){}
 })();
 """
 open(ROOT+'/outils/edits.template.js','w',encoding='utf-8').write('/* Contenus de la maquette + éditeur (?edit). Les données viennent de pages/edits-data.json au build. */\n'+src+tail)
