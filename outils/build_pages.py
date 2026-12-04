@@ -4,7 +4,7 @@ ROOT='/Users/axel/Projects/neopure-studio'
 OUT=ROOT+'/pages'
 BLOBS='/private/tmp/claude-501/s/666899717418/scratchpad/blobs'
 os.makedirs(OUT,exist_ok=True)
-KEY='de041b10-0e6f-4af2-9778-652bf8a60ac8'
+KEY='4c193008-82fb-425d-8ef3-ed36018df79f'
 IG='https://www.instagram.com/neopure_com/'; WA='https://wa.me/33611670705'; TEL='tel:+33611670705'; MAIL='mailto:neopurecom@gmail.com'
 
 SEO='''<meta charset="utf-8">

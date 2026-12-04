@@ -1062,7 +1062,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
       var needs=[].filter.call(fm.querySelectorAll('.chips button[aria-pressed="true"]'),function(x){return 1}).map(function(x){return x.textContent.trim()}).join(', ');
       var v=function(n){var el=fm.querySelector('[name="'+n+'"]');return el?el.value.trim():''};
       var data={nom:v('nom'),email:v('email'),entreprise:v('entreprise'),telephone:v('tel'),besoin:needs,message:v('message')};
-      var fa=new FormData();fa.append('access_key','de041b10-0e6f-4af2-9778-652bf8a60ac8');fa.append('subject','Nouveau message depuis le site Neopure');fa.append('from_name','Site Neopure');
+      var fa=new FormData();fa.append('access_key','4c193008-82fb-425d-8ef3-ed36018df79f');fa.append('subject','Nouveau message depuis le site Neopure');fa.append('from_name','Site Neopure');
       Object.keys(data).forEach(function(k){if(data[k])fa.append(k,data[k])});
       function okShow(){fm.hidden=true;fd.hidden=false;fd.focus({preventScroll:true})}
       function fail(){bt.disabled=false;bt.textContent=lab;var er=document.getElementById('f-err');if(!er){er=document.createElement('p');er.id='f-err';er.setAttribute('role','alert');er.style.cssText='color:#ff9db0;font-size:14px;margin:12px 0 0';fm.appendChild(er)}er.innerHTML='Oups, l\u2019envoi a échoué. Écris-nous à <a href="mailto:neopurecom@gmail.com" style="text-decoration:underline">neopurecom@gmail.com</a> ou sur WhatsApp.'}
@@ -1327,7 +1327,7 @@ function err(x){m.textContent=x;m.hidden=false}
 f.addEventListener("submit",function(e){e.preventDefault();m.hidden=true;var n=f.nom.value.trim(),tel=f.tel.value.trim(),ok1=n.length>=2,ok2=tel.replace(/\D/g,"").length>=8;f.nom.classList.toggle("bad",!ok1);f.tel.classList.toggle("bad",!ok2);if(!ok1||!ok2){err(!ok1?"Indique ton prénom.":"Vérifie ton numéro de téléphone.");(!ok1?f.nom:f.tel).focus();return}
 var b=f.querySelector("button[type=submit]"),lab=b.textContent;b.disabled=true;b.textContent="Envoi…";
 var d={nom:n,telephone:tel,message:"Demande de rappel depuis la carte du site. Rappeler "+n+" au "+tel+"."};
-var fa=new FormData();fa.append("access_key","de041b10-0e6f-4af2-9778-652bf8a60ac8");fa.append("subject","Demande de rappel — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
+var fa=new FormData();fa.append("access_key","4c193008-82fb-425d-8ef3-ed36018df79f");fa.append("subject","Demande de rappel — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
 function done(){mark();fm.hidden=true;ok.hidden=false;setTimeout(hide,4500)}
 function fail(){b.disabled=false;b.textContent=lab;err("Oups, l'envoi a échoué. Écris-nous à neopurecom@gmail.com ou sur WhatsApp.")}
 fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fa}).then(function(r){return r.json()}).then(function(x){if(!x.success)throw 0;done()})
