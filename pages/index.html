@@ -1311,10 +1311,10 @@ requestAnimationFrame(tick)})();
 
 <style id="typo-calme">.disp,.p5 p,.p6 q,.sv,.sv .sn-t,.wk .cap,.st b,.tm h3,.av-score b,.p5 .n,.p5 .score b{font-weight:500!important}.lab{letter-spacing:.12em!important;font-size:12px!important}.p3 h3{letter-spacing:.12em}body:not(.mob) .p1 .disp,body:not(.mob) .p7 .disp{font-size:76px!important;letter-spacing:-.04em}body:not(.mob) .p2 .disp,body:not(.mob) .p3 .disp,body:not(.mob) .p4 .intro .disp,body:not(.mob) .p5 .disp,body:not(.mob) .p9 .disp{font-size:40px!important;letter-spacing:-.035em}body:not(.mob) .p5 p{letter-spacing:-.035em}body:not(.mob) .sv{font-size:20px!important}body:not(.mob) .sv .sn-t{font-size:19px!important}body:not(.mob) .wk .cap{font-size:16px!important}body:not(.mob) .st b{font-size:19px!important}body:not(.mob) .tm h3{font-size:24px!important}body:not(.mob) .p6 q{font-size:34px!important}body:not(.mob) .av-score b{font-size:60px!important}body:not(.mob) .p1 .offer{font-size:17px!important}</style>
 <div class="rp" id="rp" role="dialog" aria-labelledby="rp-t" aria-hidden="true"><button class="x" type="button" aria-label="Fermer">×</button>
-<div id="rp-form"><b id="rp-t">On te rappelle ?</b><p>Laisse ton numéro, on t'appelle sous 24 h. Sans engagement.</p>
-<form novalidate><input name="nom" autocomplete="name" placeholder="Prénom et nom" aria-label="Prénom et nom"><input name="tel" type="tel" autocomplete="tel" placeholder="Ton téléphone" aria-label="Téléphone"><button type="submit">Me rappeler</button><p class="m" role="alert" hidden></p></form>
+<div id="rp-form"><b id="rp-t">On te recontacte ?</b><p>Laisse ton téléphone ou ton e-mail, on revient vers toi sous 24 h. Sans engagement.</p>
+<form novalidate><input name="nom" autocomplete="name" placeholder="Prénom et nom" aria-label="Prénom et nom"><input name="tel" type="text" inputmode="email" autocomplete="email tel" placeholder="Téléphone ou e-mail" aria-label="Téléphone ou e-mail"><button type="submit">Me recontacter</button><p class="m" role="alert" hidden></p></form>
 <small>Ou écris-nous sur <a href="https://wa.me/33611670705" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</small></div>
-<div id="rp-ok" hidden><b>Merci !</b><p style="margin:0">On te rappelle très vite, en général dans la journée.</p></div></div>
+<div id="rp-ok" hidden><b>Merci !</b><p style="margin:0">On revient vers toi très vite, en général dans la journée.</p></div></div>
 <script id="rappel-js">(function(){var c=document.getElementById("rp");if(!c)return;var K="npR",f=c.querySelector("form"),m=c.querySelector(".m"),ok=document.getElementById("rp-ok"),fm=document.getElementById("rp-form"),shown=false,t;
 function seen(){try{return sessionStorage.getItem(K)}catch(e){return null}}
 function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
@@ -1325,14 +1325,14 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&c.classList
 var cf=document.getElementById("cform");if(cf)cf.addEventListener("submit",function(){mark()});
 if(!seen())t=setTimeout(show,75000);
 function err(x){m.textContent=x;m.hidden=false}
-f.addEventListener("submit",function(e){e.preventDefault();m.hidden=true;var n=f.nom.value.trim(),tel=f.tel.value.trim(),ok1=n.length>=2,ok2=tel.replace(/\D/g,"").length>=8;f.nom.classList.toggle("bad",!ok1);f.tel.classList.toggle("bad",!ok2);if(!ok1||!ok2){err(!ok1?"Indique ton prénom.":"Vérifie ton numéro de téléphone.");(!ok1?f.nom:f.tel).focus();return}
+f.addEventListener("submit",function(e){e.preventDefault();m.hidden=true;var n=f.nom.value.trim(),tel=f.tel.value.trim(),ok1=n.length>=2,isM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(tel),ok2=isM||tel.replace(/\D/g,"").length>=8;f.nom.classList.toggle("bad",!ok1);f.tel.classList.toggle("bad",!ok2);if(!ok1||!ok2){err(!ok1?"Indique ton prénom.":"Indique un téléphone ou un e-mail valide.");(!ok1?f.nom:f.tel).focus();return}
 var b=f.querySelector("button[type=submit]"),lab=b.textContent;b.disabled=true;b.textContent="Envoi…";
-var d={nom:n,telephone:tel,message:"Demande de rappel depuis la carte du site. Rappeler "+n+" au "+tel+"."};
-var fa=new FormData();fa.append("access_key","4c193008-82fb-425d-8ef3-ed36018df79f");fa.append("subject","Demande de rappel — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
+var d={nom:n,message:"Demande de contact depuis la carte du site. Recontacter "+n+" : "+tel};if(isM)d.email=tel;else d.telephone=tel;
+var fa=new FormData();fa.append("access_key","4c193008-82fb-425d-8ef3-ed36018df79f");fa.append("subject","Demande de contact — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
 function done(){mark();fm.hidden=true;ok.hidden=false;setTimeout(hide,4500)}
 function fail(){b.disabled=false;b.textContent=lab;err("Oups, l'envoi a échoué. Écris-nous à neopurecom@gmail.com ou sur WhatsApp.")}
 fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fa}).then(function(r){return r.json()}).then(function(x){if(!x.success)throw 0;done()})
-.catch(function(){var fb=new FormData();Object.keys(d).forEach(function(k){fb.append(k,d[k])});fb.append("_subject","Demande de rappel — site Neopure");fb.append("_captcha","false");return fetch("https://formsubmit.co/ajax/neopurecom@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fb}).then(function(r){return r.json().catch(function(){return {}}).then(function(x){if(!r.ok||String(x.success)==="false")throw 0;done()})})}).catch(fail)});
+.catch(function(){var fb=new FormData();Object.keys(d).forEach(function(k){fb.append(k,d[k])});fb.append("_subject","Demande de contact — site Neopure");fb.append("_captcha","false");return fetch("https://formsubmit.co/ajax/neopurecom@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fb}).then(function(r){return r.json().catch(function(){return {}}).then(function(x){if(!r.ok||String(x.success)==="false")throw 0;done()})})}).catch(fail)});
 })();</script>
 <script id="intro-js">(function(){var d=document.documentElement,o=document.getElementById("npi");if(!o)return;if(!d.classList.contains("npw")){o.remove();return}
 try{sessionStorage.setItem("npW","1")}catch(e){}
