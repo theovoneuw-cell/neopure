@@ -77,9 +77,61 @@ html.npx .xo-boot{position:fixed;inset:0;z-index:400;pointer-events:none;backgro
 @media (prefers-reduced-motion:reduce){.xo,.xs{display:none}}</style>
 <script id="npt-boot">try{if(sessionStorage.getItem("npT"))document.documentElement.classList.add("npt")}catch(e){}</script>
 <style>html.npt .pt{transform:none!important;transition:none!important}html.npt .pt .t{opacity:1!important;transform:none!important;transition:none!important}</style>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script id="npw-boot">try{if(!window.matchMedia("(prefers-reduced-motion:reduce)").matches&&!sessionStorage.getItem("npW")&&(!location.hash||location.hash==="#ouverture")){document.documentElement.classList.add("npw");setTimeout(function(){document.documentElement.classList.remove("npw")},6000)}}catch(e){}</script>
-<style id="npw-css">.npw .p1 .disp em.gr{visibility:hidden}.disp em.rw{display:inline-block;white-space:nowrap;transition:opacity .16s ease,transform .16s ease,filter .16s ease}.disp em.rw.out{opacity:0;transform:translateY(-.28em);filter:blur(5px)}.disp em.rw.pre{opacity:0;transform:translateY(.28em);filter:blur(5px);transition:none}.disp em.rw.word{background:none;-webkit-text-fill-color:currentColor;color:var(--tx)!important}body.mob .disp em.rw.word{font-size:.74em}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script id="npw-boot">try{if(!window.matchMedia("(prefers-reduced-motion:reduce)").matches&&!sessionStorage.getItem("npW")&&(!location.hash||location.hash==="#ouverture")){document.documentElement.classList.add("npw");setTimeout(function(){document.documentElement.classList.remove("npw")},13000)}}catch(e){}</script>
+<style id="rappel-css">
+.rp{position:fixed;right:24px;bottom:88px;z-index:90;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:22px 22px 20px;border-radius:18px;background:rgba(20,15,28,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(243,238,246,.16);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#f3eef6;font:400 14px/1.45 G,sans-serif;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+.rp.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.rp b{display:block;font-weight:500;font-size:17px;letter-spacing:-.01em;margin:0 26px 4px 0}
+.rp p{margin:0 0 14px;color:#b9aec4;font-size:13.5px}
+.rp .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#b9aec4;font-size:20px;line-height:1;cursor:pointer}
+.rp .x:hover{background:rgba(243,238,246,.1);color:#fff}
+.rp form{position:static;display:block;background:none;border:0;border-radius:0;padding:0;gap:0}
+.rp input{width:100%;box-sizing:border-box;margin:0 0 8px;font:500 14px G,sans-serif;color:#f3eef6;background:rgba(243,238,246,.06);border:1px solid rgba(243,238,246,.18);border-radius:10px;padding:11px 13px;outline:none}
+.rp input:focus{border-color:#35F2F2}
+.rp input.bad{border-color:#ff8a95}
+.rp button[type=submit]{width:100%;margin-top:4px;border:0;border-radius:999px;padding:12px 18px;font:500 14px G,sans-serif;background:#f3eef6;color:#0e0a12;cursor:pointer}
+.rp button[type=submit]:disabled{opacity:.6;cursor:default}
+.rp .m{margin:8px 0 0;font-size:12.5px;color:#ff9db0}
+.rp small{display:block;margin-top:10px;font-size:11.5px;color:#8f849c}
+@media (max-width:760px){.rp{right:16px;left:16px;bottom:16px;width:auto;max-width:none}}
+@media (prefers-reduced-motion:reduce){.rp{transition:none}}
+</style>
+<style id="intro-css">
+.npi{display:none}
+.npw .npi{display:flex}
+.npw body{overflow:hidden}
+.npi{position:fixed;inset:0;z-index:2000;background:radial-gradient(110% 95% at 88% 8%,#5a2a8a 0%,#33175a 42%,#1b0e30 100%);color:#f3eef6;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:G,sans-serif;clip-path:inset(0 0 0 0);cursor:pointer}
+.npi.out{clip-path:inset(0 0 100% 0);transition:clip-path .95s cubic-bezier(.76,0,.2,1)}
+.npi .orb{position:absolute;left:50%;top:50%;width:min(80vw,900px);height:min(80vw,900px);margin:calc(min(80vw,900px)/-2) 0 0 calc(min(80vw,900px)/-2);border-radius:50%;background:radial-gradient(circle at 35% 40%,rgba(53,242,242,.16),rgba(188,107,242,.18) 45%,rgba(27,14,48,0) 70%);filter:blur(60px);opacity:0;transform:scale(.6);transition:opacity 1.4s ease,transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.npi.go .orb{opacity:1;transform:scale(1)}
+.npi.fin .orb{transform:scale(1.35);opacity:.9;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.npi .grain{position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.npi .st{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s ease,transform .6s ease,filter .5s ease}
+.npi .st.hide{opacity:0;transform:translateY(-26px);filter:blur(8px)}
+.npi .lg{position:relative;width:clamp(230px,28vw,440px)}
+.npi .lg img{display:block;width:100%;clip-path:inset(0 100% 0 0);filter:blur(10px);transform:scale(.96);transition:clip-path 1s cubic-bezier(.65,0,.2,1),filter 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.npi.go .lg img{clip-path:inset(0 0 0 0);filter:none;transform:none}
+.npi .lg:after{content:"";position:absolute;top:-14%;bottom:-14%;left:0;width:3px;border-radius:3px;background:linear-gradient(180deg,#35F2F2,#BC6BF2);box-shadow:0 0 24px 6px rgba(53,242,242,.55),0 0 48px 14px rgba(188,107,242,.4);opacity:0;transform:translateX(0)}
+.npi.go .lg:after{animation:npiscan 1s cubic-bezier(.65,0,.2,1) forwards}
+@keyframes npiscan{0%{opacity:1;left:0}88%{opacity:1}100%{opacity:0;left:100%}}
+.npi .tg{margin-top:26px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:#b9aec4;opacity:0;transition:opacity .9s ease .9s,letter-spacing 1.4s cubic-bezier(.2,.7,.2,1) .9s}
+.npi.go .tg{opacity:1;letter-spacing:.34em}
+.npi .ln{font-weight:400;font-size:clamp(20px,2.6vw,38px);color:#b9aec4;letter-spacing:-.01em;margin:0 0 .5em}
+.npi .wd{display:block;font-weight:500;font-size:clamp(46px,9vw,150px);line-height:1.05;letter-spacing:-.045em;white-space:nowrap;transition:opacity .13s ease,transform .13s ease,filter .13s ease}
+.npi .wd.o{opacity:0;transform:translateY(-.3em);filter:blur(10px)}
+.npi .wd.p{opacity:0;transform:translateY(.3em);filter:blur(10px);transition:none}
+.npi .wd.g{background:linear-gradient(135deg,#35F2F2,#BC6BF2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding:0 .08em .08em;filter:drop-shadow(0 0 30px rgba(120,160,255,.45))}
+.npi .sk{position:absolute;right:28px;bottom:24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6f647c;opacity:0;transition:opacity .6s ease .8s}
+.npi.go .sk{opacity:1}
+body.mob .npi .wd{font-size:clamp(34px,11vw,64px)}
+@media (prefers-reduced-motion:reduce){.npi{display:none!important}}
+</style>
 </head></head><body>
+<div class="npi" id="npi" aria-hidden="true"><div class="orb"></div><div class="grain"></div>
+<div class="st" id="npi-a"><div class="lg"><img src="assets/brand/LOGO_SF_BLANC.webp" alt=""></div><div class="tg">Agence de com' &amp; événementiel</div></div>
+<div class="st hide" id="npi-b" style="position:absolute;inset:0"><p class="ln">On fait parler de</p><span class="wd" id="npi-w">&nbsp;</span></div>
+<div class="sk">Passer</div></div>
+
 
 
 <style>
@@ -1257,13 +1309,43 @@ requestAnimationFrame(tick)})();
 <script src="edits.js?v=20261203"></script>
 
 <style id="typo-calme">.disp,.p5 p,.p6 q,.sv,.sv .sn-t,.wk .cap,.st b,.tm h3,.av-score b,.p5 .n,.p5 .score b{font-weight:500!important}.lab{letter-spacing:.12em!important;font-size:12px!important}.p3 h3{letter-spacing:.12em}body:not(.mob) .p1 .disp,body:not(.mob) .p7 .disp{font-size:76px!important;letter-spacing:-.04em}body:not(.mob) .p2 .disp,body:not(.mob) .p3 .disp,body:not(.mob) .p4 .intro .disp,body:not(.mob) .p5 .disp,body:not(.mob) .p9 .disp{font-size:40px!important;letter-spacing:-.035em}body:not(.mob) .p5 p{letter-spacing:-.035em}body:not(.mob) .sv{font-size:20px!important}body:not(.mob) .sv .sn-t{font-size:19px!important}body:not(.mob) .wk .cap{font-size:16px!important}body:not(.mob) .st b{font-size:19px!important}body:not(.mob) .tm h3{font-size:24px!important}body:not(.mob) .p6 q{font-size:34px!important}body:not(.mob) .av-score b{font-size:60px!important}body:not(.mob) .p1 .offer{font-size:17px!important}</style>
-<script id="npw-js">(function(){var d=document.documentElement;if(!d.classList.contains("npw"))return;var em=document.querySelector(".p1 .disp em.gr");if(!em){d.classList.remove("npw");return}
+<div class="rp" id="rp" role="dialog" aria-labelledby="rp-t" aria-hidden="true"><button class="x" type="button" aria-label="Fermer">×</button>
+<div id="rp-form"><b id="rp-t">On te rappelle ?</b><p>Laisse ton numéro, on t'appelle sous 24 h. Sans engagement.</p>
+<form novalidate><input name="nom" autocomplete="name" placeholder="Prénom et nom" aria-label="Prénom et nom"><input name="tel" type="tel" autocomplete="tel" placeholder="Ton téléphone" aria-label="Téléphone"><button type="submit">Me rappeler</button><p class="m" role="alert" hidden></p></form>
+<small>Ou écris-nous sur <a href="https://wa.me/33611670705" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</small></div>
+<div id="rp-ok" hidden><b>Merci !</b><p style="margin:0">On te rappelle très vite, en général dans la journée.</p></div></div>
+<script id="rappel-js">(function(){var c=document.getElementById("rp");if(!c)return;var K="npR",f=c.querySelector("form"),m=c.querySelector(".m"),ok=document.getElementById("rp-ok"),fm=document.getElementById("rp-form"),shown=false,t;
+function seen(){try{return sessionStorage.getItem(K)}catch(e){return null}}
+function mark(){try{sessionStorage.setItem(K,"1")}catch(e){}}
+function show(){if(shown||seen())return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return setTimeout(show,5000);var ct=document.getElementById("contact");if(ct){var r=ct.getBoundingClientRect();if(r.left<innerWidth*.6&&r.right>innerWidth*.4&&!document.body.classList.contains("mob"))return setTimeout(show,8000)}shown=true;c.setAttribute("aria-hidden","false");c.classList.add("on")}
+function hide(){c.classList.remove("on");c.setAttribute("aria-hidden","true");mark()}
+c.querySelector(".x").addEventListener("click",hide);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&c.classList.contains("on"))hide()});
+var cf=document.getElementById("cform");if(cf)cf.addEventListener("submit",function(){mark()});
+if(!seen())t=setTimeout(show,75000);
+function err(x){m.textContent=x;m.hidden=false}
+f.addEventListener("submit",function(e){e.preventDefault();m.hidden=true;var n=f.nom.value.trim(),tel=f.tel.value.trim(),ok1=n.length>=2,ok2=tel.replace(/\D/g,"").length>=8;f.nom.classList.toggle("bad",!ok1);f.tel.classList.toggle("bad",!ok2);if(!ok1||!ok2){err(!ok1?"Indique ton prénom.":"Vérifie ton numéro de téléphone.");(!ok1?f.nom:f.tel).focus();return}
+var b=f.querySelector("button[type=submit]"),lab=b.textContent;b.disabled=true;b.textContent="Envoi…";
+var d={nom:n,telephone:tel,message:"Demande de rappel depuis la carte du site. Rappeler "+n+" au "+tel+"."};
+var fa=new FormData();fa.append("access_key","de041b10-0e6f-4af2-9778-652bf8a60ac8");fa.append("subject","Demande de rappel — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
+function done(){mark();fm.hidden=true;ok.hidden=false;setTimeout(hide,4500)}
+function fail(){b.disabled=false;b.textContent=lab;err("Oups, l'envoi a échoué. Écris-nous à neopurecom@gmail.com ou sur WhatsApp.")}
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fa}).then(function(r){return r.json()}).then(function(x){if(!x.success)throw 0;done()})
+.catch(function(){var fb=new FormData();Object.keys(d).forEach(function(k){fb.append(k,d[k])});fb.append("_subject","Demande de rappel — site Neopure");fb.append("_captcha","false");return fetch("https://formsubmit.co/ajax/neopurecom@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fb}).then(function(r){return r.json().catch(function(){return {}}).then(function(x){if(!r.ok||String(x.success)==="false")throw 0;done()})})}).catch(fail)});
+})();</script>
+<script id="intro-js">(function(){var d=document.documentElement,o=document.getElementById("npi");if(!o)return;if(!d.classList.contains("npw")){o.remove();return}
 try{sessionStorage.setItem("npW","1")}catch(e){}
-var W=["ton resto","ton event","ton entreprise","ton produit","ta marque"],T=[520,470,430,420,430],final="toi";
-em.parentNode.setAttribute("aria-label","On fait parler de toi");em.classList.add("rw");
-function set(t,isWord){em.textContent=t;em.classList.toggle("word",isWord);em.classList.toggle("gr",!isWord)}
-function swap(t,isWord,cb){em.classList.add("out");setTimeout(function(){set(t,isWord);em.classList.remove("out");em.classList.add("pre");void em.offsetWidth;em.classList.remove("pre");cb&&cb()},170)}
-function first(){set(W[0],true);em.classList.add("pre");d.classList.remove("npw");void em.offsetWidth;em.classList.remove("pre")}
-var k=0;function next(){k++;if(k<W.length)swap(W[k],true,function(){setTimeout(next,T[k])});else swap(final,false,function(){setTimeout(function(){em.classList.remove("rw")},400)})}
-setTimeout(function(){first();setTimeout(next,T[0])},350);})();</script>
+var A=document.getElementById("npi-a"),B=document.getElementById("npi-b"),w=document.getElementById("npi-w"),done=false,tm=[];
+function T(f,ms){tm.push(setTimeout(f,ms))}
+function end(){if(done)return;done=true;tm.forEach(clearTimeout);o.classList.add("out");setTimeout(function(){d.classList.remove("npw");o.remove()},1000)}
+o.addEventListener("click",end);document.addEventListener("keydown",function(e){if(!done&&d.classList.contains("npw"))end()});
+setTimeout(end,12000);
+var W=["ton resto","ton event","ton entreprise","ton produit","ta marque"];
+function set(t,g){w.textContent=t;w.classList.toggle("g",!!g)}
+function swap(t,g,cb){w.classList.add("o");T(function(){set(t,g);w.classList.remove("o");w.classList.add("p");void w.offsetWidth;w.classList.remove("p");cb&&cb()},130)}
+function run(){var k=0;set(W[0]);(function nx(){k++;if(k<W.length)T(function(){swap(W[k],0,nx)},k<2?520:400);else T(function(){swap("toi.",1,function(){o.classList.add("fin");T(end,1100)})},420)})()}
+requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("go")})});
+T(function(){A.classList.add("hide")},1900);
+T(function(){B.classList.remove("hide");run()},2350);
+})();</script>
 </body></html>
