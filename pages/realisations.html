@@ -489,4 +489,10 @@ function up(){tk=0;var y=scrollY,d=y-last,max=document.documentElement.scrollHei
  if((d>0)!==(acc>0))acc=0;acc+=d;
  if(acc>40)b.classList.add('hide');else if(acc<-12)b.classList.remove('hide')}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
+<style id="nav-auto">.nav{transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s}@media (min-width:761px){.nav.cache{transform:translateY(-100%)}}</style>
+<script id="nav-auto-js">/* ordinateur : le menu du haut se cache quand on descend, revient dès qu'on remonte */
+(function(){var n=document.getElementById('nav');if(!n)return;var mq=matchMedia('(min-width:761px)'),last=scrollY,acc=0,tk=0;
+function up(){tk=0;var y=scrollY,d=y-last;last=y;if(!mq.matches||y<240){n.classList.remove('cache');acc=0;return}
+ if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>60)n.classList.add('cache');else if(acc<-10)n.classList.remove('cache')}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
 </body></html>

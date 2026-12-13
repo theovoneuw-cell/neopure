@@ -1489,16 +1489,23 @@ T(function(){B.classList.add("show");run()},600);
 .p.p5 .lab,.p.p3 .lab,.p.p7 .lab{color:#e3d5ee}
 .p.p7 .glow{opacity:.55}
 </style>
-<style id="mots-lumiere">body.mob .p2 .mid .disp .wl{opacity:.18;transition:opacity .35s ease}body.mob .p2 .mid .disp .wl.on{opacity:1}@media (prefers-reduced-motion:reduce){body.mob .p2 .mid .disp .wl{opacity:1}}</style>
+<style id="mots-lumiere">.p2 .mid .disp .wl{opacity:.18;transition:opacity .35s ease}.p2 .mid .disp .wl.on{opacity:1}body:not(.mob) .p2 .mid .disp .wl{transition:opacity .5s ease}@media (prefers-reduced-motion:reduce){.p2 .mid .disp .wl{opacity:1}}</style>
 <script id="mots-lumiere-js">/* mobile : « Pas qu'une simple agence… » s'allume mot par mot au fil du scroll */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-function init(){if(!document.body.classList.contains('mob'))return;var d=document.querySelector('.p2 .mid .disp');if(!d||d.dataset.wl)return;d.dataset.wl=1;
- var ws=[];(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+function init(){var d=document.querySelector('.p2 .mid .disp');if(!d||d.dataset.wl)return;d.dataset.wl=1;
+ var ws=[];function wrap(){d=document.querySelector('.p2 .mid .disp');ws=[];prev=-1;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
   if(c.nodeType===3){if(!c.textContent.trim())return;var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='wl';s.textContent=p;fr.appendChild(s);ws.push(s)});c.parentNode.replaceChild(fr,c)}
-  else if(c.nodeType===1){if(c.matches('em.gr')){c.classList.add('wl');ws.push(c)}else if(!c.matches('i.dt'))walk(c)}})})(d);
- var tk=0;function up(){tk=0;var r=d.getBoundingClientRect(),vh=innerHeight,p=(vh*.88-r.top)/(r.height+vh*.4),lit=Math.round(Math.max(0,Math.min(1,p))*ws.length*1.15);
+  else if(c.nodeType===1){if(c.matches('em.gr')){c.classList.add('wl');ws.push(c)}else if(!c.matches('i.dt'))walk(c)}})})(d)}
+ var tk=0,prev=-1;wrap();
+ /* un autre script peut réécrire le titre (découpage en lignes) : on redécoupe alors en mots */
+ function up(){tk=0;if(!ws.length||!ws[0].isConnected)wrap();if(!ws.length)return;var r=d.getBoundingClientRect(),p;
+  if(document.body.classList.contains('mob')){var vh=innerHeight;p=(vh*.88-r.top)/(r.height+vh*.4)}
+  else{var vw=innerWidth;p=(vw*.95-r.left)/(r.width+vw*.25)}
+  var lit=Math.round(Math.max(0,Math.min(1,p))*ws.length*1.15);if(lit===prev)return;prev=lit;
   ws.forEach(function(w,i){w.classList.toggle('on',i<lit)})}
- addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});up()}
+ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});
+ /* ordinateur : l'accueil défile à l'horizontale (pas toujours via scroll), on suit la position à chaque image */
+ (function loop(){if(!document.body.classList.contains('mob')&&!document.hidden)up();requestAnimationFrame(loop)})();up()}
 if(document.readyState==='complete')setTimeout(init,400);else addEventListener('load',function(){setTimeout(init,400)})})();</script>
 <style id="mbar-auto">.mbar{transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .3s}.mbar.hide{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.mbar{transition:none}}</style>
 <script id="mbar-auto-js">/* barre du bas : se cache quand on descend, revient dès qu'on remonte */
