@@ -346,7 +346,7 @@ footer{border-top:0}
 
   <section class="w gal"><p class="lab rv">En images</p><h2 class="disp rv">Le <em>rendu</em><i class="dt"></i></h2><div class="row" id="gal"></div></section>
 
-  <section class="w mc-w"><div class="mc rv"><p>Un projet dans le même esprit ?<small>On en parle 30 min, gratuitement et sans engagement.</small></p><a class="btn" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver mon appel</a></div></section>
+  <section class="w mc-w" id="contact"><div class="mc rv"><p>Un projet dans le même esprit ?<small>On en parle 30 min, gratuitement et sans engagement.</small></p><a class="btn" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver mon appel</a></div></section>
 
   <section class="w quote"><p class="lab rv">Son avis Google <span class="stars" style="color:#ffc64a;letter-spacing:.08em">★★★★★</span></p><q class="rv" id="q"></q><p class="rv" id="qwho"></p></section>
 
@@ -355,7 +355,7 @@ footer{border-top:0}
   <section class="w others"><p class="lab rv">Les autres projets</p><div class="row" id="others"></div></section>
 </main>
 
-<section class="cta" id="contact"><div class="w"><div><p class="lab rv">Ton projet</p><h2 class="disp rv">On en <em style="white-space:nowrap">discute ?</em></h2></div><a class="btn rv" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver 30 min</a></div></section>
+<section class="cta" id="contact-fin" hidden><div class="w"><div><p class="lab rv">Ton projet</p><h2 class="disp rv">On en <em style="white-space:nowrap">discute ?</em></h2></div><a class="btn rv" href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener">Réserver 30 min</a></div></section>
 <footer><div class="w"><span>© 2026 Neopure — Montpellier</span><span>Instagram · WhatsApp · Mentions légales</span></div></footer>
 <div class="mbar"><a href="tel:+33611670705">Appeler</a><a href="https://wa.me/33611670705" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">On en discute ?</a></div>
 
@@ -599,4 +599,22 @@ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{p
 function up(){tk=0;var y=scrollY,d=y-last;last=y;if(!mq.matches||y<240){n.classList.remove('cache');acc=0;return}
  if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>60)n.classList.add('cache');else if(acc<-10)n.classList.remove('cache')}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
+<style id="epure">
+/* ===== Version épurée ===== */
+.hmeta span:first-child{display:none}
+.xp,.quote[hidden]+.xp{display:none}
+.proof .k em{display:none}
+.mc-w{padding-top:8px}
+@media (max-width:760px){
+  .hmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hmeta span:nth-child(2){padding-left:0;border-left:0}
+  .nav .cta-s{display:none}
+  .gal>.lab{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+  .others .oc:nth-child(n+2){display:none}
+  .quote q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+  .quote q:after{content:none}
+  .w.story{padding-top:48px}
+  .gal{padding-bottom:72px}
+}
+</style>
 </body></html>
