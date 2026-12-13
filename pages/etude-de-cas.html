@@ -514,7 +514,14 @@ addEventListener('scroll',function(){$('nav').classList.toggle('sc',scrollY>10)}
 .pt b{font-size:clamp(36px,6vw,76px)!important;letter-spacing:-.05em!important}
 html.pin main,html.pin .vp{animation:pinr 1s cubic-bezier(.16,1,.3,1) both}
 @keyframes pinr{from{transform:scale(1.04);opacity:.5}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){html.pin main,html.pin .vp{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){html.pin main,html.pin .vp{animation:none}}</style><style id="rideau-filet">/* bord du rideau : un filet fin au lieu d'un grand halo, et rideau entièrement hors écran au repos */
+.pt{transform:translateY(calc(100% + 48px))}
+.pt.leave{transform:translateY(calc(-100% - 48px))!important}
+.pt.pre,.pt.cover{transform:none}
+.pt::before,.pt::after{height:1.5px!important;opacity:.85!important;background:linear-gradient(90deg,rgba(53,242,242,0),#35F2F2 30%,#BC6BF2 70%,rgba(188,107,242,0))!important;box-shadow:0 0 16px 1px rgba(188,107,242,.35)}
+.pt::before{top:-1.5px!important}
+.pt::after{bottom:-1.5px!important}
+</style>
 <script id="vid-ok">
 (function(){function go(){var vs=[].slice.call(document.querySelectorAll('#gal video'));if(!vs.length)return;
 vs.forEach(function(v){v.muted=true;v.preload='auto';var off=false;
