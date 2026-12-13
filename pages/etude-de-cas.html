@@ -411,7 +411,7 @@ document.querySelectorAll('#gal video').forEach(function(v){vio.observe(v)});
 var av=R[d.avis];if(av){$('q').textContent=av.q;$('qwho').innerHTML=av.who+' · <a href="'+GOOGLE+'" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Voir sur Google</a>';}else{document.querySelector('.quote').hidden=true;}$('tags').innerHTML=d.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
 var mq=location.search.indexOf('m=1')>-1?'&m=1':'',th=function(x){return x.media.poster||x.media.img};
 $('pick').insertAdjacentHTML('beforeend',P.map(function(x,k){return '<a data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"'+(k===i?' class="on" aria-current="page"':'')+'><i style="background-image:url('+th(x)+')"></i>'+x.client+'</a>'}).join(''));
-$('others').innerHTML=P.filter(function(x,k){return k!==i}).slice(0,2).map(function(x){return '<a class="oc rv" data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"><span class="thw"><span class="th" style="background-image:url('+th(x)+')"></span></span><span class="tx"><span><span class="lab">'+x.cat.replace('Nos résultats · ','')+'</span><span class="disp" style="display:block">'+x.title.replace('<br>',' ')+'</span></span><span class="arrow">Voir le projet</span></span></a>'}).join('');
+$('others').innerHTML=P.filter(function(x,k){return k!==i}).map(function(x){return '<a class="oc rv" data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"><span class="thw"><span class="th" style="background-image:url('+th(x)+')"></span></span><span class="tx"><span><span class="lab">'+x.cat.replace('Nos résultats · ','')+'</span><span class="disp" style="display:block">'+x.title.replace('<br>',' ')+'</span></span><span class="arrow">Voir le projet</span></span></a>'}).join('');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(e,k){e.style.transitionDelay=((k%4)*70)+'ms';io.observe(e)});
 addEventListener('scroll',function(){$('nav').classList.toggle('sc',scrollY>10)},{passive:true});
@@ -607,11 +607,16 @@ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{p
   .hmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hmeta span:nth-child(2){padding-left:0;border-left:0}
   .nav .cta-s{display:none}
-  .others .oc:nth-child(n+2){display:none}
   .quote q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
   .quote q:after{content:none}
   .w.story{padding-top:48px}
   .gal{padding-bottom:72px}
+  /* tous les autres projets, en carrousel au doigt */
+  .others .row{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:24px calc(var(--g)*-1) 0!important;padding:0 var(--g) 6px;scroll-padding-left:var(--g);scrollbar-width:none}
+  .others .row::-webkit-scrollbar{display:none}
+  .others .oc{flex:none;width:80%;scroll-snap-align:start}
+  .others .oc .th{aspect-ratio:4/5}
+  .others .oc .disp{font-size:22px}
 }
 </style>
 </body></html>
