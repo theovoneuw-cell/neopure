@@ -530,4 +530,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script src="edits.js?v=20261203"></script>
 
+<style id="story-fil">@media (max-width:760px){
+.story>div:after{background:rgba(196,160,244,.14)!important}
+.story>div>i.fil{position:absolute;left:16px;top:32px;bottom:2px;width:1px;background:linear-gradient(180deg,#35F2F2,#BC6BF2);transform-origin:top;transform:scaleY(var(--f,0));z-index:1}
+.story>div:last-child>i.fil{display:none}
+.story>div:before{transition:background .45s,color .45s,border-color .45s,box-shadow .45s}
+.story>div.on:before{background:linear-gradient(135deg,#35F2F2,#BC6BF2);color:#0e0a12;border-color:transparent;box-shadow:0 0 22px rgba(188,107,242,.45)}
+.story>div .lab,.story>div h2{transition:opacity .5s}
+.story>div:not(.on) h2{opacity:.55}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.story>div>i.fil{transform:none}.story>div:not(.on) h2{opacity:1}}
+.proof .k b{font-variant-numeric:tabular-nums}</style>
+<script id="story-fil-js">
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mq=matchMedia('(max-width:760px)');
+/* 1. le fil du récit se dessine au scroll et chaque étape s'allume */
+var st=[].slice.call(document.querySelectorAll('.story>div'));
+st.forEach(function(d){var i=document.createElement('i');i.className='fil';i.setAttribute('aria-hidden','true');d.appendChild(i)});
+var tk=0;function fil(){tk=0;if(!mq.matches)return;var vh=innerHeight,line=vh*.62;
+ st.forEach(function(d){var r=d.getBoundingClientRect();d.classList.toggle('on',rm||r.top<line);
+  var f=rm?1:Math.max(0,Math.min(1,(line-r.top-32)/Math.max(1,r.height-32)));d.style.setProperty('--f',f.toFixed(3))})}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(fil)}},{passive:true});addEventListener('resize',fil);fil();
+/* 2. les chiffres clés comptent depuis zéro quand ils apparaissent */
+function go(){if(rm)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target.querySelector('b');if(!b)return;
+ var m=b.textContent.trim().match(/^([+\u00d7x]?)(\d+)(?:,(\d+))?(.*)$/);if(!m)return;var dec=m[3]?m[3].length:0,n=parseFloat(m[2]+(dec?'.'+m[3]:'')),t0=performance.now(),fin=b.textContent;
+ (function f(t){var k=Math.min(1,(t-t0)/1500),v=n*(1-Math.pow(1-k,3));b.textContent=k<1?m[1]+v.toFixed(dec).replace('.',',')+m[4]:fin;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+ document.querySelectorAll('.proof .k').forEach(function(k){io.observe(k)})}
+if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)});
+})();
+</script>
+<style id="mbar-auto">.mbar{transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .3s}.mbar.hide{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.mbar{transition:none}}</style>
+<script id="mbar-auto-js">/* barre du bas : se cache quand on descend, revient dès qu'on remonte */
+(function(){var b=document.querySelector('.mbar');if(!b)return;var last=scrollY,acc=0,tk=0;
+function up(){tk=0;var y=scrollY,d=y-last,max=document.documentElement.scrollHeight-innerHeight;last=y;
+ if(y<160||y>max-60){b.classList.remove('hide');acc=0;return}
+ if((d>0)!==(acc>0))acc=0;acc+=d;
+ if(acc>40)b.classList.add('hide');else if(acc<-12)b.classList.remove('hide')}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
 </body></html>

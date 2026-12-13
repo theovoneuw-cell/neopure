@@ -474,4 +474,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script src="edits.js?v=20261203"></script>
 <script>(function(){var c=(window.npData&&window.npData.cards)||[];c.forEach(function(x){var m=/p=(\d+)/.exec(x.k);if(!m||!x.thumb)return;var el=document.querySelector('.oc[data-slug="'+m[1]+'"] .th');if(el)el.style.backgroundImage='url("'+x.thumb+'")'})})()</script>
+<style id="mbar-auto">.mbar{transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .3s}.mbar.hide{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.mbar{transition:none}}</style>
+<script id="mbar-auto-js">/* barre du bas : se cache quand on descend, revient dès qu'on remonte */
+(function(){var b=document.querySelector('.mbar');if(!b)return;var last=scrollY,acc=0,tk=0;
+function up(){tk=0;var y=scrollY,d=y-last,max=document.documentElement.scrollHeight-innerHeight;last=y;
+ if(y<160||y>max-60){b.classList.remove('hide');acc=0;return}
+ if((d>0)!==(acc>0))acc=0;acc+=d;
+ if(acc>40)b.classList.add('hide');else if(acc<-12)b.classList.remove('hide')}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
 </body></html>
