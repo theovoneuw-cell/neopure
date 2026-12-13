@@ -1517,19 +1517,14 @@ function up(){tk=0;var y=scrollY,d=y-last,max=document.documentElement.scrollHei
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
 <style id="epure">
 /* ===== Version épurée : une idée par écran ===== */
-.p1 h1.lab{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
-.p1 .soc{display:none!important}
-.wk .dur,.wk .cap>span{display:none!important}
-.p5 .pics,.p5 .note,.p5 .n small{display:none!important}
+.p5 .note{display:none!important}
 .p6 .rc blockquote p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .p7 .alt a[href^="mailto:"]{display:none!important}
 /* mobile : moins de libellés, moins de relances, plus d'air */
-body.mob .p4 h2.lab,body.mob .p5 h2.lab,body.mob .p6 h2.lab,body.mob .p3 h2.lab,body.mob .p2 .mid .lab,body.mob .p7 h2.lab{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
 body.mob .cta-s{display:none!important}
 body.mob .rp{display:none!important}
-body.mob .p4,body.mob .p5,body.mob .p6,body.mob .p3,body.mob .p2,body.mob .p7{padding-top:64px!important}
+body.mob .p4,body.mob .p5,body.mob .p6,body.mob .p3,body.mob .p2,body.mob .p7{padding-top:56px!important}
 body.mob .p5 .nums{margin-top:36px}
-body.mob .p5 .n .l{grid-row:span 2;align-self:center}
-body.mob .p6 .av-score small{display:none}
+
 </style>
 </body></html>

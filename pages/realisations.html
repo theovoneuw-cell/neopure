@@ -495,5 +495,5 @@ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{p
 function up(){tk=0;var y=scrollY,d=y-last;last=y;if(!mq.matches||y<240){n.classList.remove('cache');acc=0;return}
  if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>60)n.classList.add('cache');else if(acc<-10)n.classList.remove('cache')}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true})})();</script>
-<style id="epure">@media (max-width:760px){.nav .cta-s{display:none}.lst .oc .arrow{display:none!important}.lst .oc .tx{padding-top:12px}.lst .oc{margin-bottom:20px}}</style>
+<style id="epure">@media (max-width:760px){.nav .cta-s{display:none}.lst .oc .tx{padding-top:12px}.lst .oc{margin-bottom:20px}}</style>
 </body></html>
