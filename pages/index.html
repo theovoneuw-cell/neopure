@@ -63,7 +63,8 @@
 ::view-transition-new(root){animation:vtIn .55s cubic-bezier(.16,1,.3,1) .08s both}
 @keyframes vtOut{to{opacity:0;transform:scale(.985)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(18px) scale(1.01)}}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}</style>
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}.pf{display:inline-block;margin-top:12px;font-size:13px;font-weight:500;color:var(--mu);border-bottom:1px solid rgba(243,238,246,.25);padding-bottom:2px;transition:color .25s,border-color .25s;pointer-events:auto}.pf:hover{color:var(--tx);border-color:var(--tx)}
+</style>
 <script id="npx-boot">try{var __x=JSON.parse(sessionStorage.getItem("npX"));if(__x&&__x.s){var __d=document.documentElement;__d.classList.add("npx");__d.style.setProperty("--npx",'url("'+String(__x.s).replace(/"/g,"%22")+'")')}}catch(e){}</script>
 <style id="xo-css">.xo{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:400;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0e0a12;pointer-events:none;will-change:clip-path,transform}
 .xo .xl{position:absolute;left:56px;bottom:64px;right:56px;color:#f3eef6;font-family:G,sans-serif;opacity:0;transform:translateY(22px)}
@@ -1012,7 +1013,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
       <div class="tp tp-c" role="img" aria-label="Portrait de Charlène"></div>
       <div class="tp tp-a" role="img" aria-label="Portrait d'Axel"></div>
       <div class="tm tm-c"><h3>Charlène</h3><span class="role">Stratégie, CM &amp; coordination event</span><p>Elle cerne ta marque, construit le plan et pilote tes événements de A à Z.</p></div>
-      <div class="tm tm-a"><h3>Axel</h3><span class="role">DJ et créateur de contenus</span><p>DJ depuis plus de 10 ans, il filme, monte et code : il rend ta stratégie visible.</p></div>
+      <div class="tm tm-a"><h3>Axel</h3><span class="role">DJ et créateur de contenus</span><p>DJ depuis plus de 10 ans, il filme, monte et code : il rend ta stratégie visible.</p><a class="pf" href="axel.html">Son travail photo &amp; vidéo <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="duo-dots" aria-hidden="true"><i class="on"></i><i></i></div>
     </section>
@@ -1528,5 +1529,7 @@ body.mob .rp{display:none!important}
 body.mob .p4,body.mob .p5,body.mob .p6,body.mob .p3,body.mob .p2,body.mob .p7{padding-top:56px!important}
 body.mob .p5 .nums{margin-top:36px}
 
+/* équipe (mobile) : texte centré dans la bulle du rôle */
+body.mob .duo>.tm .role{display:inline-flex!important;align-items:center;justify-self:start;align-self:start;width:auto!important;height:auto!important;min-height:0!important;line-height:1.2!important;padding:8px 13px 6px!important}
 </style>
 </body></html>
