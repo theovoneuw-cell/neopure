@@ -5,7 +5,8 @@
    61253178,
    1790272828
   ],
-  "r": 0.562
+  "r": 0.562,
+  "hd": true
  },
  "scene-festival/a7403649": {
   "sig": [
@@ -214,5 +215,21 @@
    1797256946
   ],
   "r": 0.666
+ },
+ "format-vertical/0603": {
+  "sig": [
+   "05 Format vertical/0603.mp4",
+   42543350,
+   1780494854
+  ],
+  "r": 0.562
+ },
+ "format-vertical/ton-talent-ne-suffit-pas": {
+  "sig": [
+   "05 Format vertical/Ton talent ne suffit pas.mp4",
+   86258207,
+   1792258451
+  ],
+  "r": 0.562
  }
 }

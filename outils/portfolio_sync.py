@@ -13,7 +13,7 @@ Dossier source (par défaut ~/Desktop/ILG PORTFOLIO) :
         description.txt     la phrase sous le titre de la série (facultatif)
     Photos : jpg, jpeg, png, heic, tif. Vidéos : mp4, mov.
 
-Sortie : assets/portfolio/<série>/… (photos 2000 px + version mobile 1000 px, vidéos 960 px)
+Sortie : assets/portfolio/<série>/… (photos 2000 px + version mobile 1000 px, vidéos 960 px, vidéo d'ouverture 1280 px)
 et pages/portfolio-data.js, lu par pages/axel.html. Seuls les fichiers nouveaux ou modifiés
 sont recalculés ; ceux qui ne sont plus dans le dossier source sont retirés du site.
 Outils macOS utilisés : sips, avconvert, qlmanage (aucune installation).
@@ -61,8 +61,8 @@ def export_image(src, dst):
     run('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '-Z', '1000', src, '--out', dst + '-m.jpg')
 
 
-def export_video(src, dst):
-    run('avconvert', '-s', src, '-p', 'Preset960x540', '-o', dst + '.mp4', '--replace')
+def export_video(src, dst, hd=False):
+    run('avconvert', '-s', src, '-p', 'Preset1280x720' if hd else 'Preset960x540', '-o', dst + '.mp4', '--replace')
     tmp = tempfile.mkdtemp()
     try:
         run('qlmanage', '-t', '-s', '1280', '-o', tmp, dst + '.mp4')
@@ -93,7 +93,7 @@ for folder in sorted(os.listdir(SRC)):
         ext = ext.lower()
         if ext not in IMG | VID or f.startswith('.'):
             continue
-        name = re.sub(r'^\d+\s*[-–.]?\s*', '', stem).strip()
+        name = re.sub(r'^\d+\s*[-–.]?\s*', '', stem).strip() or stem  # « 0603.mp4 » : le nom entier est un nombre, on le garde
         key = f'{sid}/{slug(name)}'
         src = os.path.join(path, f)
         st = os.stat(src)
@@ -101,12 +101,13 @@ for folder in sorted(os.listdir(SRC)):
         video = ext in VID
         dst = os.path.join(OUT, key)
         outs = [key + '.mp4', key + '.jpg'] if video else [key + '.jpg', key + '-m.jpg']
-        fresh = old.get(key, {}).get('sig', [None, None, None])[1:] == sig[1:] and all(os.path.exists(os.path.join(OUT, o)) for o in outs)
+        hd = video and num == 0  # la vidéo d'ouverture, affichée en grand, est exportée en 720p
+        fresh = old.get(key, {}).get('sig', [None, None, None])[1:] == sig[1:] and old.get(key, {}).get('hd', False) == hd and all(os.path.exists(os.path.join(OUT, o)) for o in outs)
         if not fresh:
             report.append(('modifié' if key in old else 'ajouté', sig[0]))
             if not DRY:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
-                (export_video if video else export_image)(src, dst)
+                export_video(src, dst, hd) if video else export_image(src, dst)
         elif old[key]['sig'][0] != sig[0]:
             report.append(('déplacé / renommé', f"{old[key]['sig'][0]} → {sig[0]}"))
         if DRY and not fresh:
@@ -115,6 +116,8 @@ for folder in sorted(os.listdir(SRC)):
             w, h = size_of(dst + '.jpg')  # pour une vidéo : son image d'aperçu, aux mêmes proportions
         r = round(w / h, 3)
         new[key] = {'sig': sig, 'r': r}
+        if hd:
+            new[key]['hd'] = True
         keep.update(outs)
         it = {'s': f'{WEB}/{key}', 'r': r, 'name': name}
         if video:
