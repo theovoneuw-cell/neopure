@@ -7,14 +7,6 @@
   ],
   "r": 1.778
  },
- "scene-festival/a7403656": {
-  "sig": [
-   "01 Scène & festival/01 - A7403656.jpg",
-   20529089,
-   1789982389
-  ],
-  "r": 1.5
- },
  "scene-festival/a7403602": {
   "sig": [
    "01 Scène & festival/02 - A7403602.jpg",
@@ -103,14 +95,6 @@
   ],
   "r": 0.666
  },
- "club-artistes/a7404203-couleur": {
-  "sig": [
-   "02 Club & artistes/05 - A7404203 couleur.jpg",
-   3769243,
-   1791807418
-  ],
-  "r": 0.666
- },
  "club-artistes/a7404203-noir-et-blanc": {
   "sig": [
    "02 Club & artistes/06 - A7404203 noir et blanc.jpg",
@@ -132,14 +116,6 @@
    "02 Club & artistes/08 - A7404261.jpg",
    759752,
    1791809239
-  ],
-  "r": 0.666
- },
- "club-artistes/a7404976": {
-  "sig": [
-   "02 Club & artistes/09 - A7404976.jpg",
-   19576039,
-   1794221963
   ],
   "r": 0.666
  },
@@ -182,6 +158,14 @@
    1794221947
   ],
   "r": 1.616
+ },
+ "voyage-ailleurs/a7404976": {
+  "sig": [
+   "03 Voyage & ailleurs/09 - A7404976.jpg",
+   19576039,
+   1794221963
+  ],
+  "r": 0.666
  },
  "food-lieux/bab831889d": {
   "sig": [

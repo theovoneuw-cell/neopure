@@ -38,6 +38,22 @@ button{font:inherit;color:inherit}
 .hero .fv{height:min(78svh,760px);aspect-ratio:9/16;border-radius:6px;overflow:hidden;position:relative;align-self:center;margin-top:40px}
 .hero .fv video{width:100%;height:100%;object-fit:cover}
 .hero .fv figcaption{position:absolute;left:14px;right:56px;bottom:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .fv{transform:rotate(2.2deg);transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s;box-shadow:16px 16px 0 -2px #33175a,0 40px 110px -20px rgba(122,62,190,.55);overflow:visible}
+.hero .fv:hover{transform:rotate(0) scale(1.015);box-shadow:0 0 0 0 #33175a,0 40px 120px -16px rgba(122,62,190,.7)}
+.hero .fv video{border-radius:6px;display:block}
+.hero .fv:before{content:"";position:absolute;inset:auto 0 0;height:38%;border-radius:0 0 6px 6px;background:linear-gradient(0deg,rgba(8,6,10,.75),transparent);z-index:1;pointer-events:none}
+.hero .fv figcaption,.hero .snd{z-index:3}
+.hero .fv figcaption{left:30px;bottom:30px;right:70px}.hero .fv .snd{right:24px;bottom:20px}
+.vf{position:absolute;inset:14px;z-index:2;pointer-events:none}
+.vf i{position:absolute;width:18px;height:18px;border:1.5px solid rgba(255,255,255,.85)}
+.vf i:nth-child(1){top:0;left:0;border-width:1.5px 0 0 1.5px}.vf i:nth-child(2){top:0;right:0;border-width:1.5px 1.5px 0 0}
+.vf i:nth-child(3){bottom:0;left:0;border-width:0 0 1.5px 1.5px}.vf i:nth-child(4){bottom:0;right:0;border-width:0 1.5px 1.5px 0}
+.rec{position:absolute;top:24px;left:28px;right:28px;z-index:2;display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.16em;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.5);pointer-events:none}
+.rec b{width:7px;height:7px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 10px #ff3b4e;animation:bl 1.2s steps(1) infinite}
+.rec em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums;opacity:.85}
+.bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.15);z-index:2;border-radius:0 0 6px 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac)}
+@keyframes bl{50%{opacity:0}}
 .snd{position:absolute;right:10px;bottom:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(8,6,10,.5);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center}
 .snd svg{width:16px;height:16px}
 .down{position:absolute!important;left:50%;bottom:26px;translate:-50% 0;width:1px;height:46px;background:linear-gradient(180deg,rgba(243,238,246,0),rgba(243,238,246,.7));animation:dn 2.2s ease-in-out infinite}
@@ -112,6 +128,10 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   .hero .fv figcaption{top:70px;bottom:auto;left:var(--g);z-index:2;opacity:.8}
   .hero .snd{top:62px;bottom:auto;right:var(--g);z-index:2}
   .hero .bgv{display:none}
+  .hero .fv,.hero .fv:hover{transform:none;box-shadow:none}
+  .hero .fv:before,.vf,.rec{display:none}
+  .hero .fv .snd{right:var(--g);bottom:auto}
+  .hero .fv video{border-radius:0}
   .hero h1{font-size:clamp(52px,17vw,84px)}
   .hero p{font-size:15px}
   .down{display:none}
@@ -145,6 +165,9 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   </div>
   <figure class="fv" style="margin-bottom:0">
     <video id="reel" autoplay muted loop playsinline></video>
+    <span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="rec" aria-hidden="true"><b></b>REC<em id="tc">00:00:00</em></span>
+    <span class="bar" aria-hidden="true"><i id="pg"></i></span>
     <figcaption></figcaption>
     <button class="snd" id="snd" type="button" aria-label="Activer le son"></button>
   </figure>
@@ -235,6 +258,8 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   var reel=document.getElementById('reel'),snd=document.getElementById('snd');
   var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>',ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
   snd.innerHTML=OFF;snd.onclick=function(){reel.muted=!reel.muted;if(!reel.muted)reel.play();snd.innerHTML=reel.muted?OFF:ON;snd.setAttribute('aria-label',reel.muted?'Activer le son':'Couper le son')};
+  var tc=document.getElementById('tc'),pg=document.getElementById('pg');function z(n){return(n<10?'0':'')+n}
+  reel.addEventListener('timeupdate',function(){var t=reel.currentTime;tc.textContent=z(Math.floor(t/60))+':'+z(Math.floor(t%60))+':'+z(Math.floor(t%1*25));if(reel.duration)pg.style.width=(t/reel.duration*100)+'%'});
   var bgv=document.querySelector('.bgv');reel.addEventListener('timeupdate',function(){if(Math.abs(bgv.currentTime-reel.currentTime)>.3)bgv.currentTime=reel.currentTime});
 
   /* apparitions */
