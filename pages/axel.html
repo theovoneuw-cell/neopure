@@ -133,19 +133,19 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
 
 <header class="top">
   <b>Axel Bertrand</b>
-  <nav aria-label="Séries"><a href="#scene">Scène</a><a href="#club">Club</a><a href="#voyage">Voyage</a><a class="c" href="#contact">Contact</a></nav>
+  <nav aria-label="Séries"><a class="c" href="#contact">Contact</a></nav>
 </header>
 
 <section class="hero" aria-label="Ouverture">
-  <video class="bgv" src="assets/portfolio/enjooy.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video class="bgv" autoplay muted loop playsinline aria-hidden="true"></video>
   <div>
     <p class="sm">Photo &amp; vidéo · Montpellier</p>
     <h1>Axel<br>Bertrand</h1>
     <p>Festivals, clubs, artistes et voyages. Je capte la lumière, l'énergie et le moment, en photo comme en vidéo.</p>
   </div>
   <figure class="fv" style="margin-bottom:0">
-    <video id="reel" src="assets/portfolio/enjooy.mp4" poster="assets/portfolio/enjooy.jpg" autoplay muted loop playsinline></video>
-    <figcaption>Tetris Owl @ Enjooy Festival 2026</figcaption>
+    <video id="reel" autoplay muted loop playsinline></video>
+    <figcaption></figcaption>
     <button class="snd" id="snd" type="button" aria-label="Activer le son"></button>
   </figure>
   <span class="down" aria-hidden="true"></span>
@@ -175,48 +175,38 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   <div class="strip" id="strip"></div>
 </div>
 
+<script src="portfolio-data.js"></script>
 <script>
 (function(){
-  /* ——— Séries : chaque ligne = les photos posées côte à côte (même hauteur, jamais recadrées) ———
-     Format d'une photo : [fichier sans .jpg, largeur/hauteur]. Le dossier assets/portfolio/ contient aussi la version -m (mobile). */
-  var P={A7403602:.666,A7403642:1.5,A7403649:1.5,A7403656:1.5,A7403664:.666,A7403812:1.5,A7403862:.666,A7403872:.666,
-    A7404203:.666,'A7404203-nb':.666,A7404261:.666,A7404349:.666,A7404384:.666,A7404592:1.5,A7404601:.666,A7404610:.666,A7404976:.666,
-    A7404773:1.616,A7404835:.666,A7405032:1.5,A7405039:.666,A7405051:.666};
-  var EXT={food1:['assets/edits/bab831889d.jpg',.666],food2:['assets/edits/e9ad4da440.jpg',.666],food3:['assets/edits/71bf9dcb05.jpg',.666],food4:['assets/drive/jardin-carte.jpg',.666]};
-  var SERIES=[
-    {id:'scene',t:'Scène',em:'& festival',d:'Concerts, festivals, DJ sets. La foule, la lumière, l\'artiste au bon moment.',
-      rows:[['A7403656'],['A7403602','A7403664','A7403862'],['A7403812','A7403872'],['A7403642','A7403649']]},
-    {id:'club',t:'Club',em:'& artistes',d:'Lasers, CO2, portraits d\'artistes en action. Des images qui ont du caractère.',
-      rows:[['A7404592'],['A7404349','A7404384','A7404601'],{duo:['A7404203','A7404203-nb'],cap:['Couleur','Noir & blanc']},['A7404610','A7404261','A7404976']]},
-    {id:'voyage',t:'Voyage',em:'& ailleurs',d:'Lumière naturelle, paysages et scènes de rue.',
-      rows:[['A7405032'],['A7405051','A7405039','A7404835'],['A7404773']]},
-    {id:'lieux',t:'Food',em:'& lieux',d:'Pour les restaurants et les lieux qui veulent donner envie.',
-      rows:[['food1','food2','food3','food4']]}
-  ];
-
-  var all=[];
-  function src(k,m){return EXT[k]?EXT[k][0]:'assets/portfolio/'+k+(m?'-m':'')+'.jpg'}
-  function ratio(k){return EXT[k]?EXT[k][1]:P[k]}
+  /* Contenu généré par outils/portfolio_sync.py depuis le dossier source (portfolio-data.js).
+     Chaque ligne = des médias côte à côte, même hauteur, jamais recadrés. Média : {s: chemin sans extension, r: largeur/hauteur, v: vidéo} */
+  var D=window.PORTFOLIO||{series:[]},SERIES=D.series,all=[];
+  function img(o,m){return o.v?o.s+'.jpg':o.s+(m?'-m':'')+'.jpg'}
+  if(D.opening){[].forEach.call(document.querySelectorAll('#reel,.bgv'),function(v){v.src=D.opening.s+'.mp4'});
+    document.getElementById('reel').poster=D.opening.s+'.jpg';document.querySelector('.fv figcaption').textContent=D.opening.cap||''}
+  document.querySelector('.top nav').innerHTML=SERIES.map(function(s){return '<a href="#'+s.id+'">'+s.t+'</a>'}).join('')+'<a class="c" href="#contact">Contact</a>';
   var main=document.getElementById('series'),toc=document.getElementById('toc');
   SERIES.forEach(function(s,si){
-    var no=('0'+(si+1)).slice(-2),count=0;
-    s.rows.forEach(function(r){count+=(r.duo||r).length});
-    toc.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'"><span>'+no+'</span><b>'+s.t+'</b><span class="sm">'+count+' photos</span></a></li>');
+    var no=('0'+(si+1)).slice(-2),count=0,nv=0;
+    s.rows.forEach(function(r){r.it.forEach(function(o){o.v?nv++:count++})});
+    var lbl=(count?count+' photo'+(count>1?'s':''):'')+(count&&nv?' · ':'')+(nv?nv+' vidéo'+(nv>1?'s':''):'');
+    toc.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'"><span>'+no+'</span><b>'+s.t+'</b><span class="sm">'+lbl+'</span></a></li>');
     var sec=document.createElement('section');sec.className='serie';sec.id=s.id;sec.setAttribute('aria-label',s.t);
-    sec.innerHTML='<div class="sh rv"><span class="no" aria-hidden="true">'+no+'</span><div><h2>'+s.t+' <em>'+s.em+'</em></h2><p>'+s.d+'</p></div><span class="sm cnt">'+count+' photos</span></div>';
+    sec.innerHTML='<div class="sh rv"><span class="no" aria-hidden="true">'+no+'</span><div><h2>'+s.t+(s.em?' <em>'+s.em+'</em>':'')+'</h2>'+(s.d?'<p>'+s.d+'</p>':'')+'</div><span class="sm cnt">'+lbl+'</span></div>';
     var rows=document.createElement('div');rows.className='rows';
     s.rows.forEach(function(r){
-      var keys=r.duo||r,row=document.createElement('div');row.className='row rv'+(r.duo?' duo':'');
-      keys.forEach(function(k){
-        var i=all.length;all.push({k:k,s:s.t});
-        var b=document.createElement('button');b.type='button';b.className='it';b.style.flex=ratio(k)+' 1 0';b.style.aspectRatio=ratio(k);
-        b.setAttribute('aria-label','Agrandir la photo '+(i+1)+' ('+s.t+')');
-        b.innerHTML='<img loading="lazy" decoding="async" alt="'+s.t+'" src="'+src(k,1)+'" srcset="'+(EXT[k]?src(k):src(k,1)+' 1000w, '+src(k)+' 2000w')+'" sizes="'+(keys.length>1?'(max-width:760px) 100vw, '+Math.round(100*ratio(k)/keys.reduce(function(a,x){return a+ratio(x)},0))+'vw':'100vw')+'"><span class="n"></span>';
-        var im=b.querySelector('img');if(im.complete)im.classList.add('ok');else im.onload=function(){im.classList.add('ok')};
+      var row=document.createElement('div'),tot=r.it.reduce(function(a,x){return a+x.r},0);row.className='row rv'+(r.duo?' duo':'');
+      r.it.forEach(function(o){
+        var i=all.length;all.push({o:o,s:s.t});
+        var b=document.createElement('button');b.type='button';b.className='it';b.style.flex=o.r+' 1 0';b.style.aspectRatio=o.r;
+        b.setAttribute('aria-label',(o.v?'Lire la vidéo ':'Agrandir la photo ')+(i+1)+' ('+s.t+')');
+        b.innerHTML=(o.v?'<video muted loop autoplay playsinline preload="metadata" poster="'+o.s+'.jpg" src="'+o.s+'.mp4"></video>'
+          :'<img loading="lazy" decoding="async" alt="'+s.t+'" src="'+img(o,1)+'" srcset="'+img(o,1)+' 1000w, '+img(o)+' 2000w" sizes="'+(r.it.length>1?'(max-width:760px) 100vw, '+Math.round(100*o.r/tot)+'vw':'100vw')+'">')+'<span class="n"></span>';
+        var im=b.querySelector('img');if(im){if(im.complete)im.classList.add('ok');else im.onload=function(){im.classList.add('ok')}}
         b.onclick=function(){open(i)};row.appendChild(b);
       });
       rows.appendChild(row);
-      if(r.cap)rows.insertAdjacentHTML('beforeend','<div class="duo-cap"><span>'+r.cap[0]+'</span><span>'+r.cap[1]+'</span></div>');
+      if(r.duo)rows.insertAdjacentHTML('beforeend','<div class="duo-cap"><span>'+r.duo[0]+'</span><span>'+r.duo[1]+'</span></div>');
     });
     sec.appendChild(rows);main.appendChild(sec);
   });
@@ -224,14 +214,16 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
 
   /* visionneuse */
   var lb=document.getElementById('lb'),st=document.getElementById('lbs'),t=document.getElementById('lbt'),strip=document.getElementById('strip'),cur=0;
-  all.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.innerHTML='<img loading="lazy" alt="" src="'+src(o.k,1)+'">';b.onclick=function(){show(i)};strip.appendChild(b)});
-  function show(i){cur=(i+all.length)%all.length;var o=all[cur],old=st.querySelector('img');if(old)old.remove();
-    var im=document.createElement('img');im.alt=o.s;im.src=src(o.k);st.insertBefore(im,st.firstChild);
-    t.textContent=o.s+' — '+('0'+(cur+1)).slice(-2)+' / '+all.length;
+  all.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Média '+(i+1));b.innerHTML='<img loading="lazy" alt="" src="'+img(x.o,1)+'">';b.onclick=function(){show(i)};strip.appendChild(b)});
+  function show(i){cur=(i+all.length)%all.length;var x=all[cur],old=st.querySelector('img,video');if(old)old.remove();
+    var m;if(x.o.v){m=document.createElement('video');m.src=x.o.s+'.mp4';m.poster=x.o.s+'.jpg';m.controls=true;m.autoplay=true;m.playsInline=true}
+    else{m=document.createElement('img');m.alt=x.s;m.src=img(x.o)}
+    st.insertBefore(m,st.firstChild);
+    t.textContent=x.s+' — '+('0'+(cur+1)).slice(-2)+' / '+all.length;
     [].forEach.call(strip.children,function(b,j){b.classList.toggle('on',j===cur)});
     var on=strip.children[cur];strip.scrollTo({left:on.offsetLeft-strip.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});}
   function open(i){lb.classList.add('on');document.body.style.overflow='hidden';show(i);document.getElementById('lbx').focus()}
-  function close(){lb.classList.remove('on');document.body.style.overflow=''}
+  function close(){lb.classList.remove('on');document.body.style.overflow='';var v=st.querySelector('video');if(v)v.remove()}
   document.getElementById('lbx').onclick=close;
   document.getElementById('lbp').onclick=function(){show(cur-1)};
   document.getElementById('lbn').onclick=function(){show(cur+1)};
