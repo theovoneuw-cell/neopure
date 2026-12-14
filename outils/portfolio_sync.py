@@ -193,4 +193,11 @@ json.dump(new, open(MANIFEST, 'w'), ensure_ascii=False, indent=1)
 with open(DATA, 'w', encoding='utf-8') as f:
     f.write('/* Généré par outils/portfolio_sync.py depuis le dossier source : ne pas modifier à la main. */\n')
     f.write('window.PORTFOLIO=' + json.dumps({'opening': opening, 'series': series}, ensure_ascii=False) + ';\n')
+# numéro de version dans axel.html : le navigateur recharge la liste à chaque mise à jour
+import hashlib, re
+ver = hashlib.md5(open(DATA, 'rb').read()).hexdigest()[:8]
+PAGE = os.path.join(ROOT, 'pages', 'axel.html')
+html = open(PAGE, encoding='utf-8').read()
+html = re.sub(r'portfolio-data\.js(\?v=\w+)?"', 'portfolio-data.js?v=' + ver + '"', html)
+open(PAGE, 'w', encoding='utf-8').write(html)
 print('Site mis à jour : pages/portfolio-data.js + assets/portfolio/')
