@@ -35,14 +35,17 @@ button{font:inherit;color:inherit}
 .hero>*{position:relative;z-index:2}
 .hero h1{font-weight:800;font-size:clamp(56px,11vw,190px);letter-spacing:-.055em;line-height:.86;margin:14px 0 26px}
 .hero p{max-width:440px;margin:0;color:#d8cfe0;font-size:16px}
-.hero .fv{position:absolute!important;z-index:2!important;left:34vw;top:50%;translate:0 -46%;height:min(74svh,700px);aspect-ratio:9/16;margin:0;overflow:visible}
+.hero .fv{position:absolute!important;z-index:2!important;top:0;right:0;bottom:0;width:42vw;margin:0;overflow:visible}
 .hero .fv .clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);animation:rv 1.6s .25s cubic-bezier(.7,0,.2,1) forwards}
 .hero .fv video{width:100%;height:100%;object-fit:cover;display:block;scale:1.12;animation:zo 2.4s .25s cubic-bezier(.2,.7,.2,1) forwards}
 .hero .fv .clip:after{content:"";position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.13;mix-blend-mode:overlay;pointer-events:none;animation:gr .9s steps(4) infinite}
-.hero .fv figcaption{position:absolute;left:auto;right:-30px;top:0;bottom:auto;writing-mode:vertical-rl;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--mu);white-space:nowrap}
-.hero .fv .snd{right:0;bottom:-52px;background:none;border:1px solid var(--ln);backdrop-filter:none}
+.hero .fv figcaption{position:absolute;left:32px;right:90px;bottom:36px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:rgba(243,238,246,.85)}
+.hero .fv .snd{right:28px;bottom:26px;background:rgba(8,6,10,.25);border:1px solid rgba(243,238,246,.25);backdrop-filter:blur(8px)}
+.hero .fv .clip:before{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,rgba(8,6,10,.7),transparent);z-index:1;pointer-events:none}
+.hero .fv:before{content:"";position:absolute;inset:0 auto 0 -1px;width:140px;background:linear-gradient(90deg,var(--bg),transparent);z-index:2;pointer-events:none;opacity:.9}
+.hero .down{left:calc(29vw)}
 .hero .fv .snd:hover{border-color:var(--tx)}
-.hero>div{z-index:3;mix-blend-mode:difference}
+.hero>div{z-index:3;max-width:54vw}
 @keyframes rv{to{clip-path:inset(0 0 0 0)}}
 @keyframes zo{to{scale:1}}
 @keyframes gr{25%{translate:-6% 4%}50%{translate:5% -3%}75%{translate:-3% -6%}}
@@ -121,11 +124,13 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   .hero .fv figcaption{top:70px;bottom:auto;left:var(--g);z-index:2;opacity:.8}
   .hero .snd{top:62px;bottom:auto;right:var(--g);z-index:2}
   .hero .bgv{display:none}
-  .hero .fv{translate:none;height:auto;left:0;top:0}
+  .hero .fv{width:auto}
+  .hero .fv:before,.hero .fv .clip:before{display:none}
+  .hero>div{max-width:none}
+  .hero .down{left:50%}
   .hero .fv .clip:after{display:none}
   .hero .fv figcaption{writing-mode:horizontal-tb;color:var(--tx);right:70px;bottom:auto}
   .hero .fv .snd{right:var(--g);bottom:auto;border:0;background:rgba(8,6,10,.5)}
-  .hero>div{mix-blend-mode:normal}
   .hero h1{font-size:clamp(52px,17vw,84px)}
   .hero p{font-size:15px}
   .down{display:none}
