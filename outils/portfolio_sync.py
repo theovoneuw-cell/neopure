@@ -112,7 +112,7 @@ for folder in sorted(os.listdir(SRC)):
         if DRY and not fresh:
             w, h = size_of(src, video)
         else:
-            w, h = size_of(dst + ('.mp4' if video else '.jpg'), video)
+            w, h = size_of(dst + '.jpg')  # pour une vidéo : son image d'aperçu, aux mêmes proportions
         r = round(w / h, 3)
         new[key] = {'sig': sig, 'r': r}
         keep.update(outs)
@@ -137,7 +137,7 @@ for folder in sorted(os.listdir(SRC)):
         a = items[i]
         b = items[i + 1] if i + 1 < len(items) else None
         base = a['name'].split(' ')[0]
-        if b and ' ' in a['name'] and b['name'].split(' ')[0] == base and ' ' in b['name']:
+        if b and not a.get('v') and not b.get('v') and ' ' in a['name'] and b['name'].split(' ')[0] == base and ' ' in b['name']:
             flush()
             rows.append({'it': [a, b], 'duo': [a['name'][len(base):].strip().capitalize(), b['name'][len(base):].strip().capitalize()]})
             i += 2
