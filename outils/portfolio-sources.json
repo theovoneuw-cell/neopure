@@ -9,39 +9,31 @@
  },
  "scene-festival/a7403649": {
   "sig": [
-   "01 Scène & festival/00 - A7403649.png",
+   "01 Scène & festival/01 - A7403649.png",
    4899581,
    1789984548
   ],
   "r": 1.5
  },
- "scene-festival/a7403602": {
-  "sig": [
-   "01 Scène & festival/02 - A7403602.jpg",
-   13840914,
-   1789982430
-  ],
-  "r": 0.666
- },
  "scene-festival/a7403664": {
   "sig": [
-   "01 Scène & festival/03 - A7403664.jpg",
+   "01 Scène & festival/02 - A7403664.jpg",
    10210499,
    1789982378
   ],
   "r": 0.666
  },
- "scene-festival/a7403862": {
+ "scene-festival/a7403602": {
   "sig": [
-   "01 Scène & festival/04 - A7403862.png",
-   9538930,
-   1789986047
+   "01 Scène & festival/03 - A7403602.jpg",
+   13840914,
+   1789982430
   ],
   "r": 0.666
  },
  "scene-festival/a7403812": {
   "sig": [
-   "01 Scène & festival/05 - A7403812.png",
+   "01 Scène & festival/04 - A7403812.png",
    51738060,
    1789985834
   ],
@@ -49,9 +41,17 @@
  },
  "scene-festival/a7403872": {
   "sig": [
-   "01 Scène & festival/06 - A7403872.jpg",
+   "01 Scène & festival/05 - A7403872.jpg",
    7810392,
    1789982307
+  ],
+  "r": 0.666
+ },
+ "scene-festival/a7403862": {
+  "sig": [
+   "01 Scène & festival/06 - A7403862.png",
+   9538930,
+   1789986047
   ],
   "r": 0.666
  },
@@ -79,27 +79,35 @@
   ],
   "r": 0.666
  },
- "club-artistes/a7404384": {
-  "sig": [
-   "02 Club & artistes/03 - A7404384.jpg",
-   20618648,
-   1791807335
-  ],
-  "r": 0.666
- },
  "club-artistes/a7404601": {
   "sig": [
-   "02 Club & artistes/04 - A7404601.jpg",
+   "02 Club & artistes/03 - A7404601.jpg",
    6902700,
    1791807401
   ],
   "r": 0.666
  },
+ "club-artistes/a7404261": {
+  "sig": [
+   "02 Club & artistes/04 - A7404261.jpg",
+   759752,
+   1791809239
+  ],
+  "r": 0.666
+ },
  "club-artistes/a7404203-noir-et-blanc": {
   "sig": [
-   "02 Club & artistes/06 - A7404203 noir et blanc.jpg",
+   "02 Club & artistes/05 - A7404203 noir et blanc.jpg",
    864159,
    1791809389
+  ],
+  "r": 0.666
+ },
+ "club-artistes/a7404384": {
+  "sig": [
+   "02 Club & artistes/06 - A7404384.jpg",
+   20618648,
+   1791807335
   ],
   "r": 0.666
  },
@@ -111,29 +119,13 @@
   ],
   "r": 0.666
  },
- "club-artistes/a7404261": {
-  "sig": [
-   "02 Club & artistes/08 - A7404261.jpg",
-   759752,
-   1791809239
-  ],
-  "r": 0.666
- },
  "voyage-ailleurs/a7404773": {
   "sig": [
-   "03 Voyage & ailleurs/00 - A7404773.jpg",
+   "03 Voyage & ailleurs/01 - A7404773.jpg",
    3587481,
    1794221947
   ],
   "r": 1.616
- },
- "voyage-ailleurs/a7405032": {
-  "sig": [
-   "03 Voyage & ailleurs/01 - A7405032.jpg",
-   29012867,
-   1794221978
-  ],
-  "r": 1.5
  },
  "voyage-ailleurs/a7405051": {
   "sig": [
@@ -151,33 +143,41 @@
   ],
   "r": 0.666
  },
- "voyage-ailleurs/a7404835": {
-  "sig": [
-   "03 Voyage & ailleurs/04 - A7404835.jpg",
-   24898583,
-   1794221961
-  ],
-  "r": 0.666
- },
- "voyage-ailleurs/a7404976": {
-  "sig": [
-   "03 Voyage & ailleurs/09 - A7404976.jpg",
-   19576039,
-   1794221963
-  ],
-  "r": 0.666
- },
  "voyage-ailleurs/a7402515-2": {
   "sig": [
-   "03 Voyage & ailleurs/A7402515-2.jpg",
+   "03 Voyage & ailleurs/04 - A7402515-2.jpg",
    9077909,
    1778184020
   ],
   "r": 0.666
  },
+ "voyage-ailleurs/a7405032": {
+  "sig": [
+   "03 Voyage & ailleurs/05 - A7405032.jpg",
+   29012867,
+   1794221978
+  ],
+  "r": 1.5
+ },
+ "voyage-ailleurs/a7404976": {
+  "sig": [
+   "03 Voyage & ailleurs/06 - A7404976.jpg",
+   19576039,
+   1794221963
+  ],
+  "r": 0.666
+ },
+ "voyage-ailleurs/a7404835": {
+  "sig": [
+   "03 Voyage & ailleurs/07 - A7404835.jpg",
+   24898583,
+   1794221961
+  ],
+  "r": 0.666
+ },
  "voyage-ailleurs/a7402683": {
   "sig": [
-   "03 Voyage & ailleurs/A7402683.jpg",
+   "03 Voyage & ailleurs/08 - A7402683.jpg",
    9624520,
    1778232640
   ],
