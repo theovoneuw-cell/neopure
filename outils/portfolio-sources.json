@@ -224,11 +224,35 @@
   ],
   "r": 0.562
  },
+ "format-vertical/les-halles-ephemeres": {
+  "sig": [
+   "05 Format vertical/LES HALLES ÉPHEMÈRES.mp4",
+   54452903,
+   1797444516
+  ],
+  "r": 0.562
+ },
  "format-vertical/ton-talent-ne-suffit-pas": {
   "sig": [
    "05 Format vertical/Ton talent ne suffit pas.mp4",
    86258207,
    1792258451
+  ],
+  "r": 0.562
+ },
+ "format-vertical/video-01-oliviers": {
+  "sig": [
+   "05 Format vertical/VIDÉO_01_OLIVIERS.mp4",
+   113815265,
+   1784136940
+  ],
+  "r": 0.562
+ },
+ "format-vertical/vroomjobs": {
+  "sig": [
+   "05 Format vertical/VROOMJOBS.mp4",
+   42719541,
+   1797444680
   ],
   "r": 0.562
  }
