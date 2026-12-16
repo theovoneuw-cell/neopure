@@ -55,16 +55,20 @@ button{font:inherit;color:inherit}
 @keyframes dn{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
 /* sommaire */
-.toc{padding:110px var(--g) 40px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.toc{padding:110px var(--g) 40px;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,6vw,110px);align-items:center}
 .toc .intro{font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:18px 0 0;max-width:520px}
-.toc .pics{display:flex;gap:14px;margin-top:34px;max-width:520px}
-.toc .pics span{position:relative;flex:1;aspect-ratio:2/3;border-radius:8px;overflow:hidden;isolation:isolate;cursor:pointer;background:#141018;transition:box-shadow .3s;will-change:transform}
-.toc .pics span:nth-child(2){margin-top:44px}.toc .pics span:nth-child(3){margin-top:12px}
-.toc .pics span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;z-index:999}
-.toc .pics i{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;clip-path:inset(0 0 100% 0);transform:scale(1.18)}
+.toc .pics{position:relative;height:clamp(560px,84vh,880px);margin-top:30px}
+.toc .pics span{position:absolute;overflow:hidden;isolation:isolate;cursor:pointer;background:#141018;will-change:transform}
+.toc .pics span:nth-child(1){left:0;top:0;width:57%;height:86%}
+.toc .pics span:nth-child(2){right:0;top:9%;width:36%;height:44%}
+.toc .pics span:nth-child(3){right:13%;bottom:0;width:39%;height:40%;z-index:2;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.toc .pics i{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;clip-path:inset(0 0 100% 0);transform:scale(1.22)}
 .toc .pics span.up i{clip-path:inset(100% 0 0 0)}.toc .pics span.up i.in{clip-path:inset(0 0 0 0)}
-.toc .pics i.in{clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path .95s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.toc .pics span:hover i.in{transform:scale(1.08)}.toc .pics span:hover{box-shadow:0 18px 40px rgba(196,160,244,.25)}
+.toc .pics i.in{clip-path:inset(0 0 0 0);transform:scale(1.04);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.toc .pics span:hover i.in{transform:scale(1.1);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.toc .pics b{position:absolute;left:12px;bottom:10px;z-index:999;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,246,.85);text-shadow:0 1px 8px rgba(0,0,0,.6);transition:opacity .4s}
+.toc .pics b.o{opacity:0}
+.toc .pics em{position:absolute;left:57%;top:89%;margin-left:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.toc .pics i{transition:none!important}}
 .toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
 .toc li a{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln);transition:padding .3s}
@@ -144,7 +148,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   .down{display:none}
   .toc{grid-template-columns:1fr;padding-top:72px;gap:28px}
   .toc li a{grid-template-columns:44px 1fr auto;padding:18px 0}
-  .toc .pics{gap:8px;margin-top:22px}.toc .pics span{margin:0!important}.toc .pics span:nth-child(2){transform:translateY(18px)}
+  .toc .pics{height:128vw;max-height:620px;margin-top:20px}.toc .pics em{display:none}
   .serie{padding-top:84px}
   .sh{grid-template-columns:auto 1fr;gap:16px}.sh .cnt{display:none}
   .sh p{font-size:14px}
@@ -183,7 +187,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
 </section>
 
 <section class="toc" aria-label="Sommaire">
-  <div class="rv"><p class="sm">Portfolio</p><div class="pics" id="pics" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="rv"><p class="sm">Portfolio</p><div class="pics" id="pics" aria-hidden="true"><span></span><span></span><span></span><em>Sélection</em></div></div>
   <ol class="rv" id="toc"></ol>
 </section>
 
@@ -279,28 +283,30 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
 })();
 </script>
 <script>
-/* sommaire : petite sélection de photos qui défilent et flottent (comme la section Résultats du site Neopure) */
+/* sommaire : montage de photos recadrées qui se renouvellent et flottent (esprit section Résultats du site Neopure) */
 (function(){var box=document.getElementById('pics'),D=window.PORTFOLIO;if(!box||!D)return;
  var sp=box.querySelectorAll('span'),P=[];
- D.series.forEach(function(s){var l=[];s.rows.forEach(function(r){r.it.forEach(function(o){if(!o.v)l.push({s:o.s+'-m.jpg',r:o.r,t:s.t,id:s.id})})});
+ D.series.forEach(function(s){var l=[];s.rows.forEach(function(r){r.it.forEach(function(o){if(!o.v)l.push({s:o.s,r:o.r,t:s.t,id:s.id})})});
   l.sort(function(a,b){return a.r-b.r});P.push(l)});
  /* on pioche à tour de rôle dans chaque série, en commençant par les photos verticales */
  var mix=[],k=0,more=true;while(more){more=false;P.forEach(function(l){if(l[k]){mix.push(l[k]);more=true}});k++}
  if(!mix.length)return;
  var L=[[],[],[]];mix.forEach(function(m,i){L[i%3].push(m)});
- function show(s,m){var el=document.createElement('i');el.style.backgroundImage='url('+m.s+')';el.style.zIndex=++s._z;s.appendChild(el);s._m=m;
-  void el.offsetWidth;el.classList.add('in');setTimeout(function(){while(s.querySelectorAll('i').length>2)s.removeChild(s.querySelector('i'))},1800)}
- function step(s,k){if(!L[k].length)return;s._i=(s._i+1)%L[k].length;show(s,L[k][s._i])}
- sp.forEach(function(s,k){s._i=0;s._z=1;if(k===1)s.classList.add('up');if(L[k][0])show(s,L[k][0]);
+ function url(m,k){return m.s+(k===0&&innerWidth>760?'':'-m')+'.jpg'}
+ function show(s,k,m){var el=document.createElement('i');el.style.backgroundImage='url('+url(m,k)+')';el.style.zIndex=++s._z;s.insertBefore(el,s._b);s._m=m;
+  s._b.classList.add('o');setTimeout(function(){s._b.textContent=m.t;s._b.classList.remove('o')},600);
+  void el.offsetWidth;el.classList.add('in');setTimeout(function(){while(s.querySelectorAll('i').length>2)s.removeChild(s.querySelector('i'))},2600);
+  var nx=L[k][(s._i+1)%L[k].length];if(nx){var im=new Image();im.src=url(nx,k)}}
+ function step(s,k){if(L[k].length<2)return;s._i=(s._i+1)%L[k].length;show(s,k,L[k][s._i])}
+ sp.forEach(function(s,k){s._i=0;s._z=1;s._b=document.createElement('b');s.appendChild(s._b);if(k===1)s.classList.add('up');if(L[k][0])show(s,k,L[k][0]);
   s.addEventListener('mouseenter',function(){s._h=1});s.addEventListener('mouseleave',function(){s._h=0});
   s.addEventListener('click',function(){if(s._m)location.hash=s._m.id})});
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- mix.forEach(function(m){var im=new Image();im.src=m.s});
- var n=0;setInterval(function(){if(document.hidden)return;var k=n++%3;if(!sp[k]._h)step(sp[k],k)},1500);
- if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>760){var mx=0,my=0,cx=0,cy=0,Dp=[14,-10,18];
+ var n=0,O=[0,2,1];setInterval(function(){if(document.hidden)return;var k=O[n++%3];if(!sp[k]._h)step(sp[k],k)},2200);
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>760){var mx=0,my=0,cx=0,cy=0,Dp=[8,-14,20];
   addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-  (function loop(){cx+=(mx-cx)*.07;cy+=(my-cy)*.07;var r=box.getBoundingClientRect();
-   if(!document.hidden&&r.bottom>0&&r.top<innerHeight)sp.forEach(function(s,k){s.style.transform='translate3d('+(cx*Dp[k]*2).toFixed(1)+'px,'+(cy*Dp[k]*1.4).toFixed(1)+'px,0)'});
+  (function loop(){cx+=(mx-cx)*.06;cy+=(my-cy)*.06;var r=box.getBoundingClientRect(),sy=(r.top+r.height/2-innerHeight/2)/innerHeight;
+   if(!document.hidden&&r.bottom>0&&r.top<innerHeight)sp.forEach(function(s,k){s.style.transform='translate3d('+(cx*Dp[k]*2).toFixed(1)+'px,'+(cy*Dp[k]*1.4+sy*Dp[k]*-4).toFixed(1)+'px,0)'});
    requestAnimationFrame(loop)})()}
 })();
 </script>
