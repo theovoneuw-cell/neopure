@@ -57,7 +57,15 @@ button{font:inherit;color:inherit}
 /* sommaire */
 .toc{padding:110px var(--g) 40px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
 .toc .intro{font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:18px 0 0;max-width:520px}
-.toc .intro em{font-style:italic;font-weight:400;color:var(--ac)}
+.toc .pics{display:flex;gap:14px;margin-top:34px;max-width:520px}
+.toc .pics span{position:relative;flex:1;aspect-ratio:2/3;border-radius:8px;overflow:hidden;isolation:isolate;cursor:pointer;background:#141018;transition:box-shadow .3s;will-change:transform}
+.toc .pics span:nth-child(2){margin-top:44px}.toc .pics span:nth-child(3){margin-top:12px}
+.toc .pics span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;z-index:999}
+.toc .pics i{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;clip-path:inset(0 0 100% 0);transform:scale(1.18)}
+.toc .pics span.up i{clip-path:inset(100% 0 0 0)}.toc .pics span.up i.in{clip-path:inset(0 0 0 0)}
+.toc .pics i.in{clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path .95s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.toc .pics span:hover i.in{transform:scale(1.08)}.toc .pics span:hover{box-shadow:0 18px 40px rgba(196,160,244,.25)}
+@media (prefers-reduced-motion:reduce){.toc .pics i{transition:none!important}}
 .toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
 .toc li a{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln);transition:padding .3s}
 .toc li a:hover{padding-left:10px}
@@ -136,6 +144,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   .down{display:none}
   .toc{grid-template-columns:1fr;padding-top:72px;gap:28px}
   .toc li a{grid-template-columns:44px 1fr auto;padding:18px 0}
+  .toc .pics{gap:8px;margin-top:22px}.toc .pics span{margin:0!important}.toc .pics span:nth-child(2){transform:translateY(18px)}
   .serie{padding-top:84px}
   .sh{grid-template-columns:auto 1fr;gap:16px}.sh .cnt{display:none}
   .sh p{font-size:14px}
@@ -163,7 +172,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   <div>
     <p class="sm">Photo &amp; vidéo · Montpellier</p>
     <h1>Axel<br>Bertrand</h1>
-    <p>Festivals, clubs, artistes et voyages. Je capte la lumière, l'énergie et le moment, en photo comme en vidéo.</p>
+    <p>Ma mission ? Capturer l'énergie du moment.</p>
   </div>
   <figure class="fv">
     <div class="clip"><video id="reel" autoplay muted loop playsinline></video></div>
@@ -174,7 +183,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
 </section>
 
 <section class="toc" aria-label="Sommaire">
-  <div class="rv"><p class="sm">Portfolio</p><p class="intro">Des images faites <em>sur le vif</em>, pour les artistes, les organisateurs et les lieux qui veulent qu'on les voie.</p></div>
+  <div class="rv"><p class="sm">Portfolio</p><div class="pics" id="pics" aria-hidden="true"><span></span><span></span><span></span></div></div>
   <ol class="rv" id="toc"></ol>
 </section>
 
@@ -189,7 +198,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   </div>
 </section>
 
-<footer><span>© 2026 Axel Bertrand</span><span>Aussi co-fondateur de <a href="./">Neopure</a>, agence com' &amp; événementiel</span></footer>
+<footer><span>© 2026 Axel Bertrand</span><span>Aussi fondateur de <a href="./">Neopure</a>, agence com' &amp; événementiel</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse">
   <div class="bar"><span id="lbt"></span><button class="x" id="lbx" type="button">Fermer ✕</button></div>
@@ -197,7 +206,7 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   <div class="strip" id="strip"></div>
 </div>
 
-<script src="portfolio-data.js?v=1f277cc3"></script>
+<script src="portfolio-data.js?v=4d7ac86e"></script>
 <script>
 (function(){
   /* Contenu généré par outils/portfolio_sync.py depuis le dossier source (portfolio-data.js).
@@ -267,6 +276,32 @@ footer a{color:var(--tx);border-bottom:1px solid var(--ln)}
   if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(rv,function(e){io.observe(e)})}
   else [].forEach.call(rv,function(e){e.classList.add('in')});
   if(reduce){reel.pause();bgv.pause()}
+})();
+</script>
+<script>
+/* sommaire : petite sélection de photos qui défilent et flottent (comme la section Résultats du site Neopure) */
+(function(){var box=document.getElementById('pics'),D=window.PORTFOLIO;if(!box||!D)return;
+ var sp=box.querySelectorAll('span'),P=[];
+ D.series.forEach(function(s){var l=[];s.rows.forEach(function(r){r.it.forEach(function(o){if(!o.v)l.push({s:o.s+'-m.jpg',r:o.r,t:s.t,id:s.id})})});
+  l.sort(function(a,b){return a.r-b.r});P.push(l)});
+ /* on pioche à tour de rôle dans chaque série, en commençant par les photos verticales */
+ var mix=[],k=0,more=true;while(more){more=false;P.forEach(function(l){if(l[k]){mix.push(l[k]);more=true}});k++}
+ if(!mix.length)return;
+ var L=[[],[],[]];mix.forEach(function(m,i){L[i%3].push(m)});
+ function show(s,m){var el=document.createElement('i');el.style.backgroundImage='url('+m.s+')';el.style.zIndex=++s._z;s.appendChild(el);s._m=m;
+  void el.offsetWidth;el.classList.add('in');setTimeout(function(){while(s.querySelectorAll('i').length>2)s.removeChild(s.querySelector('i'))},1800)}
+ function step(s,k){if(!L[k].length)return;s._i=(s._i+1)%L[k].length;show(s,L[k][s._i])}
+ sp.forEach(function(s,k){s._i=0;s._z=1;if(k===1)s.classList.add('up');if(L[k][0])show(s,L[k][0]);
+  s.addEventListener('mouseenter',function(){s._h=1});s.addEventListener('mouseleave',function(){s._h=0});
+  s.addEventListener('click',function(){if(s._m)location.hash=s._m.id})});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ mix.forEach(function(m){var im=new Image();im.src=m.s});
+ var n=0;setInterval(function(){if(document.hidden)return;var k=n++%3;if(!sp[k]._h)step(sp[k],k)},1500);
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>760){var mx=0,my=0,cx=0,cy=0,Dp=[14,-10,18];
+  addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  (function loop(){cx+=(mx-cx)*.07;cy+=(my-cy)*.07;var r=box.getBoundingClientRect();
+   if(!document.hidden&&r.bottom>0&&r.top<innerHeight)sp.forEach(function(s,k){s.style.transform='translate3d('+(cx*Dp[k]*2).toFixed(1)+'px,'+(cy*Dp[k]*1.4).toFixed(1)+'px,0)'});
+   requestAnimationFrame(loop)})()}
 })();
 </script>
 </body></html>
