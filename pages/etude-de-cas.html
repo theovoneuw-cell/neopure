@@ -2,10 +2,9 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><link rel="preload" href="assets/fonts/gotham-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/gotham-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/gotham-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nos réalisations — Neopure</title>
-<meta name="description" content="Agence de communication et d'événementiel à Montpellier : réseaux sociaux, photo &amp; vidéo, sites web, DJ, team building. Réserve un appel gratuit.">
+<title>Étude de cas — Neopure, agence com' &amp; événementiel à Montpellier</title>
+<meta name="description" content="Étude de cas Neopure : le besoin du client, ce qu'on a fait (réseaux sociaux, photo, vidéo, événementiel) et les résultats obtenus, à Montpellier et dans le sud.">
 <meta name="author" content="Neopure"><meta name="robots" content="index, follow"><meta name="theme-color" content="#0e0a12">
-<link rel="canonical" href="https://neopure-studio.fr/etude-de-cas.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Neopure">
 <meta property="og:title" content="Neopure — Agence de communication &amp; événementiel à Montpellier">
 <meta property="og:description" content="La Com' &amp; L'Event : on fait briller ta marque sur les réseaux et on orchestre tes événements de A à Z.">
@@ -397,14 +396,20 @@ var P=[
   gal:['gallery/g07.jpg','gallery/g12.jpg','gallery/g09.jpg'],avis:'parra',tags:['Stratégie','Événementiel','Tournage & shooting']}
 ];
 var i=Math.max(0,Math.min(P.length-1,(+(new URLSearchParams(location.search).get('p'))||1)-1)),d=P[i],n=P[(i+1)%P.length];
-document.title=d.client+' — Nos résultats · Neopure';
+document.title=d.client+' — Étude de cas · Neopure, agence com\' & événementiel à Montpellier';
+(function(){var u='https://neopure-studio.fr/etude-de-cas.html?p='+d.slug,h=document.head,
+ ds=(d.client+' : '+d.lead.replace(/<[^>]+>/g,'')+' Étude de cas Neopure, agence com\' & événementiel à Montpellier.').replace(/\s+/g,' ');
+ var m=function(sel,att,val){var e=h.querySelector(sel);if(e)e.setAttribute(att,val)};
+ var c=document.createElement('link');c.rel='canonical';c.href=u;h.appendChild(c);
+ m('meta[name="description"]','content',ds);m('meta[property="og:url"]','content',u);
+ m('meta[property="og:title"]','content',document.title);m('meta[property="og:description"]','content',ds)})();
 var $=function(id){return document.getElementById(id)};
 $('cat').textContent=d.cat;$('title').innerHTML=d.title;$('lead').innerHTML=d.lead;$('m-client').textContent=d.client;$('m-duree').textContent=d.duree;$('m-annee').textContent=d.annee;(function(){var s=$('m-annee').parentNode.firstChild;if(s&&s.nodeType===3)s.nodeValue=d.l3||'Année';var u=$('m-duree').parentNode.firstChild;if(u&&u.nodeType===3)u.nodeValue=d.l2||'Durée'})();
-$('hero-media').innerHTML=(d.media.video?'<video autoplay muted loop playsinline poster="'+d.media.poster+'" src="'+d.media.video+'" aria-label="Reel '+d.client+'"></video>':'<img src="'+d.media.img+'" alt="'+d.client+'">');
+$('hero-media').innerHTML=(d.media.video?'<video autoplay muted loop playsinline poster="'+d.media.poster+'" src="'+d.media.video+'" aria-label="Reel '+d.client+'"></video>':'<img src="'+d.media.img+'" alt="'+d.client+' — '+d.cat.replace('Nos résultats · ','')+' accompagné par Neopure, agence de communication à Montpellier">');
 if(!d.media.video){var sn=document.querySelector('.snd2');if(sn)sn.style.display='none'}
 $('nums').style.display=d.nums.length?'':'none';$('nums').innerHTML=d.nums.map(function(x){return '<div class="k"><b>'+x[0]+'</b><span>'+x[1]+' <em>'+x[2]+'</em></span></div>'}).join('');
 $('story').innerHTML=d.story.map(function(x){return '<div class="rv"><p class="lab">'+x[0]+'</p><h2>'+x[1]+'</h2></div>'}).join('');if(!d.nums.length){var sy=$('story');sy.className='story in-hero';$('nums').parentNode.appendChild(sy)}
-$('gal').innerHTML=d.gal.map(function(g,k){return typeof g==='string'?'<div class="reel rv"><img src="'+A+g+'" alt="'+d.client+' — photo '+(k+1)+'"></div>':'<div class="reel rv"><video muted loop playsinline preload="none" poster="'+A+g.p+'" src="'+A+g.v+'" aria-label="'+d.client+' — vidéo"></video><span class="tag">▶ Vidéo</span><button type="button" class="snd" aria-label="Activer le son" aria-pressed="false">Son</button></div>'}).join('');
+$('gal').innerHTML=d.gal.map(function(g,k){return typeof g==='string'?'<div class="reel rv"><img src="'+A+g+'" alt="'+d.client+' — '+(d.tags[k%d.tags.length]||'photo')+' par Neopure, agence de communication et événementiel à Montpellier ('+(k+1)+')"></div>':'<div class="reel rv"><video muted loop playsinline preload="none" poster="'+A+g.p+'" src="'+A+g.v+'" aria-label="'+d.client+' — vidéo"></video><span class="tag">▶ Vidéo</span><button type="button" class="snd" aria-label="Activer le son" aria-pressed="false">Son</button></div>'}).join('');
 $('gal').addEventListener('click',function(e){var b=e.target.closest('.snd');if(!b)return;var v=b.parentNode.querySelector('video');if(!v)return;var on=v.muted;document.querySelectorAll('#gal video').forEach(function(x){x.muted=true});document.querySelectorAll('#gal .snd').forEach(function(x){x.textContent='Son';x.setAttribute('aria-pressed','false');x.setAttribute('aria-label','Activer le son')});if(on){v.muted=false;b.textContent='Son activé';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Couper le son')}});
 var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.3});
 document.querySelectorAll('#gal video').forEach(function(v){vio.observe(v)});
