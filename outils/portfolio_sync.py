@@ -11,6 +11,7 @@ Dossier source (par défaut ~/Desktop/ILG PORTFOLIO) :
         05 - X couleur.jpg  deux fichiers qui commencent pareil (« X ») et se suivent
         06 - X noir et blanc.jpg   = un duo côte à côte, légendé « Couleur » / « Noir et blanc »
         description.txt     la phrase sous le titre de la série (facultatif)
+        legendes.txt        « fichier : légende », une par ligne, ex. le client d'une vidéo (facultatif)
     Photos : jpg, jpeg, png, heic, tif. Vidéos : mp4, mov.
 
 Sortie : assets/portfolio/<série>/… (photos 2000 px + version mobile 1000 px, vidéos 960 px, vidéo d'ouverture 1280 px)
@@ -87,6 +88,14 @@ for folder in sorted(os.listdir(SRC)):
     sid = 'ouverture' if num == 0 else slug(title)
     desc_f = os.path.join(path, 'description.txt')
     desc = open(desc_f, encoding='utf-8').read().strip() if os.path.exists(desc_f) else ''
+    # legendes.txt (facultatif) : une ligne « nom du fichier : légende », ex. « 0603.mp4 : Canoe Rapido »
+    caps = {}
+    cap_f = os.path.join(path, 'legendes.txt')
+    if os.path.exists(cap_f):
+        for line in open(cap_f, encoding='utf-8'):
+            if ':' in line:
+                k, v = line.split(':', 1)
+                caps[unicodedata.normalize('NFC', os.path.splitext(k.strip())[0]).lower()] = v.strip()
     items = []
     for f in sorted(os.listdir(path)):
         stem, ext = os.path.splitext(f)
@@ -122,6 +131,9 @@ for folder in sorted(os.listdir(SRC)):
         it = {'s': f'{WEB}/{key}', 'r': r, 'name': name}
         if video:
             it['v'] = 1
+        c = caps.get(unicodedata.normalize('NFC', stem).lower())
+        if c:
+            it['c'] = c
         items.append(it)
     if num == 0:
         vids = [i for i in items if i.get('v')]
