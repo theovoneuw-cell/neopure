@@ -958,6 +958,17 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
 .p2 .mid .disp .wl{opacity:1!important}
 .wk .dur{display:none!important}
 </style>
+<style id="titres-vie">/* retours 17/12 (2) : titres moins plats, une seule animation sobre */
+.p:not(.p1) .disp{font-weight:800!important;letter-spacing:-.04em!important;line-height:1!important}
+.p:not(.p1) .disp .acc{color:#35F2F2}
+.p.light .disp .acc{color:#7a2fd0}
+.disp .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.disp .ln>span{display:block;transform:translate3d(0,108%,0);transition:transform 1s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--l,0)*110ms + 120ms)}
+.p.vu .disp .ln>span{transform:none}
+.p:not(.p1) .disp~.note,.p:not(.p1) .disp~.sub,.p:not(.p1) .disp~.arrow{opacity:0;transition:opacity .8s ease .55s}
+.p.vu .disp~.note,.p.vu .disp~.sub,.p.vu .disp~.arrow{opacity:1}
+@media (prefers-reduced-motion:reduce){.disp .ln>span{transform:none;transition:none}.p .disp~*{opacity:1!important}}
+</style>
 <div class="wrap">
 
 
@@ -981,7 +992,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
     </section>
 
     <section class="p p4" id="realisations" data-name="Réalisations" aria-label="Réalisations">
-      <div class="intro"><h2 class="lab">Réalisations</h2><p class="disp">Des images<br>qui parlent<br>d'elles-mêmes</p><a class="arrow" href="realisations.html">Toutes nos réalisations</a></div>
+      <div class="intro"><h2 class="lab">Réalisations</h2><p class="disp">Des images<br>qui parlent<br><span class="acc">d'elles-mêmes</span></p><a class="arrow" href="realisations.html">Toutes nos réalisations</a></div>
       <div class="works"><a class="wk" href="etude-de-cas.html?p=1" data-imgs="assets/drive/jardin-feu.jpg,assets/drive/jardin-3.jpg,assets/drive/jardin-carte.jpg"><span class="im"><span class="dur">3 photos</span><img loading="lazy" decoding="async" src="assets/gallery/../drive/jardin-feu.jpg" alt="Grillades au feu de bois du restaurant Le Petit Jardin"></span><span class="cap">Le Petit Jardin<span>Restaurant<span class="vl">Saint-Guilhem-le-Désert</span></span></span></a>
       <a class="wk" href="etude-de-cas.html?p=4" data-v="assets/gallery/vid-02.mp4"><span class="im"><span class="dur">0:30</span><img loading="lazy" decoding="async" src="assets/gallery/g04.jpg" alt="Journée chez Canoë Rapido"></span><span class="cap">Canoë Rapido<span>Base de canoë<span class="vl">Saint-Guilhem-le-Désert</span></span></span></a>
       <a class="wk" href="etude-de-cas.html?p=2" data-imgs="assets/drive/evazion-1.jpg,assets/drive/evazion-2.jpg,assets/drive/evazion-3.jpg"><span class="im"><span class="dur">3 photos</span><img loading="lazy" decoding="async" src="assets/gallery/../drive/evazion-1.jpg" alt="Balade en buggy électrique E.Vazion dans les terres rouges"></span><span class="cap">E.Vazion<span>Loisirs électriques<span class="vl">Clermont-l’Hérault</span></span></span></a>
@@ -990,27 +1001,27 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
     </section>
 
     <section class="p p5" id="resultats" data-name="Résultats" aria-label="Résultats"><h2 class="lab">Résultats</h2>
-      <p class="disp">Ce que ça donne<br>pour nos clients</p>
+      <p class="disp">Ce que ça donne<br>pour <span class="acc">nos clients</span></p>
       <p class="note">Chiffres tirés des comptes de nos clients.</p>
       <div class="pics" aria-hidden="true"><span style="background-image:url(assets/drive/food-1.jpg)"></span><span style="background-image:url(assets/drive/food-2.jpg)"></span><span style="background-image:url(assets/drive/food-3.jpg)"></span></div>
       <div class="nums"><div class="n"><b>2,4M</b><span class="l">vues sur les Reels</span><small>Le Petit Jardin</small></div><div class="n"><b>+900K</b><span class="l">vues</span><small>Canoë Rapido</small></div><div class="n"><b>+10</b><span class="l">entreprises accompagnées</span><small>depuis 2022</small></div></div>
     </section>
 
     <section class="p p6" id="avis" data-name="Avis" aria-label="Avis clients Google">
-      <div class="av-top"><div><h2 class="lab">Ils en parlent</h2><p class="disp">Nos clients, mot pour mot</p></div>
+      <div class="av-top"><div><h2 class="lab">Ils en parlent</h2><p class="disp">Nos clients, <span class="acc">mot pour mot</span></p></div>
         <div class="av-score"><b class="gr">5,0</b><div><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><small>6 avis sur Google</small></div><a class="arrow" href="https://share.google/7R9AS4wntXJCyPTc0" target="_blank" rel="noopener">Tous les avis</a></div></div>
       <div class="rail"><div class="rail-t"><figure class="rc rc--img"><span class="rc-ph" style="background-image:url(assets/drive/jardin-carte.jpg)"></span><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>3 ans de collaboration avec Axel et nous avons clairement vu l’impact sur notre business… […] Toujours le sens du détail.</p></blockquote><figcaption><b>Alexis K.</b> · Le Petit Jardin</figcaption></figure><figure class="rc rc--img"><span class="rc-ph" style="background-image:url(assets/drive/canoe-2.jpg)"></span><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Nous travaillons avec Axel depuis 2 ans […] Nos réseaux sociaux ont pris une dimension beaucoup plus professionnelle.</p></blockquote><figcaption><b>Canoë Rapido</b> · Loisirs nature</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Un binôme exceptionnel, que je recommande les yeux fermés ! […] Deux vrais couteaux suisses de la communication et de l’événementiel.</p></blockquote><figcaption><b>Jessica P.</b> · Les Halles Éphémères</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Un travail de grande qualité, beaucoup de professionnalisme, de créativité et surtout une personne à l’écoute, impliquée et réactive. Nous recommandons les yeux fermés !</p></blockquote><figcaption><b>Théo H.</b> · Photos, vidéos & réseaux</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>On peut toujours compter sur le professionnalisme de Charlène et Axel ! Une équipe de confiance.</p></blockquote><figcaption><b>Julie B.</b> · Cliente fidèle</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>C’est frais, c’est dynamique ! Duo de choc qui a été complètement à l’écoute de mes besoins.</p></blockquote><figcaption><b>Chrystelle B.</b> · Cliente</figcaption></figure><span aria-hidden="true" style="display:contents"><figure class="rc rc--img"><span class="rc-ph" style="background-image:url(assets/drive/jardin-carte.jpg)"></span><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>3 ans de collaboration avec Axel et nous avons clairement vu l’impact sur notre business… […] Toujours le sens du détail.</p></blockquote><figcaption><b>Alexis K.</b> · Le Petit Jardin</figcaption></figure><figure class="rc rc--img"><span class="rc-ph" style="background-image:url(assets/drive/canoe-2.jpg)"></span><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Nous travaillons avec Axel depuis 2 ans […] Nos réseaux sociaux ont pris une dimension beaucoup plus professionnelle.</p></blockquote><figcaption><b>Canoë Rapido</b> · Loisirs nature</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Un binôme exceptionnel, que je recommande les yeux fermés ! […] Deux vrais couteaux suisses de la communication et de l’événementiel.</p></blockquote><figcaption><b>Jessica P.</b> · Les Halles Éphémères</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>Un travail de grande qualité, beaucoup de professionnalisme, de créativité et surtout une personne à l’écoute, impliquée et réactive. Nous recommandons les yeux fermés !</p></blockquote><figcaption><b>Théo H.</b> · Photos, vidéos & réseaux</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>On peut toujours compter sur le professionnalisme de Charlène et Axel ! Une équipe de confiance.</p></blockquote><figcaption><b>Julie B.</b> · Cliente fidèle</figcaption></figure><figure class="rc"><blockquote><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p>C’est frais, c’est dynamique ! Duo de choc qui a été complètement à l’écoute de mes besoins.</p></blockquote><figcaption><b>Chrystelle B.</b> · Cliente</figcaption></figure></span></div></div>
       </section>
 
     <section class="p p3" id="expertises" data-name="Expertises" aria-label="Expertises">
-      <h2 class="lab">Expertises</h2><p class="disp">De la stratégie<br>au jour J</p>
+      <h2 class="lab">Expertises</h2><p class="disp">De la stratégie<br>au <span class="acc">jour J</span></p>
       <div class="cols">
-      <div><h3 class="lab" style="display:flex;justify-content:space-between"><span>La Com'</span></h3>
+      <div><h3 class="lab" style="display:flex;justify-content:space-between"><span>La Com'</span><span aria-hidden="true"></span></h3>
         <a class="sv" href="#contact" data-need="Stratégie"><span class="sn"><span class="sn-t">Stratégie &amp; développement de marque</span><span class="sd">Un positionnement clair et un plan pour faire grandir ta marque.</span></span></a>
         <a class="sv" href="#contact" data-need="Contenus photo/vidéo"><span class="sn"><span class="sn-t">Création de contenus</span><span class="sd">Shootings et reels tournés chez toi, prêts à poster.</span></span></a>
         <a class="sv" href="#contact" data-need="Réseaux sociaux|Publicité"><span class="sn"><span class="sn-t">CM &amp; Ads</span><span class="sd">On gère tes comptes et on lance des campagnes ciblées.</span></span></a>
         <a class="sv" href="#contact" data-need="Site web"><span class="sn"><span class="sn-t">Site internet &amp; fiche Google</span><span class="sd">Un site à ton image et une fiche Google qui te fait trouver.</span></span></a></div>
-      <div><h3 class="lab" style="display:flex;justify-content:space-between"><span>L'Event</span></h3>
+      <div><h3 class="lab" style="display:flex;justify-content:space-between"><span>L'Event</span><span aria-hidden="true"></span></h3>
         <a class="sv" href="#contact" data-need="Événement"><span class="sn"><span class="sn-t">Coordination d’événements pros</span><span class="sd">Séminaires, lancements, soirées d’entreprise : on pilote.</span></span></a>
         <a class="sv" href="#contact" data-need="Événement"><span class="sn"><span class="sn-t">Organisation de A à Z</span><span class="sd">Prestataires, planning, présence le jour J.</span></span></a>
         <a class="sv" href="#contact" data-need="Contenus photo/vidéo|Événement"><span class="sn"><span class="sn-t">Photographe &amp; vidéaste</span><span class="sd">Aftermovie et reels pour faire vivre l’événement.</span></span></a>
@@ -1019,7 +1030,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
 
     <section class="p p2" id="approche" data-name="Équipe" aria-label="Qui on est : Charlène et Axel">
       <div class="tshade" aria-hidden="true"></div>
-      <div class="mid"><p class="lab">Qui on est</p><p class="disp">Une agence, deux métiers :<br>la com' et l'event</p></div>
+      <div class="mid"><p class="lab">Qui on est</p><p class="disp">Une agence, deux métiers :<br><span class="acc">la com' et l'event</span></p></div>
       <div class="duo">
       <div class="tp tp-c" role="img" aria-label="Portrait de Charlène"></div>
       <div class="tp tp-a" role="img" aria-label="Portrait d'Axel"></div>
@@ -1033,7 +1044,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
 
 
     <section class="p p7" id="contact" data-name="Contact" aria-label="Contact"><div class="glow"></div>
-      <div style="position:relative"><h2 class="lab">Ton projet</h2><p class="disp">Parle-nous<br>de ton projet</p><p class="sub">Un projet, même encore flou ? Parlons-en 30 min, sans engagement.</p>
+      <div style="position:relative"><h2 class="lab">Ton projet</h2><p class="disp">Parle-nous<br>de <span class="acc">ton projet</span></p><p class="sub">Un projet, même encore flou ? Parlons-en 30 min, sans engagement.</p>
         <div class="alt"><a href="https://tr.ee/_5jvWVf3BX" target="_blank" rel="noopener"><small>Rendez-vous</small>Réserver 30 min en visio</a><a href="https://wa.me/33611670705" target="_blank" rel="noopener"><small>WhatsApp</small>06 11 67 07 05</a><a href="mailto:neopurecom@gmail.com"><small>E-mail</small><span>neopurecom@gmail.com</span></a></div>
         <button class="msg" type="button">Écrire un message</button></div>
       <div class="fwrap">
@@ -1543,4 +1554,8 @@ body.mob .p5 .nums{margin-top:36px}
 /* équipe (mobile) : texte centré dans la bulle du rôle */
 body.mob .duo>.tm .role{display:inline-flex!important;align-items:center;justify-self:start;align-self:start;width:auto!important;height:auto!important;min-height:0!important;line-height:1.2!important;padding:8px 13px 6px!important}
 </style>
+<script id="titres-lignes">(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+[].forEach.call(document.querySelectorAll('.p:not(.p1) .disp'),function(d){var parts=d.innerHTML.split(/<br\s*\/?>/i);
+d.innerHTML=parts.map(function(h,i){return '<span class="ln"><span style="--l:'+i+'">'+h+'</span></span>'}).join('')});
+var ds=[].slice.call(document.querySelectorAll('.p:not(.p1) .disp'));(function f(){ds=ds.filter(function(d){var r=d.getBoundingClientRect();if(r.width&&r.left<innerWidth*.8&&r.right>0&&r.top<innerHeight*.85&&r.bottom>0){d.closest('.p').classList.add('vu');return false}return true});if(ds.length)setTimeout(f,120)})()})();</script>
 </body></html>
