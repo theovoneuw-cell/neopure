@@ -1147,7 +1147,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
       var bt=fm.querySelector('.btn');bt.disabled=true;var lab=bt.textContent;bt.textContent='Envoi…';
       var needs=[].filter.call(fm.querySelectorAll('.chips button[aria-pressed="true"]'),function(x){return 1}).map(function(x){return x.textContent.trim()}).join(', ');
       var v=function(n){var el=fm.querySelector('[name="'+n+'"]');return el?el.value.trim():''};
-      var data={nom:v('nom'),email:v('email'),entreprise:v('entreprise'),telephone:v('tel'),besoin:needs,message:v('message')};
+      var data={nom:v('nom'),email:v('email'),entreprise:v('entreprise'),telephone:v('tel'),besoin:needs,message:v('message'),provenance:window.npSrc?npSrc():''};
       var fa=new FormData();fa.append('access_key','4c193008-82fb-425d-8ef3-ed36018df79f');fa.append('subject','Nouveau message depuis le site Neopure');fa.append('from_name','Site Neopure');
       Object.keys(data).forEach(function(k){if(data[k])fa.append(k,data[k])});
       function okShow(){fm.hidden=true;fd.hidden=false;fd.focus({preventScroll:true})}
@@ -1478,7 +1478,7 @@ if(!seen())t=setTimeout(show,75000);
 function err(x){m.textContent=x;m.hidden=false}
 f.addEventListener("submit",function(e){e.preventDefault();m.hidden=true;var n=f.nom.value.trim(),tel=f.tel.value.trim(),ok1=n.length>=2,isM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(tel),ok2=isM||tel.replace(/\D/g,"").length>=8;f.nom.classList.toggle("bad",!ok1);f.tel.classList.toggle("bad",!ok2);if(!ok1||!ok2){err(!ok1?"Indique ton prénom.":"Indique un téléphone ou un e-mail valide.");(!ok1?f.nom:f.tel).focus();return}
 var b=f.querySelector("button[type=submit]"),lab=b.textContent;b.disabled=true;b.textContent="Envoi…";
-var d={nom:n,message:"Demande de contact depuis la carte du site. Recontacter "+n+" : "+tel};if(isM)d.email=tel;else d.telephone=tel;
+var d={nom:n,message:"Demande de contact depuis la carte du site. Recontacter "+n+" : "+tel};if(isM)d.email=tel;else d.telephone=tel;if(window.npSrc)d.provenance=npSrc();
 var fa=new FormData();fa.append("access_key","4c193008-82fb-425d-8ef3-ed36018df79f");fa.append("subject","Demande de contact — site Neopure");fa.append("from_name","Site Neopure");Object.keys(d).forEach(function(k){fa.append(k,d[k])});
 function done(){mark();fm.hidden=true;ok.hidden=false;setTimeout(hide,4500)}
 function fail(){b.disabled=false;b.textContent=lab;err("Oups, l'envoi a échoué. Écris-nous à neopurecom@gmail.com ou sur WhatsApp.")}
@@ -1568,4 +1568,5 @@ body.mob .duo>.tm .role{display:inline-flex!important;align-items:center;justify
 [].forEach.call(document.querySelectorAll('.p:not(.p1) .disp'),function(d){var parts=d.innerHTML.split(/<br\s*\/?>/i);
 d.innerHTML=parts.map(function(h,i){return '<span class="ln"><span style="--l:'+i+'">'+h+'</span></span>'}).join('')});
 var ds=[].slice.call(document.querySelectorAll('.p:not(.p1) .disp'));(function f(){ds=ds.filter(function(d){var r=d.getBoundingClientRect();if(r.width&&r.left<innerWidth*.8&&r.right>0&&r.top<innerHeight*.85&&r.bottom>0){d.closest('.p').classList.add('vu');return false}return true});if(ds.length)setTimeout(f,120)})()})();</script>
+<script src="plus.js?v=20261218c" defer></script>
 </body></html>
