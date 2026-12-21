@@ -14,7 +14,8 @@ Dossier source (par défaut ~/Desktop/ILG PORTFOLIO) :
         legendes.txt        « fichier : légende », une par ligne, ex. le client d'une vidéo (facultatif)
     Photos : jpg, jpeg, png, heic, tif. Vidéos : mp4, mov.
 
-Sortie : assets/portfolio/<série>/… (photos 2000 px + version mobile 1000 px, vidéos 960 px, vidéo d'ouverture 1280 px)
+Sortie : assets/portfolio/<série>/… (photos en 1000 / 2000 px de large, + 3000 px pour les horizontales,
+jamais agrandies au-delà de l'original ; vidéos 720p, vidéo d'ouverture 1080p)
 et pages/portfolio-data.js, lu par pages/axel.html. Seuls les fichiers nouveaux ou modifiés
 sont recalculés ; ceux qui ne sont plus dans le dossier source sont retirés du site.
 Outils macOS utilisés : sips, avconvert, qlmanage (aucune installation).
@@ -57,18 +58,37 @@ def size_of(path, video=False):
     return w, h
 
 
-def export_image(src, dst):
-    run('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '80', '-Z', '2000', src, '--out', dst + '.jpg')
-    run('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '-Z', '1000', src, '--out', dst + '-m.jpg')
+# version de l'export : la changer recalcule tous les fichiers du site
+EXPORT_V = 2
+# largeurs exportées : suffixe → largeur visée (la 3000 px seulement pour les photos horizontales, affichées en pleine largeur)
+SIZES = [('-m', 1000), ('', 2000), ('-xl', 3000)]
+
+
+def widths_for(w, h):
+    """Largeurs réellement exportées pour une photo de w × h (jamais plus que l'original)."""
+    out = []
+    for suf, tw in SIZES:
+        if suf == '-xl' and (w <= h or w <= 2000):
+            continue
+        out.append((suf, min(tw, w)))
+    return out
+
+
+def export_image(src, dst, w, h):
+    for suf, tw in widths_for(w, h):
+        cmd = ['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '88' if suf == '-m' else '90']
+        if tw < w:
+            cmd += ['--resampleWidth', str(tw)]
+        run(*cmd, src, '--out', dst + suf + '.jpg')
 
 
 def export_video(src, dst, hd=False):
-    run('avconvert', '-s', src, '-p', 'Preset1280x720' if hd else 'Preset960x540', '-o', dst + '.mp4', '--replace')
+    run('avconvert', '-s', src, '-p', 'Preset1920x1080' if hd else 'Preset1280x720', '-o', dst + '.mp4', '--replace')
     tmp = tempfile.mkdtemp()
     try:
-        run('qlmanage', '-t', '-s', '1280', '-o', tmp, dst + '.mp4')
+        run('qlmanage', '-t', '-s', '1920' if hd else '1280', '-o', tmp, dst + '.mp4')
         png = os.path.join(tmp, os.path.basename(dst) + '.mp4.png')
-        run('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '80', png, '--out', dst + '.jpg')
+        run('sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '88', png, '--out', dst + '.jpg')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -109,28 +129,38 @@ for folder in sorted(os.listdir(SRC)):
         sig = [os.path.join(folder, f), st.st_size, int(st.st_mtime)]
         video = ext in VID
         dst = os.path.join(OUT, key)
-        outs = [key + '.mp4', key + '.jpg'] if video else [key + '.jpg', key + '-m.jpg']
-        hd = video and num == 0  # la vidéo d'ouverture, affichée en grand, est exportée en 720p
-        fresh = old.get(key, {}).get('sig', [None, None, None])[1:] == sig[1:] and old.get(key, {}).get('hd', False) == hd and all(os.path.exists(os.path.join(OUT, o)) for o in outs)
+        hd = video and num == 0  # la vidéo d'ouverture, affichée en grand, est exportée en 1080p
+        if video:
+            outs = [key + '.mp4', key + '.jpg']
+        else:
+            sw, sh = size_of(src)
+            ws = widths_for(sw, sh)
+            outs = [key + suf + '.jpg' for suf, _ in ws]
+        o_ = old.get(key, {})
+        fresh = o_.get('sig', [None, None, None])[1:] == sig[1:] and o_.get('hd', False) == hd and o_.get('v') == EXPORT_V and all(os.path.exists(os.path.join(OUT, o)) for o in outs)
         if not fresh:
             report.append(('modifié' if key in old else 'ajouté', sig[0]))
             if not DRY:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
-                export_video(src, dst, hd) if video else export_image(src, dst)
+                export_video(src, dst, hd) if video else export_image(src, dst, sw, sh)
         elif old[key]['sig'][0] != sig[0]:
             report.append(('déplacé / renommé', f"{old[key]['sig'][0]} → {sig[0]}"))
-        if DRY and not fresh:
+        if not video:
+            w, h = sw, sh
+        elif DRY and not fresh:
             w, h = size_of(src, video)
         else:
             w, h = size_of(dst + '.jpg')  # pour une vidéo : son image d'aperçu, aux mêmes proportions
         r = round(w / h, 3)
-        new[key] = {'sig': sig, 'r': r}
+        new[key] = {'sig': sig, 'r': r, 'v': EXPORT_V}
         if hd:
             new[key]['hd'] = True
         keep.update(outs)
         it = {'s': f'{WEB}/{key}', 'r': r, 'name': name}
         if video:
             it['v'] = 1
+        else:
+            it['w'] = [tw for _, tw in ws]  # largeurs réelles de -m, (base), -xl : pour le srcset
         c = caps.get(unicodedata.normalize('NFC', stem).lower())
         if c:
             it['c'] = c
