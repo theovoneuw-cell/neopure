@@ -647,6 +647,12 @@ textarea{height:68px}
 .chips button[data-unsure]{border-style:dashed}
 .chips button[data-unsure][aria-pressed="true"]{border-style:solid}
 form .btn:disabled{opacity:.6;cursor:progress}
+/* les champs rétrécissent avec la carte (sinon ils débordent vers 1024 px) */
+form#cform{grid-template-columns:minmax(0,1fr)}
+#cform .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cform label{min-width:0}
+#cform input,#cform textarea{box-sizing:border-box;width:100%;min-width:0}
+body.mob #cform .two{grid-template-columns:minmax(0,1fr)}
 .done{position:relative;background:rgba(243,238,246,.04);border:1px solid var(--ln);border-radius:16px;padding:40px 32px;display:grid;gap:12px;justify-items:start;outline:none}
 .done .dt{width:22px;height:22px;margin:0 0 6px}
 .done b{font-size:30px;font-weight:700;letter-spacing:-.025em}
