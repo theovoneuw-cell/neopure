@@ -416,8 +416,6 @@ $('nums').style.display=d.nums.length?'':'none';$('nums').innerHTML=d.nums.map(f
 $('story').innerHTML=d.story.map(function(x){return '<div class="rv"><p class="lab">'+x[0]+'</p><h2>'+x[1]+'</h2></div>'}).join('');
 $('gal').innerHTML=d.gal.map(function(g,k){return typeof g==='string'?'<div class="reel rv"><img src="'+A+g+'" alt="'+d.client+' — '+(d.tags[k%d.tags.length]||'photo')+' par Neopure, agence de communication et événementiel à Montpellier ('+(k+1)+')"></div>':'<div class="reel rv"><video muted loop playsinline preload="none" poster="'+A+g.p+'" src="'+A+g.v+'" aria-label="'+d.client+' — vidéo"></video><span class="tag">▶ Vidéo</span><button type="button" class="snd" aria-label="Activer le son" aria-pressed="false">Son</button></div>'}).join('');
 $('gal').addEventListener('click',function(e){var b=e.target.closest('.snd');if(!b)return;var v=b.parentNode.querySelector('video');if(!v)return;var on=v.muted;document.querySelectorAll('#gal video').forEach(function(x){x.muted=true});document.querySelectorAll('#gal .snd').forEach(function(x){x.textContent='Son';x.setAttribute('aria-pressed','false');x.setAttribute('aria-label','Activer le son')});if(on){v.muted=false;b.textContent='Son activé';b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Couper le son')}});
-var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.3});
-document.querySelectorAll('#gal video').forEach(function(v){vio.observe(v)});
 var av=R[d.avis];if(av){$('q').textContent=av.q;$('qwho').innerHTML=av.who+' · <a href="'+GOOGLE+'" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Voir sur Google</a>';}else{document.querySelector('.quote').hidden=true;}$('tags').innerHTML=d.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
 var mq=location.search.indexOf('m=1')>-1?'&m=1':'',th=function(x){return x.thumb||x.media.poster||x.media.img};
 $('pick').insertAdjacentHTML('beforeend',P.map(function(x,k){return '<a data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"'+(k===i?' class="on" aria-current="page"':'')+'><i style="background-image:url('+th(x)+')"></i>'+x.client+'</a>'}).join(''));
@@ -533,12 +531,23 @@ html.pin main,html.pin .vp{animation:pinr 1s cubic-bezier(.16,1,.3,1) both}
 .pt::after{bottom:-1.5px!important}
 </style>
 <script id="vid-ok">
+/* galerie : une seule vidéo joue à la fois. Celle du milieu par défaut, le survol ou le clic en choisit
+   une autre ; sur mobile, c'est la plus visible à l'écran. */
 (function(){function go(){var vs=[].slice.call(document.querySelectorAll('#gal video'));if(!vs.length)return;
-vs.forEach(function(v){v.muted=true;v.preload='auto';var off=false;
-function tp(){if(off)return;var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(tp,700)})}
-v.addEventListener('canplay',tp);v.addEventListener('error',function(){setTimeout(function(){v.load();tp()},1500)});
-v.parentNode.addEventListener('click',function(e){if(e.target.closest('.snd'))return;if(v.paused){off=false;v.play().catch(function(){})}else{off=true;v.pause()}});
-tp()})}
+var pick=vs[Math.floor((vs.length-1)/2)],cur=null,off=false,tick=0;
+function seen(v){var r=v.parentNode.getBoundingClientRect(),w=Math.min(r.right,innerWidth)-Math.max(r.left,0),h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return w>0&&h>0&&r.width&&r.height?w*h/(r.width*r.height):0}
+function up(){tick=0;var rs=vs.map(seen),max=Math.max.apply(null,rs),n=null;
+ if(!document.hidden&&max>=.3)n=rs[vs.indexOf(pick)]>=max-.05?pick:vs[rs.indexOf(max)];
+ cur=n;vs.forEach(function(v){if(v!==n&&!v.paused)v.pause()});
+ if(n&&!off&&n.paused){var p=n.play();if(p&&p.catch)p.catch(function(){})}}
+function soon(){if(!tick)tick=requestAnimationFrame(up)}
+function choose(v){if(v!==pick||off){pick=v;off=false;vs.forEach(function(x){if(x!==v&&!x.muted){x.muted=true;var b=x.parentNode.querySelector('.snd');if(b){b.textContent='Son';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Activer le son')}}})}up()}
+vs.forEach(function(v){v.muted=true;v.autoplay=false;v.removeAttribute('autoplay');
+ v.addEventListener('play',function(){if(v!==cur)v.pause()});
+ v.parentNode.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')choose(v)});
+ v.parentNode.addEventListener('click',function(e){if(e.target.closest('.snd')){choose(v);return}
+  if(v===cur&&!v.paused){off=true;v.pause()}else choose(v)})});
+addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);document.addEventListener('visibilitychange',up);up()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
 </script>
 <style id="vid-ok-css">.reel{cursor:pointer}.reel.ld:not(:has(video[data-p])) .tag{opacity:.7}</style>
