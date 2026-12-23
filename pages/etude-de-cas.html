@@ -543,14 +543,17 @@ function up(){tick=0;var rs=vs.map(seen),max=Math.max.apply(null,rs),n=null;
 function soon(){if(!tick)tick=requestAnimationFrame(up)}
 function choose(v){if(v!==pick||off){pick=v;off=false;vs.forEach(function(x){if(x!==v&&!x.muted){x.muted=true;var b=x.parentNode.querySelector('.snd');if(b){b.textContent='Son';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Activer le son')}}})}up()}
 vs.forEach(function(v){v.muted=true;v.autoplay=false;v.removeAttribute('autoplay');
+ var pl=document.createElement('span');pl.className='pl';pl.setAttribute('aria-hidden','true');v.parentNode.appendChild(pl);
  v.addEventListener('play',function(){if(v!==cur)v.pause()});
+ v.addEventListener('playing',function(){v.parentNode.classList.add('joue')});
+ v.addEventListener('pause',function(){v.parentNode.classList.remove('joue')});
  v.parentNode.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')choose(v)});
  v.parentNode.addEventListener('click',function(e){if(e.target.closest('.snd')){choose(v);return}
   if(v===cur&&!v.paused){off=true;v.pause()}else choose(v)})});
 addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);document.addEventListener('visibilitychange',up);up()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
 </script>
-<style id="vid-ok-css">.reel{cursor:pointer}.reel.ld:not(:has(video[data-p])) .tag{opacity:.7}</style>
+<style id="vid-ok-css">.reel{cursor:pointer}.reel .pl{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(14,10,18,.55);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;z-index:2;transition:opacity .25s,transform .25s}.reel .pl:after{content:"";position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}.reel:hover .pl{transform:scale(1.08)}.reel.joue .pl{opacity:0;transform:scale(.8)}.reel.ld:not(:has(video[data-p])) .tag{opacity:.7}</style>
 
 
 
