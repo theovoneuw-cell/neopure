@@ -331,6 +331,11 @@ var P=[
   nums:[['+12K','abonnés Instagram','en 6 mois'],['×3','réservations en ligne','vs. avant'],['1,8M','vues sur les Reels','cumulées']],
   story:[['Le besoin','Une cuisine au feu de bois que personne ne voyait passer sur Instagram.'],['Ce qu’on a fait','Un tournage par semaine, des Reels cuisine et la gestion complète du compte.'],['Le résultat','Complet chaque week-end, avec une clientèle qui vient « pour la vidéo ».']],
   gal:['drive/jardin-feu.jpg','gallery/g06.jpg','drive/jardin-carte.jpg'],avis:'kamara',tags:['Réseaux sociaux','Reels','Shooting photo']},
+ {slug:6,cat:'Nos résultats · Immobilier',title:'Grégori <em>Metge</em><i class="dt"></i>',lead:'<b>Comment donner vie à des projets immobiliers avant même leur construction ?</b> Grâce à la vidéo et à l’IA, nous aidons les futurs acquéreurs à se projeter dans leur future maison.',client:'Grégori Metge Immobilier',l2:'Depuis',duree:'2026',l3:'Collaboration',annee:'En cours',logo:A+'metge/logo.png',thumb:A+'metge/jardins-3d.jpg',
+  media:{video:A+'metge/journee.mp4',poster:A+'metge/journee.jpg'},
+  nums:[],
+  story:[['Le besoin','Développer une communication professionnelle, moderne et dynamique sur les réseaux sociaux, capable de valoriser les projets et de susciter l’intérêt des futurs acquéreurs.'],['Notre accompagnement','Réalisation de vidéos courtes en missions ponctuelles, création de vidéos immersives grâce à l’IA pour valoriser les projets vendus sur plan, et accompagnement en communication selon les besoins.'],['Le résultat','Des projets immobiliers qui prennent vie en vidéo, permettant aux futurs acquéreurs de découvrir et de mieux se projeter dans leur future maison, avant même sa construction.']],
+  gal:[{v:'metge/jardins-3d.mp4',p:'metge/jardins-3d.jpg'},{v:'metge/jardins-presentation.mp4',p:'metge/jardins-presentation.jpg'},{v:'metge/anne-claire.mp4',p:'metge/anne-claire.jpg'}],avis:'',tags:['Vidéo format court','Vidéo IA','Accompagnement com’']},
  {slug:2,cat:'Nos résultats · Loisirs',title:'E.Vazion<em></em><i class="dt"></i>',lead:'<b>Une activité spectaculaire, mal racontée.</b> On a filmé l’aventure telle qu’on la vit au volant.',client:'E.Vazion',duree:'2 ans',annee:'terminée',l3:'Collaboration',
   media:{img:A+'drive/evazion-1.jpg'},
   nums:[],
@@ -354,7 +359,7 @@ var P=[
 ];
 var $=function(id){return document.getElementById(id)};
 
-var th=function(x){return x.media.poster||x.media.img};
+var th=function(x){return x.thumb||x.media.poster||x.media.img};
 $('others').innerHTML=P.map(function(x){return '<a class="oc rv" data-name="'+x.client+'" data-slug="'+x.slug+'" href="etude-de-cas.html?p='+x.slug+'"><span class="thw"><span class="th" style="background-image:url('+th(x)+')"></span></span><span class="tx"><span><span class="lab">'+x.cat.replace('Nos résultats · ','')+'</span><span class="disp" style="display:block">'+x.title.replace('<br>',' ')+'</span></span><span class="arrow">Voir le projet</span></span></a>'}).join('');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(e,k){e.style.transitionDelay=((k%4)*70)+'ms';io.observe(e)});
@@ -427,7 +432,7 @@ addEventListener('scroll',function(){$('nav').classList.toggle('sc',scrollY>10)}
     e.preventDefault();e.stopPropagation();
     var toCase=/etude-de-cas/.test(h),cap=a.querySelector('.cap');
     var name=a.getAttribute('data-name')||(cap&&cap.firstChild?cap.firstChild.textContent:a.textContent);
-    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+pm[1]+' / 05':'')):'Retour',t:toCase?name.trim():'Accueil'};
+    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+([1,6,2,3,4,5].indexOf(+pm[1])+1)+' / 06':'')):'Retour',t:toCase?name.trim():'Accueil'};
     try{sessionStorage.setItem('npT',JSON.stringify(s))}catch(_){}
     lab.textContent=s.l;ttl.textContent=s.t;pt.className='pt';void pt.offsetWidth;pt.classList.add('cover');
     setTimeout(function(){location.href=h},300);},true);

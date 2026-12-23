@@ -374,6 +374,11 @@ var P=[
   nums:[['+12K','abonnés Instagram','en 6 mois'],['×3','réservations en ligne','vs. avant'],['1,8M','vues sur les Reels','cumulées']],
   story:[['Le besoin','Une cuisine au feu de bois que personne ne voyait passer sur Instagram.'],['Ce qu’on a fait','Un tournage par semaine, des Reels cuisine et la gestion complète du compte.'],['Le résultat','Complet chaque week-end, avec une clientèle qui vient « pour la vidéo ».']],
   gal:['drive/jardin-feu.jpg','gallery/g06.jpg','drive/jardin-carte.jpg'],avis:'kamara',tags:['Réseaux sociaux','Reels','Shooting photo']},
+ {slug:6,cat:'Nos résultats · Immobilier',title:'Grégori <em>Metge</em><i class="dt"></i>',lead:'<b>Comment donner vie à des projets immobiliers avant même leur construction ?</b> Grâce à la vidéo et à l’IA, nous aidons les futurs acquéreurs à se projeter dans leur future maison.',client:'Grégori Metge Immobilier',l2:'Depuis',duree:'2026',l3:'Collaboration',annee:'En cours',logo:A+'metge/logo.png',thumb:A+'metge/jardins-3d.jpg',
+  media:{video:A+'metge/journee.mp4',poster:A+'metge/journee.jpg'},
+  nums:[],
+  story:[['Le besoin','Développer une communication professionnelle, moderne et dynamique sur les réseaux sociaux, capable de valoriser les projets et de susciter l’intérêt des futurs acquéreurs.'],['Notre accompagnement','Réalisation de vidéos courtes en missions ponctuelles, création de vidéos immersives grâce à l’IA pour valoriser les projets vendus sur plan, et accompagnement en communication selon les besoins.'],['Le résultat','Des projets immobiliers qui prennent vie en vidéo, permettant aux futurs acquéreurs de découvrir et de mieux se projeter dans leur future maison, avant même sa construction.']],
+  gal:[{v:'metge/jardins-3d.mp4',p:'metge/jardins-3d.jpg'},{v:'metge/jardins-presentation.mp4',p:'metge/jardins-presentation.jpg'},{v:'metge/anne-claire.mp4',p:'metge/anne-claire.jpg'}],avis:'',tags:['Vidéo format court','Vidéo IA','Accompagnement com’']},
  {slug:2,cat:'Nos résultats · Loisirs',title:'E.Vazion<em></em><i class="dt"></i>',lead:'<b>Une activité spectaculaire, mal racontée.</b> On a filmé l’aventure telle qu’on la vit au volant.',client:'E.Vazion',duree:'2 ans',annee:'terminée',l3:'Collaboration',
   media:{img:A+'drive/evazion-1.jpg'},
   nums:[],
@@ -395,7 +400,7 @@ var P=[
   story:[['Le besoin','Faire connaître un événement éphémère et remplir chaque édition.'],['Ce qu’on a fait','Stratégie de communication, tournages, shootings photo et coordination sur place.'],['Le résultat','Un vrai impact commercial, selon l’organisatrice.']],
   gal:['gallery/g07.jpg','gallery/g12.jpg','gallery/g09.jpg'],avis:'parra',tags:['Stratégie','Événementiel','Tournage & shooting']}
 ];
-var i=Math.max(0,Math.min(P.length-1,(+(new URLSearchParams(location.search).get('p'))||1)-1)),d=P[i],n=P[(i+1)%P.length];
+var i=Math.max(0,P.findIndex(function(x){return x.slug===+new URLSearchParams(location.search).get('p')})),d=P[i],n=P[(i+1)%P.length];
 document.title=d.client+' — Étude de cas · Neopure, agence com\' & événementiel à Montpellier';
 (function(){var u='https://neopure-studio.fr/etude-de-cas.html?p='+d.slug,h=document.head,
  ds=(d.client+' : '+d.lead.replace(/<[^>]+>/g,'')+' Étude de cas Neopure, agence com\' & événementiel à Montpellier.').replace(/\s+/g,' ');
@@ -404,7 +409,7 @@ document.title=d.client+' — Étude de cas · Neopure, agence com\' & événeme
  m('meta[name="description"]','content',ds);m('meta[property="og:url"]','content',u);
  m('meta[property="og:title"]','content',document.title);m('meta[property="og:description"]','content',ds)})();
 var $=function(id){return document.getElementById(id)};
-$('cat').textContent=d.cat;$('title').innerHTML=d.title;$('lead').innerHTML=d.lead;$('m-client').textContent=d.client;$('m-duree').textContent=d.duree;$('m-annee').textContent=d.annee;(function(){var s=$('m-annee').parentNode.firstChild;if(s&&s.nodeType===3)s.nodeValue=d.l3||'Année';var u=$('m-duree').parentNode.firstChild;if(u&&u.nodeType===3)u.nodeValue=d.l2||'Durée'})();
+if(d.logo)$('cat').insertAdjacentHTML('beforebegin','<img class="clogo rv" src="'+d.logo+'" alt="Logo '+d.client+'" style="display:block;width:auto;height:44px;margin:0 0 18px">');$('cat').textContent=d.cat;$('title').innerHTML=d.title;$('lead').innerHTML=d.lead;$('m-client').textContent=d.client;$('m-duree').textContent=d.duree;$('m-annee').textContent=d.annee;(function(){var s=$('m-annee').parentNode.firstChild;if(s&&s.nodeType===3)s.nodeValue=d.l3||'Année';var u=$('m-duree').parentNode.firstChild;if(u&&u.nodeType===3)u.nodeValue=d.l2||'Durée'})();
 $('hero-media').innerHTML=(d.media.video?'<video autoplay muted loop playsinline poster="'+d.media.poster+'" src="'+d.media.video+'" aria-label="Reel '+d.client+'"></video>':'<img src="'+d.media.img+'" alt="'+d.client+' — '+d.cat.replace('Nos résultats · ','')+' accompagné par Neopure, agence de communication à Montpellier">');
 if(!d.media.video){var sn=document.querySelector('.snd2');if(sn)sn.style.display='none'}
 $('nums').style.display=d.nums.length?'':'none';$('nums').innerHTML=d.nums.map(function(x){return '<div class="k"><b>'+x[0]+'</b><span>'+x[1]+' <em>'+x[2]+'</em></span></div>'}).join('');
@@ -414,7 +419,7 @@ $('gal').addEventListener('click',function(e){var b=e.target.closest('.snd');if(
 var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.3});
 document.querySelectorAll('#gal video').forEach(function(v){vio.observe(v)});
 var av=R[d.avis];if(av){$('q').textContent=av.q;$('qwho').innerHTML=av.who+' · <a href="'+GOOGLE+'" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Voir sur Google</a>';}else{document.querySelector('.quote').hidden=true;}$('tags').innerHTML=d.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
-var mq=location.search.indexOf('m=1')>-1?'&m=1':'',th=function(x){return x.media.poster||x.media.img};
+var mq=location.search.indexOf('m=1')>-1?'&m=1':'',th=function(x){return x.thumb||x.media.poster||x.media.img};
 $('pick').insertAdjacentHTML('beforeend',P.map(function(x,k){return '<a data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"'+(k===i?' class="on" aria-current="page"':'')+'><i style="background-image:url('+th(x)+')"></i>'+x.client+'</a>'}).join(''));
 $('others').innerHTML=P.filter(function(x,k){return k!==i}).map(function(x){return '<a class="oc rv" data-name="'+x.client+'" href="etude-de-cas.html?p='+x.slug+mq+'"><span class="thw"><span class="th" style="background-image:url('+th(x)+')"></span></span><span class="tx"><span><span class="lab">'+x.cat.replace('Nos résultats · ','')+'</span><span class="disp" style="display:block">'+x.title.replace('<br>',' ')+'</span></span><span class="arrow">Voir le projet</span></span></a>'}).join('');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
@@ -488,7 +493,7 @@ addEventListener('scroll',function(){$('nav').classList.toggle('sc',scrollY>10)}
     e.preventDefault();e.stopPropagation();
     var toCase=/etude-de-cas/.test(h),cap=a.querySelector('.cap');
     var name=a.getAttribute('data-name')||(cap&&cap.firstChild?cap.firstChild.textContent:a.textContent);
-    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+pm[1]+' / 05':'')):'Retour',t:toCase?name.trim():'Accueil'};
+    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+([1,6,2,3,4,5].indexOf(+pm[1])+1)+' / 06':'')):'Retour',t:toCase?name.trim():'Accueil'};
     try{sessionStorage.setItem('npT',JSON.stringify(s))}catch(_){}
     lab.textContent=s.l;ttl.textContent=s.t;pt.className='pt';void pt.offsetWidth;pt.classList.add('cover');
     setTimeout(function(){location.href=h},300);},true);

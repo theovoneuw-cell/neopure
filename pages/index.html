@@ -1290,7 +1290,7 @@ body.mob .pop{left:12px;right:12px;bottom:84px;width:auto}
     e.preventDefault();e.stopPropagation();
     var toCase=/etude-de-cas/.test(h),cap=a.querySelector('.cap');
     var name=a.getAttribute('data-name')||(cap&&cap.firstChild?cap.firstChild.textContent:a.textContent);
-    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+pm[1]+' / 05':'')):'Retour',t:toCase?name.trim():'Accueil'};
+    var pm=/[?&]p=(\d+)/.exec(h),s={l:toCase?('Nos résultats'+(pm?' · 0'+([1,6,2,3,4,5].indexOf(+pm[1])+1)+' / 06':'')):'Retour',t:toCase?name.trim():'Accueil'};
     try{sessionStorage.setItem('npT',JSON.stringify(s))}catch(_){}
     lab.textContent=s.l;ttl.textContent=s.t;pt.className='pt';void pt.offsetWidth;pt.classList.add('cover');
     setTimeout(function(){location.href=h},300);},true);
