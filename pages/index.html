@@ -1504,14 +1504,14 @@ setTimeout(fin,1500)}
 else{o.classList.add("morph");setTimeout(fin,1300)}}
 o.addEventListener("click",function(){end(true)});document.addEventListener("keydown",function(){if(!done&&d.classList.contains("npw"))end(true)});
 setTimeout(end,14000);
-var W=["ton resto","ton event","ton entreprise","ton produit","ta marque"],TOTAL=5600,t0=performance.now();
+var W=["ton resto","ton event","ta marque"],TOTAL=3200,t0=performance.now();
 (function tick(){if(done)return;var p=Math.min(1,(performance.now()-t0)/TOTAL);n.textContent=("00"+Math.round(p*100)).slice(-3);if(p<1)requestAnimationFrame(tick)})();
 function chars(t){var f=document.createDocumentFragment(),i=0;t.split(" ").forEach(function(wd,j){if(j)f.appendChild(document.createTextNode(" "));var h=document.createElement("span");h.className="npwd";wd.split("").forEach(function(ch){var e=document.createElement("span");e.className="npc";e.style.setProperty("--i",i++);e.textContent=ch;h.appendChild(e)});f.appendChild(h)});return f}
 function show(t,g){var s=document.createElement("span");if(g){s.className="T";s.innerHTML='<span class="tx2">toi</span><span class="dt2">.</span>'}else{s.className="L";s.appendChild(chars(t))}w.appendChild(s);void s.offsetWidth;if(cur){var o2=cur;o2.className=(o2.className+" up").trim();setTimeout(function(){o2.remove()},800)}s.className=(s.className+" in").trim();cur=s}
-function run(){var k=0;show(W[0]);(function nx(){k++;if(k<W.length)T(function(){show(W[k]);nx()},k<2?650:500);else T(function(){show("toi.",1);o.classList.add("fin");T(end,2000)},450)})()}
+function run(){var k=0;show(W[0]);(function nx(){k++;if(k<W.length)T(function(){show(W[k]);nx()},k<2?650:500);else T(function(){show("toi.",1);o.classList.add("fin");T(end,1200)},450)})()}
 requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add("go")})});
 var ln=document.querySelector(".npi .ln");if(ln){var tx=ln.textContent;ln.textContent="";ln.appendChild(chars(tx))}
-T(function(){B.classList.add("show");run()},600);
+T(function(){B.classList.add("show");run()},400);
 })();</script>
 <style id="fonds-alternes">
 /* Alternance régulière : base sombre / violet sombre (un panneau sur deux) */
